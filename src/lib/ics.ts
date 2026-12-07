@@ -34,7 +34,9 @@ export function buildIcs(exams: Exam[], opts: IcsOptions): string {
     lines.push(`DTSTAMP:${stamp}`);
     lines.push(`DTSTART;TZID=Asia/Shanghai:${localStamp(e.start)}`);
     lines.push(`DTEND;TZID=Asia/Shanghai:${localStamp(e.end)}`);
-    lines.push(`SUMMARY;LANGUAGE=ZH:${escapeText(`Exam · ${e.courseName}`)}`);
+    // Mixed Chinese/English content — omit the LANGUAGE tag and let clients
+    // sniff; LOCATION below stays pure Chinese, where the tag is accurate.
+    lines.push(`SUMMARY:${escapeText(`Exam · ${e.courseName}`)}`);
 
     const where = [e.room || 'TBA', e.campus].filter(Boolean).join(', ');
     lines.push(`LOCATION;LANGUAGE=ZH:${escapeText(where)}`);
@@ -133,7 +135,7 @@ const VTIMEZONE = [
   'DTSTART:19700101T000000',
   'TZOFFSETFROM:+0800',
   'TZOFFSETTO:+0800',
-  'TZNAME:CST',
+  'TZNAME:GMT+8', // “CST” is ambiguous (US Central claims it too)
   'END:STANDARD',
   'END:VTIMEZONE',
 ];

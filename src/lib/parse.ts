@@ -103,7 +103,7 @@ interface TimeInterval {
 }
 
 const DATE_RE =
-  /(\d{4})\s*[年./\-]\s*(\d{1,2})\s*[月./\-]\s*(\d{1,2})\s*日?/;
+  /(\d{4})\s*[年./\-]\s*(\d{1,2})\s*[月./\-]\s*(\d{1,2})\s*日?(?!\d)/;
 
 /** Parse the many time spellings exam tables use. Returns null if hopeless. */
 export function parseExamTime(v: unknown): TimeInterval | null {
@@ -132,8 +132,12 @@ export function parseExamTime(v: unknown): TimeInterval | null {
   const s = toHalfWidth(cellText(v));
   if (!s) return null;
 
+  // A cell like "13:3-15:20" is corrupted, not a 13:03 exam — reject it
+  // instead of silently inventing an instant.
+  if (/\d{1,2}\s*:\s*\d(\D|$)/.test(s)) return null;
+
   const dm = DATE_RE.exec(s);
-  const times = [...s.matchAll(/(\d{1,2})\s*:\s*(\d{1,2})/g)].map((m) => ({
+  const times = [...s.matchAll(/(\d{1,2})\s*:\s*(\d{2})(?!\d)/g)].map((m) => ({
     h: Number(m[1]),
     m: Number(m[2]),
   }));
@@ -143,10 +147,23 @@ export function parseExamTime(v: unknown): TimeInterval | null {
   const okTimes = times.filter(validTime);
   if (!dm || okTimes.length === 0) return null;
 
+  // 上午/下午 (AM/PM): 下午 shifts hours 1–11 by +12; 上午12 is midnight.
+  const isAM = /(?:上午|am)/i.test(s);
+  const isPM = /(?:下午|pm)/i.test(s);
+  const applyMeridiem = (h: number): number => {
+    if (isPM && h >= 1 && h <= 11) return h + 12;
+    if (isAM && h === 12) return 0;
+    return h;
+  };
+
   const y = Number(dm[1]);
   const mo = Number(dm[2]);
   const d = Number(dm[3]);
-  const start = new Date(y, mo - 1, d, okTimes[0].h, okTimes[0].m);
+  const startH = applyMeridiem(okTimes[0].h);
+  if (startH > 23) return null; // e.g. “下午13:00” is contradictory
+  const start = new Date(y, mo - 1, d, startH, okTimes[0].m);
+  // Local construction can land in a DST gap outside China; harmless for
+  // China-schedule use, which is this tool's only scope.
   if (
     start.getFullYear() !== y ||
     start.getMonth() !== mo - 1 ||
@@ -157,7 +174,9 @@ export function parseExamTime(v: unknown): TimeInterval | null {
 
   let end: Date;
   if (okTimes.length >= 2) {
-    end = new Date(y, mo - 1, d, okTimes[1].h, okTimes[1].m);
+    const endH = applyMeridiem(okTimes[1].h);
+    if (endH > 23) return null;
+    end = new Date(y, mo - 1, d, endH, okTimes[1].m);
     if (end.getTime() <= start.getTime()) end = endFrom(start);
   } else {
     end = endFrom(start);
@@ -165,7 +184,8 @@ export function parseExamTime(v: unknown): TimeInterval | null {
   return { start, end };
 }
 
-/** FNV-1a 32-bit hash → stable short id. */
+/** FNV-1a 32-bit hash → stable short id. Collision odds stay negligible at
+ *  exam-table scale (~n²/2³³); a collision would merge two calendar events. */
 function hashId(s: string): string {
   let h = 0x811c9dc5;
   for (let i = 0; i < s.length; i++) {
@@ -222,11 +242,11 @@ export function parseWorkbookData(
   fileName: string,
 ): ParseResult {
   let wb: XLSX.WorkBook;
+  const bytes = new Uint8Array(data);
+  const magic32 = ((bytes[0] << 24) | (bytes[1] << 16) | (bytes[2] << 8) | bytes[3]) >>> 0;
+  const isZip = bytes[0] === 0x50 && bytes[1] === 0x4b; // “PK” zip — .xlsx
+  const isOle = magic32 === 0xd0cf11e0; // OLE2 compound file — legacy .xls
   try {
-    const bytes = new Uint8Array(data);
-    const isZip = bytes[0] === 0x50 && bytes[1] === 0x4b; // .xlsx
-    const isOle =
-      bytes[0] === 0xd0 && bytes[1] === 0xcf && bytes[2] === 0x11 && bytes[3] === 0xe0; // legacy .xls
     if (isZip || isOle) {
       wb = XLSX.read(bytes, { type: 'array', cellDates: true });
     } else {
@@ -243,7 +263,6 @@ export function parseWorkbookData(
   if (!ws) throw new ParseError(`“${fileName}” has no sheets.`);
   const rows = XLSX.utils.sheet_to_json<unknown[]>(ws, {
     header: 1,
-    blankrows: false,
     defval: null,
     raw: true,
   });
@@ -338,6 +357,7 @@ export function parseWorkbookData(
       time.start.getTime(),
       time.end.getTime(),
       room,
+      campus,
       classes.map((c) => c.toUpperCase()).sort().join('|'),
     ].join('#');
 
@@ -385,7 +405,13 @@ export function mergeExams(all: Exam[]): Exam[] {
         if (!existing.sources.includes(s)) existing.sources.push(s);
       }
     } else {
-      byKey.set(e.key, { ...e, sources: [...e.sources] });
+      byKey.set(e.key, {
+        ...e,
+        classes: [...e.classes],
+        teachers: [...e.teachers],
+        studentColleges: [...e.studentColleges],
+        sources: [...e.sources],
+      });
     }
   }
   return [...byKey.values()];

@@ -4,10 +4,11 @@
  * Runs the parser against the real datasets in data/ plus a few synthetic
  * messy tables, and fails loudly if expectations break.
  */
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseExamTime, parseWorkbookData, splitList, ParseError } from '../src/lib/parse';
 import { buildIcs } from '../src/lib/ics';
+import { findConflicts, groupByDay, dayKey } from '../src/lib/format';
 import type { Exam } from '../src/types';
 
 let failures = 0;
@@ -36,12 +37,29 @@ check('Excel date cell', !!t4 && t4.start.getFullYear() === 2026);
 const t5 = parseExamTime('no time here');
 check('garbage returns null', t5 === null);
 
+const t6 = parseExamTime('2026年1月12日 下午2:00-4:00');
+check('下午 shifts +12h', !!t6 && t6.start.getHours() === 14 && t6.end.getHours() === 16);
+
+const t7 = parseExamTime('2026-1-13 上午12:30');
+check('上午12 → 00:30', !!t7 && t7.start.getHours() === 0 && t7.start.getMinutes() === 30);
+
+const t8 = parseExamTime('2026-11-03 13:3-15:20');
+check('malformed minutes rejected, not invented', t8 === null);
+
+const t9 = parseExamTime('2026-11-031 13:30-15:20');
+check('trailing day digit rejected', t9 === null);
+
+const t10 = parseExamTime('2026-11-03(13:30-15:20)');
+check('standard time still parses after tightening', !!t10 && t10.start.getHours() === 13);
+
 check('splitList full-width separators', JSON.stringify(splitList('B230101，B230102；B240103')) === JSON.stringify(['B230101', 'B230102', 'B240103']));
 check('splitList keeps (CW) suffix', JSON.stringify(splitList('B220604(CW),B230101')) === JSON.stringify(['B220604(CW)', 'B230101']));
 
 // ---------- real data ----------
 const dataDir = join(import.meta.dirname, '..', 'data');
-const files = readdirSync(dataDir).filter((f) => /\.(xlsx|xls|csv)$/i.test(f));
+const files = readdirSync(dataDir)
+  .filter((f) => /\.(xlsx|xls|csv)$/i.test(f))
+  .sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
 check('datasets present', files.length >= 1, String(files));
 
 let totalExams = 0;
@@ -51,13 +69,13 @@ for (const f of files) {
   console.log(`\n${f}: ${res.exams.length} exams, ${res.skipped.length} skipped of ${res.totalRows} rows`);
   console.log('  mapping:', JSON.stringify(res.mapping));
   check(`${f}: parsed most rows`, res.exams.length > 0);
-  check(`${f}: low skip rate`, res.skipped.length <= res.totalRows * 0.05, `${res.skipped.length}/${res.totalRows}`);
+  check(`${f}: skip rate ≤5% (bundled-data quality gate)`, res.skipped.length <= res.totalRows * 0.05, `${res.skipped.length}/${res.totalRows}`);
   const bad = res.exams.filter(
     (e: Exam) => !(e.start instanceof Date) || !(e.end instanceof Date) || e.classes.length === 0 || !(e.courseName || e.courseCode),
   );
   check(`${f}: all exams well-formed`, bad.length === 0, JSON.stringify(bad[0]));
 
-  // ids must be unique within a file
+  // ids must not collide inside one file
   const ids = new Set(res.exams.map((e) => e.id));
   check(`${f}: unique ids`, ids.size === res.exams.length, `${ids.size} vs ${res.exams.length}`);
 }
@@ -112,15 +130,19 @@ try {
   check('missing headers → ParseError', err instanceof ParseError);
 }
 
-// legacy GBK-encoded CSV (typical Chinese Excel export)
-try {
-  const gbkPath = '/tmp/messy_gbk.csv';
-  if (existsSync(gbkPath)) {
-    const gbkRes = parseWorkbookData(fileBytes(gbkPath), 'gbk', 'gbk.csv');
-    check('GBK csv decodes', gbkRes.exams.length === 5 && gbkRes.exams[0].courseName.length > 0, String(gbkRes.exams.length));
-  }
-} catch (err) {
-  check('GBK csv decodes', false, String(err));
+// legacy GBK-encoded CSV (typical Chinese Excel export) — the fixture is
+// real GBK bytes committed to the repo, so this path is tested everywhere
+{
+  const fixture = join(import.meta.dirname, 'fixtures', 'gbk-fixture.csv');
+  const gbkRes = parseWorkbookData(fileBytes(fixture), 'gbk', 'gbk-fixture.csv');
+  check(
+    'GBK csv decodes',
+    gbkRes.exams.length === 5 &&
+      gbkRes.exams.every(
+        (e) => e.courseName.length > 0 && e.campus.length > 0 && e.classes.length > 0,
+      ),
+    String(gbkRes.exams.length),
+  );
 }
 
 // ---------- ICS generation ----------
@@ -138,6 +160,37 @@ try {
   check('ics: ends with CRLF', ics.endsWith('END:VCALENDAR\r\n'));
   check('ics: five VEVENTs', (ics.match(/BEGIN:VEVENT/g) ?? []).length === 5);
 }
+
+// ---------- format.ts: conflicts / grouping ----------
+const mkExam = (id: string, start: Date, end: Date): Exam => ({
+  id,
+  key: id,
+  campus: '',
+  college: '',
+  courseCode: '',
+  courseName: 'X',
+  classes: ['B000000'],
+  teachers: [],
+  studentCount: '',
+  start,
+  end,
+  room: '',
+  studentColleges: [],
+  sources: [],
+});
+const f1 = mkExam('a', new Date(2026, 0, 5, 9, 0), new Date(2026, 0, 5, 10, 50));
+const f2 = mkExam('b', new Date(2026, 0, 5, 10, 30), new Date(2026, 0, 5, 12, 0)); // overlaps f1
+const f3 = mkExam('c', new Date(2026, 0, 5, 10, 50), new Date(2026, 0, 5, 12, 20)); // back-to-back f1
+check('conflict: overlapping pair detected', findConflicts([f1, f2]).size === 2);
+check('conflict: back-to-back is clean', findConflicts([f1, f3]).size === 0);
+const days = groupByDay([
+  f1,
+  mkExam('d', new Date(2026, 0, 6, 9, 0), new Date(2026, 0, 6, 10, 50)),
+]);
+check(
+  'groupByDay: splits days in order',
+  days.length === 2 && dayKey(days[0].date) === '2026-01-05',
+);
 
 console.log(`\n${failures === 0 ? 'ALL PASS' : `${failures} FAILURE(S)`} — ${totalExams} real exams parsed`);
 process.exit(failures === 0 ? 0 : 1);

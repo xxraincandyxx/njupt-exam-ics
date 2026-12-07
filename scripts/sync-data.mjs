@@ -21,9 +21,10 @@ if (!existsSync(srcDir)) {
   process.exit(1);
 }
 
+// Locale-independent byte order so index.json is reproducible everywhere.
 const files = readdirSync(srcDir)
   .filter((f) => EXT_RE.test(f))
-  .sort((a, b) => a.localeCompare(b));
+  .sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
 
 let labels = {};
 const labelsPath = join(srcDir, 'labels.json');
