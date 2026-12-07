@@ -8,9 +8,8 @@ const en = {
 
   // masthead controls
   language: 'Language',
-  themeSystem: 'Theme: follow system',
-  themeLight: 'Theme: light',
-  themeDark: 'Theme: dark',
+  themeToLight: 'Switch to light theme',
+  themeToDark: 'Switch to dark theme',
 
   // schedules card
   schedules: 'Schedules',
@@ -103,9 +102,8 @@ const zh: Record<keyof typeof en, string> = {
   tagline: '按行政班级查找考试，勾选需要的场次，导出一份干净的 .ics 日历文件。',
 
   language: '语言',
-  themeSystem: '主题：跟随系统',
-  themeLight: '主题：浅色',
-  themeDark: '主题：深色',
+  themeToLight: '切换到浅色主题',
+  themeToDark: '切换到深色主题',
 
   schedules: '考试表',
   loadedSummary: '已加载 {ready} 份 · 共 {total} 场考试',

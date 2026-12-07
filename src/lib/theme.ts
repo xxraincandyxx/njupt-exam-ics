@@ -1,39 +1,45 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
-export type ThemePref = 'system' | 'light' | 'dark';
+export type Theme = 'light' | 'dark';
 
 const KEY = 'theme';
 
-export function detectThemePref(): ThemePref {
+function detect(): Theme {
   const stored = localStorage.getItem(KEY);
-  return stored === 'light' || stored === 'dark' ? stored : 'system';
+  if (stored === 'light' || stored === 'dark') return stored;
+  // No override yet: follow the system preference.
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 }
 
-function apply(pref: ThemePref) {
-  const dark =
-    pref === 'dark' ||
-    (pref === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
-  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+function apply(theme: Theme) {
+  document.documentElement.dataset.theme = theme;
   const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', dark ? '#15130f' : '#f5f2ec');
+  if (meta) meta.setAttribute('content', theme === 'dark' ? '#15130f' : '#f5f2ec');
 }
 
-/** Theme preference + side effects (data-theme attr, theme-color meta). */
-export function useTheme(): [ThemePref, (p: ThemePref) => void] {
-  const [pref, setPref] = useState<ThemePref>(detectThemePref);
+/** Binary light/dark theme; first visit follows the system preference. */
+export function useTheme(): [Theme, () => void] {
+  const [theme, setTheme] = useState<Theme>(detect);
+  const overridden = useRef<boolean>(!!localStorage.getItem(KEY));
 
   useEffect(() => {
-    apply(pref);
-    localStorage.setItem(KEY, pref);
+    apply(theme);
+    if (overridden.current) localStorage.setItem(KEY, theme);
+  }, [theme]);
+
+  // Follow live system changes until the user picks a theme themselves.
+  useEffect(() => {
+    if (overridden.current) return;
     const mq = window.matchMedia('(prefers-color-scheme: dark)');
-    const onChange = () => {
-      if (pref === 'system') apply('system');
-    };
+    const onChange = () => setTheme(detect());
     mq.addEventListener('change', onChange);
     return () => mq.removeEventListener('change', onChange);
-  }, [pref]);
+  }, []);
 
-  const cycle = (next: ThemePref) => setPref(next);
+  const toggle = () => {
+    overridden.current = true;
+    setTheme((t) => (t === 'dark' ? 'light' : 'dark'));
+  };
 
-  return [pref, cycle] as const;
+  return [theme, toggle];
 }

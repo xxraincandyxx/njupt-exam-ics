@@ -86,10 +86,3 @@ export const IconMoon = (p: IconProps) => (
     <path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z" />
   </svg>
 );
-
-export const IconMonitor = (p: IconProps) => (
-  <svg {...base} {...p}>
-    <rect x="3.5" y="5" width="17" height="11" rx="1.5" />
-    <path d="M9 19.5h6M12 16v3.5" />
-  </svg>
-);

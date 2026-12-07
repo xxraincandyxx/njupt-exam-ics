@@ -1,24 +1,15 @@
 import { useI18n } from '../lib/i18n';
-import type { ThemePref } from '../lib/theme';
-import { IconMonitor, IconMoon, IconSun } from './icons';
+import type { Theme } from '../lib/theme';
+import { IconMoon, IconSun } from './icons';
 
 interface Props {
-  themePref: ThemePref;
-  onThemePref: (pref: ThemePref) => void;
-}
-
-/** Pointer clicks leave the ring behind in some browsers; keyboard focus
- *  (e.detail === 0) keeps it — that's the accessibility indicator. */
-function noPointerFocus(e: React.MouseEvent<HTMLButtonElement>) {
-  if (e.detail > 0) e.currentTarget.blur();
+  theme: Theme;
+  onToggleTheme: () => void;
 }
 
 /** Language + theme controls, grouped in the masthead. */
-export default function TopControls({ themePref, onThemePref }: Props) {
+export default function TopControls({ theme, onToggleTheme }: Props) {
   const { t, setLang, lang } = useI18n();
-  const themeLabel =
-    themePref === 'system' ? t('themeSystem') : themePref === 'light' ? t('themeLight') : t('themeDark');
-  const ThemeIcon = themePref === 'system' ? IconMonitor : themePref === 'light' ? IconSun : IconMoon;
 
   return (
     <div className="top-controls">
@@ -50,14 +41,20 @@ export default function TopControls({ themePref, onThemePref }: Props) {
         type="button"
         className="theme-btn"
         onClick={(e) => {
-          onThemePref(themePref === 'system' ? 'light' : themePref === 'light' ? 'dark' : 'system');
+          onToggleTheme();
           noPointerFocus(e);
         }}
-        title={themeLabel}
-        aria-label={themeLabel}
+        title={theme === 'dark' ? t('themeToLight') : t('themeToDark')}
+        aria-label={theme === 'dark' ? t('themeToLight') : t('themeToDark')}
       >
-        <ThemeIcon />
+        {theme === 'dark' ? <IconSun /> : <IconMoon />}
       </button>
     </div>
   );
+}
+
+/** Pointer clicks leave the ring behind in some browsers; keyboard focus
+ *  (e.detail === 0) keeps it — that's the accessibility indicator. */
+function noPointerFocus(e: React.MouseEvent<HTMLButtonElement>) {
+  if (e.detail > 0) e.currentTarget.blur();
 }

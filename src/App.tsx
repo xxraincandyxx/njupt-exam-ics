@@ -32,7 +32,7 @@ export default function App() {
 
 function AppBody() {
   const { t, lang } = useI18n();
-  const [themePref, setThemePref] = useTheme();
+  const [theme, toggleTheme] = useTheme();
   const [datasets, setDatasets] = useState<Dataset[]>([]);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [reloadTick, setReloadTick] = useState(0);
@@ -247,7 +247,7 @@ function AppBody() {
           </h1>
           <p className="tagline">{t('tagline')}</p>
         </div>
-        <TopControls themePref={themePref} onThemePref={setThemePref} />
+        <TopControls theme={theme} onToggleTheme={toggleTheme} />
       </header>
 
       <main className="stack">
