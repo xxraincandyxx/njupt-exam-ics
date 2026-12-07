@@ -1,0 +1,123 @@
+import type { Exam } from '../types';
+import { formatDay, formatRange, type DayGroup } from '../lib/format';
+import { IconAlert, IconClock, IconPin } from './icons';
+
+interface Props {
+  groups: DayGroup[];
+  excluded: Set<string>;
+  conflicts: Map<string, Exam[]>;
+  chipSet: Set<string>;
+  onToggleExam: (id: string) => void;
+  onToggleDay: (exams: Exam[]) => void;
+}
+
+export default function ExamList({
+  groups,
+  excluded,
+  conflicts,
+  chipSet,
+  onToggleExam,
+  onToggleDay,
+}: Props) {
+  return (
+    <div className="exam-list">
+      {groups.map((g) => {
+        const excludedCount = g.exams.filter((e) => excluded.has(e.id)).length;
+        const allSelected = excludedCount === 0;
+        const someSelected = excludedCount > 0 && excludedCount < g.exams.length;
+        return (
+          <div key={g.key} className="day-group">
+            <div className="day-head">
+              <label className="day-head-label">
+                <input
+                  type="checkbox"
+                  className="check"
+                  checked={allSelected}
+                  ref={(el) => {
+                    if (el) el.indeterminate = someSelected;
+                  }}
+                  onChange={() => onToggleDay(g.exams)}
+                  aria-label={`Select all exams on ${formatDay(g.date)}`}
+                />
+                <span className="day-title">{formatDay(g.date)}</span>
+              </label>
+              <span className="day-count">
+                {g.exams.length - excludedCount}/{g.exams.length} selected
+              </span>
+            </div>
+            {g.exams.map((e) => (
+              <ExamRow
+                key={e.id}
+                exam={e}
+                selected={!excluded.has(e.id)}
+                conflictWith={conflicts.get(e.id) ?? []}
+                chipSet={chipSet}
+                onToggle={() => onToggleExam(e.id)}
+              />
+            ))}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+interface RowProps {
+  exam: Exam;
+  selected: boolean;
+  conflictWith: Exam[];
+  chipSet: Set<string>;
+  onToggle: () => void;
+}
+
+function ExamRow({ exam: e, selected, conflictWith, chipSet, onToggle }: RowProps) {
+  const MAX_CLASSES = 10;
+  const shownClasses = e.classes.slice(0, MAX_CLASSES);
+  const hidden = e.classes.length - shownClasses.length;
+
+  return (
+    <label className={`exam-row ${selected ? 'is-selected' : ''}`}>
+      <input type="checkbox" className="check" checked={selected} onChange={onToggle} />
+      <span className="exam-main">
+        <span className="exam-top">
+          <span className="exam-title">{e.courseName || e.courseCode || 'Untitled exam'}</span>
+          {conflictWith.length > 0 && (
+            <span
+              className="badge-warn"
+              title={`Overlaps with: ${conflictWith.map((c) => c.courseName).join(', ')}`}
+            >
+              <IconAlert />
+              overlaps ×{conflictWith.length}
+            </span>
+          )}
+        </span>
+        <span className="exam-meta">
+          <span className="exam-time">
+            <IconClock />
+            {formatRange(e.start, e.end)}
+          </span>
+          <span className="exam-room">
+            <IconPin />
+            {e.room || 'TBA'}
+          </span>
+          {e.campus && <span className="exam-campus">{e.campus}</span>}
+        </span>
+        <span className="exam-sub">
+          {e.courseCode && <span className="exam-code">{e.courseCode}</span>}
+          {e.college && <span>{e.college}</span>}
+          {e.teachers.length > 0 && <span>{e.teachers.join(', ')}</span>}
+          {e.studentCount && <span>{e.studentCount} students</span>}
+          {e.sources.length > 0 && <span className="exam-src">{e.sources.join(' · ')}</span>}
+        </span>
+        <span className="exam-classes">
+          {shownClasses.map((c) => (
+            <span key={c} className={`cls ${chipSet.has(c.toUpperCase()) ? 'cls-hl' : ''}`}>
+              {c}
+            </span>
+          ))}
+          {hidden > 0 && <span className="cls-more">+{hidden} more</span>}
+        </span>
+      </span>
+    </label>
+  );
+}

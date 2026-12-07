@@ -1,4 +1,201 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import type { Dataset, Exam } from './types';
+import { mergeExams, parseWorkbookData } from './lib/parse';
+import { buildIcs, icsFileName } from './lib/ics';
+import { findConflicts, groupByDay, dayKey } from './lib/format';
+import SearchPanel, { type ClassStat } from './components/SearchPanel';
+import SourcesBar from './components/SourcesBar';
+import ExamList from './components/ExamList';
+import ActionBar from './components/ActionBar';
+import { IconCalendar } from './components/icons';
+
+function upsert(list: Dataset[], next: Dataset): Dataset[] {
+  const i = list.findIndex((d) => d.id === next.id);
+  if (i >= 0) {
+    const copy = [...list];
+    copy[i] = next;
+    return copy;
+  }
+  return [...list, next];
+}
+
 export default function App() {
+  const [datasets, setDatasets] = useState<Dataset[]>([]);
+  const [chips, setChips] = useState<string[]>([]);
+  const [excluded, setExcluded] = useState<Set<string>>(new Set());
+  const [reminder, setReminder] = useState(false);
+  const bootstrapped = useRef(false);
+
+  // Load bundled schedules once.
+  useEffect(() => {
+    if (bootstrapped.current) return;
+    bootstrapped.current = true;
+    (async () => {
+      let manifest: { datasets: Array<{ file: string; label: string }> };
+      try {
+        const res = await fetch(`${import.meta.env.BASE_URL}data/index.json`);
+        if (!res.ok) throw new Error(`index.json HTTP ${res.status}`);
+        manifest = await res.json();
+      } catch (err) {
+        console.error('Failed to load data manifest', err);
+        return;
+      }
+      for (const entry of manifest.datasets) {
+        const base: Dataset = {
+          id: `bundled:${entry.file}`,
+          label: entry.label,
+          kind: 'bundled',
+          fileName: entry.file,
+          status: 'loading',
+          exams: [],
+          skipped: [],
+          mapping: {},
+        };
+        setDatasets((ds) => upsert(ds, base));
+        try {
+          const res = await fetch(`${import.meta.env.BASE_URL}data/${entry.file}`);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const parsed = parseWorkbookData(await res.arrayBuffer(), entry.label, entry.file);
+          setDatasets((ds) =>
+            upsert(ds, {
+              ...base,
+              status: 'ready',
+              exams: parsed.exams,
+              skipped: parsed.skipped,
+              mapping: parsed.mapping,
+            }),
+          );
+        } catch (err) {
+          setDatasets((ds) =>
+            upsert(ds, {
+              ...base,
+              status: 'error',
+              error: err instanceof Error ? err.message : String(err),
+            }),
+          );
+        }
+      }
+    })();
+  }, []);
+
+  const ready = datasets.filter((d) => d.status === 'ready');
+  const allExams = useMemo(() => mergeExams(ready.flatMap((d) => d.exams)), [datasets]);
+
+  const classStats = useMemo<ClassStat[]>(() => {
+    const map = new Map<string, ClassStat>();
+    for (const e of allExams) {
+      for (const c of e.classes) {
+        const key = c.toUpperCase();
+        const stat = map.get(key);
+        if (stat) stat.count += 1;
+        else map.set(key, { name: c, count: 1 });
+      }
+    }
+    return [...map.values()].sort((a, b) => a.name.localeCompare(b.name));
+  }, [allExams]);
+
+  const matched = useMemo(() => {
+    if (chips.length === 0) return [];
+    const wanted = new Set(chips.map((c) => c.toUpperCase()));
+    return allExams
+      .filter((e) => e.classes.some((c) => wanted.has(c.toUpperCase())))
+      .sort(
+        (a, b) =>
+          a.start.getTime() - b.start.getTime() ||
+          a.courseName.localeCompare(b.courseName, 'zh') ||
+          a.room.localeCompare(b.room, 'zh'),
+      );
+  }, [allExams, chips]);
+
+  const selected = useMemo(
+    () => matched.filter((e) => !excluded.has(e.id)),
+    [matched, excluded],
+  );
+
+  const conflicts = useMemo(() => findConflicts(selected), [selected]);
+  const groups = useMemo(() => groupByDay(selected), [selected]);
+  const matchedDays = useMemo(() => new Set(matched.map((e) => dayKey(e.start))).size, [matched]);
+
+  const chipSet = useMemo(() => new Set(chips.map((c) => c.toUpperCase())), [chips]);
+
+  const handleFiles = useCallback(async (files: File[]) => {
+    for (const file of files) {
+      const id = `upload:${file.name}:${Date.now()}:${Math.random().toString(36).slice(2, 7)}`;
+      const base: Dataset = {
+        id,
+        label: file.name,
+        kind: 'upload',
+        fileName: file.name,
+        status: 'loading',
+        exams: [],
+        skipped: [],
+        mapping: {},
+      };
+      setDatasets((ds) => upsert(ds, base));
+      try {
+        const parsed = parseWorkbookData(await file.arrayBuffer(), file.name, file.name);
+        setDatasets((ds) =>
+          upsert(ds, {
+            ...base,
+            status: 'ready',
+            exams: parsed.exams,
+            skipped: parsed.skipped,
+            mapping: parsed.mapping,
+          }),
+        );
+      } catch (err) {
+        setDatasets((ds) =>
+          upsert(ds, {
+            ...base,
+            status: 'error',
+            error: err instanceof Error ? err.message : String(err),
+          }),
+        );
+      }
+    }
+  }, []);
+
+  const toggleExam = useCallback((id: string) => {
+    setExcluded((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  }, []);
+
+  const toggleDay = useCallback((dayExams: Exam[]) => {
+    setExcluded((prev) => {
+      const next = new Set(prev);
+      const anyExcluded = dayExams.some((e) => next.has(e.id));
+      for (const e of dayExams) {
+        if (anyExcluded) next.delete(e.id);
+        else next.add(e.id);
+      }
+      return next;
+    });
+  }, []);
+
+  const handleDownload = useCallback(() => {
+    if (selected.length === 0) return;
+    const ics = buildIcs(selected, {
+      calendarName: 'NJUPT Exams',
+      reminderMinutes: reminder ? 30 : null,
+    });
+    const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = icsFileName(selected);
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }, [selected, reminder]);
+
+  const hasChips = chips.length > 0;
+  const noMatch = hasChips && matched.length === 0;
+
   return (
     <div className="page">
       <header className="masthead">
@@ -6,10 +203,108 @@ export default function App() {
           考
         </span>
         <div>
-          <h1>NJUPT Exams → Calendar</h1>
-          <p className="tagline">Under construction.</p>
+          <h1>
+            NJUPT Exams <span className="masthead-arrow">→</span> Calendar
+          </h1>
+          <p className="tagline">
+            Find the exams for your class, keep only what you need, and export a tidy .ics
+            calendar file.
+          </p>
         </div>
       </header>
+
+      <main className="stack">
+        <SourcesBar datasets={datasets} onRemove={(id) => setDatasets((ds) => ds.filter((d) => d.id !== id))} onFiles={handleFiles} />
+
+        <section className="card">
+          <div className="card-head">
+            <span className="step-label">01 · Find your class</span>
+            {ready.length > 0 && (
+              <span className="card-side">
+                {allExams.length} sessions available
+              </span>
+            )}
+          </div>
+          <SearchPanel
+            chips={chips}
+            onChipsChange={setChips}
+            classStats={classStats}
+            matchedCount={matched.length}
+            matchedDays={matchedDays}
+          />
+        </section>
+
+        {hasChips && !noMatch && (
+          <section className="card exam-card">
+            <div className="card-head">
+              <span className="step-label">02 · Choose your exams</span>
+              <span className="card-side">
+                Uncheck anything you don’t need — only checked exams are exported.
+              </span>
+            </div>
+            <ExamList
+              groups={groups}
+              excluded={excluded}
+              conflicts={conflicts}
+              chipSet={chipSet}
+              onToggleExam={toggleExam}
+              onToggleDay={toggleDay}
+            />
+          </section>
+        )}
+
+        {noMatch && (
+          <section className="card empty-card">
+            <IconCalendar className="empty-icon" />
+            <p>
+              No exams found for{' '}
+              <strong>{chips.join(', ')}</strong>. Check the class code — it looks like{' '}
+              <code>B230101</code>.
+            </p>
+          </section>
+        )}
+
+        {!hasChips && (
+          <section className="card empty-card">
+            <IconCalendar className="empty-icon" />
+            <p>
+              <strong>{allExams.length} exam sessions</strong> from {ready.length}{' '}
+              schedule{ready.length === 1 ? '' : 's'} loaded. Type your administrative class
+              above, e.g. <code>B230101</code>.
+            </p>
+            <p className="empty-sub">
+              Multiple classes are allowed — separate them with commas. Everything runs in
+              your browser; nothing is uploaded anywhere.
+            </p>
+          </section>
+        )}
+      </main>
+
+      {hasChips && matched.length > 0 && (
+        <ActionBar
+          selectedCount={selected.length}
+          matchedCount={matched.length}
+          conflictCount={conflicts.size}
+          reminder={reminder}
+          onReminder={setReminder}
+          onDownload={handleDownload}
+          onReset={() => setExcluded(new Set())}
+        />
+      )}
+
+      <footer className="footer">
+        <p>
+          Runs entirely in your browser — schedules and files never leave this device.
+          Unofficial tool for NJUPT students; always double-check against official
+          announcements.
+        </p>
+        <p className="footer-links">
+          <a href="https://github.com/raincandy_u/njupt-exam-ics" target="_blank" rel="noreferrer">
+            GitHub
+          </a>{' '}
+          · MIT License
+        </p>
+      </footer>
     </div>
   );
 }

@@ -235,8 +235,7 @@ export function parseWorkbookData(
     }
   } catch (err) {
     throw new ParseError(
-      `Could not read “${fileName}” — is it a valid .xlsx / .xls / .csv file?`,
-      { cause: err },
+      `Could not read “${fileName}” — is it a valid .xlsx / .xls / .csv file? (${String(err)})`,
     );
   }
 

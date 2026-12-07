@@ -7,6 +7,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseExamTime, parseWorkbookData, splitList, ParseError } from '../src/lib/parse';
+import { buildIcs } from '../src/lib/ics';
 import type { Exam } from '../src/types';
 
 let failures = 0;
@@ -120,6 +121,22 @@ try {
   }
 } catch (err) {
   check('GBK csv decodes', false, String(err));
+}
+
+// ---------- ICS generation ----------
+{
+  const f = files[0];
+  const res = parseWorkbookData(readFileSync(join(dataDir, f)), f, f);
+  const ics = buildIcs(res.exams.slice(0, 5), { calendarName: 'NJUPT Exams', reminderMinutes: 30 });
+  const lines = ics.split('\r\n');
+  check('ics: VTIMEZONE block', ics.includes('BEGIN:VTIMEZONE') && ics.includes('TZID:Asia/Shanghai'));
+  check('ics: TZID datetimes', ics.includes('DTSTART;TZID=Asia/Shanghai:'));
+  check('ics: UID + DTSTAMP present', lines.some((l) => l.startsWith('UID:')) && lines.some((l) => l.startsWith('DTSTAMP:')));
+  check('ics: VALARM emitted', ics.includes('BEGIN:VALARM') && ics.includes('TRIGGER:-PT30M'));
+  check('ics: text escaping', ics.includes('\\,') || ics.includes('\\;') || ics.includes('\\n'));
+  check('ics: no line exceeds 75 octets', lines.every((l) => new TextEncoder().encode(l).length <= 75));
+  check('ics: ends with CRLF', ics.endsWith('END:VCALENDAR\r\n'));
+  check('ics: five VEVENTs', (ics.match(/BEGIN:VEVENT/g) ?? []).length === 5);
 }
 
 console.log(`\n${failures === 0 ? 'ALL PASS' : `${failures} FAILURE(S)`} — ${totalExams} real exams parsed`);

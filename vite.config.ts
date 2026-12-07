@@ -5,4 +5,12 @@ import react from '@vitejs/plugin-react';
 export default defineConfig({
   base: './',
   plugins: [react()],
+  build: {
+    rollupOptions: {
+      output: {
+        // Keep the heavy SheetJS parser in its own cacheable chunk.
+        manualChunks: { xlsx: ['xlsx'] },
+      },
+    },
+  },
 });
