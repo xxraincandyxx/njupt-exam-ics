@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /**
- * Generates docs/images/hero.svg — a banner with laptop / tablet / phone
- * frames embedding real screenshots of the app.
+ * Generates the bilingual hero covers — docs/images/hero-en.svg and
+ * docs/images/hero-zh.svg: laptop / tablet / phone frames embedding real
+ * screenshots, beside the copy block.
  *
- * Source JPEGs live in docs/images/src/ (see the repo README for how they
- * are captured). No dependencies: plain Node + base64.
+ * Source JPEGs live in docs/images/src/ (see the repo README). No deps.
  *
  *   node scripts/generate-hero.mjs
  */
@@ -21,10 +21,28 @@ const MUTED = '#7d7669';
 const SEAL = '#b23a25';
 const PAPER = '#f5f2ec';
 const BEZEL = '#1a1917';
-const SANS = `-apple-system, 'Segoe UI', 'PingFang SC', 'Helvetica Neue', Arial, sans-serif`;
+const SANS = `-apple-system, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif`;
 const SERIF = `Georgia, 'Iowan Old Style', 'Times New Roman', serif`;
 
-const svg = `<?xml version="1.0" encoding="UTF-8"?>
+const COPY = {
+  en: {
+    badge: '100% in your browser · no backend',
+    badgeW: 710,
+    tag1: 'Search your class. Keep what you need.',
+    tag2: 'Export a tidy .ics — EN / 中文, light / dark.',
+    out: 'hero-en.svg',
+  },
+  zh: {
+    badge: '100% 浏览器内完成 · 无后端',
+    badgeW: 660,
+    tag1: '按班级查找考试，保留所需场次。',
+    tag2: '导出干净的 .ics —— 中英界面，深浅主题。',
+    out: 'hero-zh.svg',
+  },
+};
+
+function hero(c) {
+  return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1350" viewBox="0 0 2400 1350" font-family="${SANS}">
   <defs>
     <filter id="lift" x="-20%" y="-20%" width="140%" height="150%">
@@ -77,18 +95,22 @@ const svg = `<?xml version="1.0" encoding="UTF-8"?>
   <!-- ==================== copy (left) ==================== -->
 
   <g transform="translate(140,430)">
-    <rect width="710" height="92" rx="46" fill="${SEAL}"/>
-    <text x="355" y="60" text-anchor="middle" font-size="38" font-weight="600" fill="#fffdf9" letter-spacing="0.5">100% in your browser · no backend</text>
+    <rect width="${c.badgeW}" height="92" rx="46" fill="${SEAL}"/>
+    <text x="${c.badgeW / 2}" y="60" text-anchor="middle" font-size="38" font-weight="600" fill="#fffdf9" letter-spacing="0.5">${c.badge}</text>
   </g>
 
   <text x="140" y="700" font-family="${SERIF}" font-size="104" font-weight="700" fill="${INK}" letter-spacing="-1">NJUPT Exams</text>
   <text x="140" y="830" font-family="${SERIF}" font-size="104" font-weight="700" fill="${INK}" letter-spacing="-1">→ Calendar</text>
 
-  <text x="140" y="935" font-size="46" fill="${MUTED}">Search your class. Keep what you need.</text>
-  <text x="140" y="1000" font-size="46" fill="${MUTED}">Export a tidy .ics — EN / 中文, light / dark.</text>
+  <text x="140" y="935" font-size="46" fill="${MUTED}">${c.tag1}</text>
+  <text x="140" y="1000" font-size="46" fill="${MUTED}">${c.tag2}</text>
 </svg>
 `;
+}
 
-const out = join(here, '..', 'docs', 'images', 'hero.svg');
-writeFileSync(out, svg);
-console.log(`wrote ${out} (${Math.round(svg.length / 1024)} KB)`);
+for (const c of Object.values(COPY)) {
+  const out = join(here, '..', 'docs', 'images', c.out);
+  const svg = hero(c);
+  writeFileSync(out, svg);
+  console.log(`wrote ${c.out} (${Math.round(svg.length / 1024)} KB)`);
+}
