@@ -80,11 +80,9 @@ pnpm build      # 生产构建
 内置工作流会在每次 push 到 `master`/`main` 时构建并发布——只需在
 **Settings → Pages → Source** 里选择 **GitHub Actions** 一次。
 
-## 参考与支持
-
-- README 设计参考了
-  [deepseek-harness-mobile](https://github.com/sorsama/deepseek-harness-mobile)——欢迎去看看。
-- [☕ 请作者喝杯咖啡](https://buymeacoffee.com/xxraincandyxx)——如果它帮你省了点时间。
+<p align="center">
+  <a href="https://buymeacoffee.com/xxraincandyxx"><img src="docs/images/bmc-button.svg" alt="请作者喝杯咖啡" width="220"></a>
+</p>
 
 ---
 
