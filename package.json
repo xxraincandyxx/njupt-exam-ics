@@ -10,7 +10,8 @@
   "description": "Search university exam schedules by class and export a tidy .ics calendar — runs entirely in the browser.",
   "scripts": {
     "dev": "node scripts/sync-data.mjs && vite",
-    "build": "node scripts/sync-data.mjs && tsc --noEmit && vite build",
+    "build": "node scripts/sync-data.mjs && vite build",
+    "typecheck": "tsc --noEmit",
     "preview": "node scripts/sync-data.mjs && vite preview",
     "sync-data": "node scripts/sync-data.mjs",
     "smoke": "tsx scripts/smoke.ts"
@@ -18,10 +19,10 @@
   "dependencies": {
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "xlsx": "^0.18.5"
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
   },
   "devDependencies": {
-    "@types/node": "^26.6.11",
+    "@types/node": "^22.10.2",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
     "@vitejs/plugin-react": "^4.3.4",
