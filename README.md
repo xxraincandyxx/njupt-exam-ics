@@ -1,19 +1,32 @@
-# NJUPT Exams → Calendar
+<p align="center">
+  <img src="docs/images/hero.svg" alt="NJUPT Exams → Calendar, on a laptop, tablet and phone" width="100%">
+</p>
 
-Search exam schedules by administrative class, keep only what you need, and export a
-tidy `.ics` calendar — **entirely in your browser**.
+<h1 align="center">NJUPT Exams → Calendar</h1>
 
-![screenshot](docs/screenshot.png)
+<p align="center">
+  Search exam schedules by administrative class, keep what you need, export a tidy <code>.ics</code> —<br>
+  entirely in your browser. <b>No backend. No tracking.</b>
+</p>
 
-**https://xxraincandyxx.github.io/njupt-exam-ics/**
+<p align="center">
+  <a href="https://xxraincandyxx.github.io/njupt-exam-ics/"><img alt="Live site" src="https://img.shields.io/badge/live-njupt--exam--ics-b23a25?style=flat-square"></a>
+  <a href="https://github.com/xxraincandyxx/njupt-exam-ics/actions/workflows/deploy.yml"><img alt="Deploy" src="https://img.shields.io/github/actions/workflow/status/xxraincandyxx/njupt-exam-ics/deploy.yml?branch=master&style=flat-square&label=deploy"></a>
+  <img alt="EN · 中文" src="https://img.shields.io/badge/EN-%C2%B7%20%E4%B8%AD%E6%96%87-211e18?style=flat-square">
+  <img alt="light · dark" src="https://img.shields.io/badge/light-%C2%B7%20dark-211e18?style=flat-square">
+  <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-blue?style=flat-square"></a>
+</p>
 
-## Features
+## What it does
 
-- **Class search** — multiple classes, live suggestions, per-class session counts
-- **Pick & export** — day grouping, per-day select-all, time-clash warnings
-- **RFC 5545 `.ics`** — `Asia/Shanghai` VTIMEZONE, optional 30-min alarms
-- **Bring your own table** — drag in an `.xlsx` / `.xls` / `.csv`; parsed locally
-- **EN / 中文 · light / dark** — no backend, no tracking
+- **Class search** — one or more administrative classes, live suggestions, per-class session counts.
+- **Pick what you need** — exams grouped by day, per-day select-all, time-clash warnings.
+- **Export `.ics`** — RFC 5545 with `Asia/Shanghai` VTIMEZONE and optional 30-min alarms; imports
+  cleanly into Apple Calendar, Google Calendar and Outlook.
+- **Bring your own table** — drag in an `.xlsx` / `.xls` / `.csv`; the parser auto-detects headers,
+  tolerates reordered/extra columns, `2026年11月3日 13:30～15:20`-style times, Excel date cells and
+  GBK-encoded CSV. Rows that can't be parsed are reported, never dropped silently.
+- **Private & bilingual** — everything runs locally; EN / 中文, light / dark.
 
 ## Table format
 
@@ -25,15 +38,9 @@ tidy `.ics` calendar — **entirely in your browser**.
 | 考试教室 / 教室名称 / 考场 | Room | | 教东-501 |
 | 校区 / 开课学院 / 任课教师 / 人数 / 学生所在学院 | Optional context | | 仙林 |
 
-The header row is auto-detected; column order doesn't matter; extra columns are
-ignored. Most time spellings work (`2026年11月3日 13:30～15:20`, `2026/11/3 9:00`,
-Excel date cells, full-width punctuation…). CSV in UTF-8 / UTF-16 / GBK is fine.
-Rows that can't be parsed are listed under **Import notes**, never dropped
-silently.
-
 ## Develop
 
-Requires Node 20.11+, pnpm (pinned via `packageManager`).
+Requires Node 20.11+ and pnpm (pinned via `packageManager`).
 
 ```bash
 pnpm install
@@ -43,14 +50,14 @@ pnpm typecheck  # tsc --noEmit
 pnpm build      # production build
 ```
 
-**Add a schedule:** drop an `.xlsx` / `.csv` into [`data/`](data/) named like
-`2026-2027-2.xlsx`, optionally set a display label in
-[`data/labels.json`](data/labels.json), push. Deploys automatically.
+**Add a schedule:** drop an `.xlsx` / `.csv` into [`data/`](data/) named like `2026-2027-2.xlsx`,
+optionally set a label in [`data/labels.json`](data/labels.json), push.
 
 ## Deploy
 
-The included workflow publishes on every push to `master`/`main` — just set
-**Settings → Pages → Source: GitHub Actions** once. Relative base path, works
-under any repo name.
+The included workflow builds and publishes on every push to `master`/`main` — set
+**Settings → Pages → Source: GitHub Actions** once.
 
-*Unofficial student tool — verify against official announcements. [MIT](LICENSE).*
+---
+
+*Unofficial student tool — always verify against official announcements.*
