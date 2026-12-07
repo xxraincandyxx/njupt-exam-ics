@@ -133,7 +133,9 @@ export default function App() {
   );
 
   const conflicts = useMemo(() => findConflicts(selected), [selected]);
-  const groups = useMemo(() => groupByDay(selected), [selected]);
+  // Render every matched exam — excluded ones stay visible (struck through)
+  // so they can be re-checked. Only the export uses the selected subset.
+  const groups = useMemo(() => groupByDay(matched), [matched]);
   const matchedDays = useMemo(() => new Set(matched.map((e) => dayKey(e.start))).size, [matched]);
 
   const chipSet = useMemo(() => new Set(chips.map((c) => c.toUpperCase())), [chips]);
