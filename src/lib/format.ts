@@ -21,13 +21,13 @@ const fmtTimeFmt = new Intl.DateTimeFormat('en-US', {
 /** "Tuesday, Nov 3, 2026" */
 export const formatDay = (d: Date) => fmtDayLong.format(d);
 
-export const formatTime = (d: Date) => fmtTimeFmt.format(d);
+const formatTime = (d: Date) => fmtTimeFmt.format(d);
 
 export const formatRange = (a: Date, b: Date) =>
   `${formatTime(a)}–${formatTime(b)}`;
 
 /** True when two exam sessions share any wall-clock time. */
-export const overlaps = (a: Exam, b: Exam) =>
+const overlaps = (a: Exam, b: Exam) =>
   a.start.getTime() < b.end.getTime() && b.start.getTime() < a.end.getTime();
 
 /**

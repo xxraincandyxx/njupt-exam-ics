@@ -14,13 +14,6 @@ const base = {
   'aria-hidden': true,
 };
 
-export const IconSearch = (p: IconProps) => (
-  <svg {...base} {...p}>
-    <circle cx="11" cy="11" r="7" />
-    <path d="m20 20-3.5-3.5" />
-  </svg>
-);
-
 export const IconClock = (p: IconProps) => (
   <svg {...base} {...p}>
     <circle cx="12" cy="12" r="9" />
@@ -32,14 +25,6 @@ export const IconPin = (p: IconProps) => (
   <svg {...base} {...p}>
     <path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z" />
     <circle cx="12" cy="10" r="2.5" />
-  </svg>
-);
-
-export const IconUsers = (p: IconProps) => (
-  <svg {...base} {...p}>
-    <circle cx="9" cy="8" r="3.5" />
-    <path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5" />
-    <path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M17.7 15.2c2 .7 3.4 2.2 3.8 4.8" />
   </svg>
 );
 

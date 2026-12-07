@@ -34,6 +34,7 @@ export default function SourcesBar({ datasets, onRemove, onFiles }: Props) {
               key={d.id}
               className={`source-chip is-${d.status}`}
               title={d.status === 'error' ? d.error : `${d.exams.length} exam sessions`}
+              aria-label={d.status === 'error' ? `${d.label}: ${d.error}` : undefined}
             >
               {d.status === 'loading' && <IconSpinner />}
               {d.status === 'ready' && <IconCheck className="ok" />}
@@ -55,13 +56,38 @@ export default function SourcesBar({ datasets, onRemove, onFiles }: Props) {
         </div>
       )}
 
+      {datasets.some((d) => d.status === 'ready' && d.skipped.length > 0) && (
+        <details className="import-summary">
+          <summary>Import notes</summary>
+          {datasets
+            .filter((d) => d.status === 'ready' && d.skipped.length > 0)
+            .map((d) => (
+              <div key={d.id} className="import-note">
+                <strong>{d.label}</strong>
+                <span>
+                  {d.exams.length} rows imported · {d.skipped.length} skipped
+                </span>
+                <ul>
+                  {d.skipped.slice(0, 20).map((s) => (
+                    <li key={s.row}>row {s.row}: {s.reason}</li>
+                  ))}
+                  {d.skipped.length > 20 && <li>… and {d.skipped.length - 20} more</li>}
+                </ul>
+              </div>
+            ))}
+        </details>
+      )}
+
       <div
         className={`dropzone ${dragging ? 'is-drag' : ''}`}
         onClick={() => inputRef.current?.click()}
         role="button"
         tabIndex={0}
         onKeyDown={(e) => {
-          if (e.key === 'Enter' || e.key === ' ') inputRef.current?.click();
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            inputRef.current?.click();
+          }
         }}
         onDragEnter={(e) => {
           e.preventDefault();
@@ -85,7 +111,7 @@ export default function SourcesBar({ datasets, onRemove, onFiles }: Props) {
           type="file"
           hidden
           multiple
-          accept=".xlsx,.xls,.csv,.tsv,text/csv,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+          accept=".xlsx,.xls,.csv,text/csv,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
           onChange={(e) => {
             onFiles([...(e.target.files ?? [])]);
             e.target.value = '';
@@ -152,9 +178,9 @@ export default function SourcesBar({ datasets, onRemove, onFiles }: Props) {
           Accepted time formats include <code>2026-11-03(13:30-15:20)</code>,{' '}
           <code>2026年11月3日 13:30～15:20</code>, <code>2026/11/3 9:00</code>, plain Excel
           date cells, full-width punctuation, and more. If only a start time is given, a
-          standard 110-minute exam is assumed. Rows that cannot be parsed are listed in the
-          import summary instead of failing silently. CSV files in UTF-8, UTF-16 or legacy
-          GBK encodings are all supported.
+          standard 110-minute exam is assumed. Rows that cannot be parsed are listed
+          under “Import notes” instead of failing silently. CSV files in UTF-8,
+          UTF-16 or legacy GBK encodings are all supported.
         </p>
       </details>
     </section>

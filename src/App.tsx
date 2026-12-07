@@ -7,7 +7,7 @@ import SearchPanel, { type ClassStat } from './components/SearchPanel';
 import SourcesBar from './components/SourcesBar';
 import ExamList from './components/ExamList';
 import ActionBar from './components/ActionBar';
-import { IconCalendar } from './components/icons';
+import { IconAlert, IconCalendar } from './components/icons';
 
 function upsert(list: Dataset[], next: Dataset): Dataset[] {
   const i = list.findIndex((d) => d.id === next.id);
@@ -21,65 +21,85 @@ function upsert(list: Dataset[], next: Dataset): Dataset[] {
 
 export default function App() {
   const [datasets, setDatasets] = useState<Dataset[]>([]);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [reloadTick, setReloadTick] = useState(0);
   const [chips, setChips] = useState<string[]>([]);
   const [excluded, setExcluded] = useState<Set<string>>(new Set());
   const [reminder, setReminder] = useState(false);
-  const bootstrapped = useRef(false);
+  const inFlight = useRef(false);
 
-  // Load bundled schedules once.
+  // Load bundled schedules. The in-flight guard keeps StrictMode's
+  // double-invoked effect from fetching twice.
   useEffect(() => {
-    if (bootstrapped.current) return;
-    bootstrapped.current = true;
+    if (inFlight.current) return;
+    inFlight.current = true;
+    setLoadError(null);
     (async () => {
-      let manifest: { datasets: Array<{ file: string; label: string }> };
       try {
         const res = await fetch(`${import.meta.env.BASE_URL}data/index.json`);
-        if (!res.ok) throw new Error(`index.json HTTP ${res.status}`);
-        manifest = await res.json();
-      } catch (err) {
-        console.error('Failed to load data manifest', err);
-        return;
-      }
-      for (const entry of manifest.datasets) {
-        const base: Dataset = {
-          id: `bundled:${entry.file}`,
-          label: entry.label,
-          kind: 'bundled',
-          fileName: entry.file,
-          status: 'loading',
-          exams: [],
-          skipped: [],
-          mapping: {},
+        if (!res.ok) throw new Error(`schedule index HTTP ${res.status}`);
+        const manifest = (await res.json()) as {
+          datasets: Array<{ file: string; label: string }>;
         };
-        setDatasets((ds) => upsert(ds, base));
-        try {
-          const res = await fetch(`${import.meta.env.BASE_URL}data/${entry.file}`);
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          const parsed = parseWorkbookData(await res.arrayBuffer(), entry.label, entry.file);
-          setDatasets((ds) =>
-            upsert(ds, {
-              ...base,
-              status: 'ready',
-              exams: parsed.exams,
-              skipped: parsed.skipped,
-              mapping: parsed.mapping,
-            }),
-          );
-        } catch (err) {
-          setDatasets((ds) =>
-            upsert(ds, {
-              ...base,
-              status: 'error',
-              error: err instanceof Error ? err.message : String(err),
-            }),
-          );
-        }
+
+        setDatasets((ds) => [
+          ...ds,
+          ...manifest.datasets.map((entry) => ({
+            id: `bundled:${entry.file}`,
+            label: entry.label,
+            kind: 'bundled' as const,
+            status: 'loading' as const,
+            exams: [],
+            skipped: [],
+          })),
+        ]);
+
+        await Promise.all(
+          manifest.datasets.map(async (entry) => {
+            const base: Dataset = {
+              id: `bundled:${entry.file}`,
+              label: entry.label,
+              kind: 'bundled',
+              status: 'loading',
+              exams: [],
+              skipped: [],
+            };
+            try {
+              const res = await fetch(`${import.meta.env.BASE_URL}data/${entry.file}`);
+              if (!res.ok) throw new Error(`HTTP ${res.status}`);
+              const parsed = parseWorkbookData(await res.arrayBuffer(), entry.label, entry.file);
+              setDatasets((ds) =>
+                upsert(ds, {
+                  ...base,
+                  status: 'ready',
+                  exams: parsed.exams,
+                  skipped: parsed.skipped,
+                }),
+              );
+            } catch (err) {
+              setDatasets((ds) =>
+                upsert(ds, {
+                  ...base,
+                  status: 'error',
+                  error: err instanceof Error ? err.message : String(err),
+                }),
+              );
+            }
+          }),
+        );
+      } catch (err) {
+        setLoadError(err instanceof Error ? err.message : String(err));
+      } finally {
+        inFlight.current = false;
       }
     })();
-  }, []);
+  }, [reloadTick]);
 
   const ready = datasets.filter((d) => d.status === 'ready');
-  const allExams = useMemo(() => mergeExams(ready.flatMap((d) => d.exams)), [datasets]);
+  const allExams = useMemo(
+    () => mergeExams(datasets.filter((d) => d.status === 'ready').flatMap((d) => d.exams)),
+    [datasets],
+  );
 
   const classStats = useMemo<ClassStat[]>(() => {
     const map = new Map<string, ClassStat>();
@@ -125,11 +145,9 @@ export default function App() {
         id,
         label: file.name,
         kind: 'upload',
-        fileName: file.name,
         status: 'loading',
         exams: [],
         skipped: [],
-        mapping: {},
       };
       setDatasets((ds) => upsert(ds, base));
       try {
@@ -140,7 +158,6 @@ export default function App() {
             status: 'ready',
             exams: parsed.exams,
             skipped: parsed.skipped,
-            mapping: parsed.mapping,
           }),
         );
       } catch (err) {
@@ -229,6 +246,7 @@ export default function App() {
             chips={chips}
             onChipsChange={setChips}
             classStats={classStats}
+            chipSet={chipSet}
             matchedCount={matched.length}
             matchedDays={matchedDays}
           />
@@ -254,18 +272,7 @@ export default function App() {
           </section>
         )}
 
-        {noMatch && (
-          <section className="card empty-card">
-            <IconCalendar className="empty-icon" />
-            <p>
-              No exams found for{' '}
-              <strong>{chips.join(', ')}</strong>. Check the class code — it looks like{' '}
-              <code>B230101</code>.
-            </p>
-          </section>
-        )}
-
-        {!hasChips && (
+        {!hasChips && !loadError && datasets.length > 0 && (
           <section className="card empty-card">
             <IconCalendar className="empty-icon" />
             <p>
@@ -277,6 +284,26 @@ export default function App() {
               Multiple classes are allowed — separate them with commas. Everything runs in
               your browser; nothing is uploaded anywhere.
             </p>
+          </section>
+        )}
+
+        {loadError && (
+          <section className="card empty-card" role="alert">
+            <IconAlert className="empty-icon" />
+            <p>
+              Couldn’t load the bundled schedules: <strong>{loadError}</strong>
+            </p>
+            <p className="empty-sub">
+              Check your connection and try again — or use the drop zone above to load a
+              schedule file yourself.
+            </p>
+            <button
+              type="button"
+              className="btn-retry"
+              onClick={() => setReloadTick((t) => t + 1)}
+            >
+              Retry
+            </button>
           </section>
         )}
       </main>

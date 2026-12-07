@@ -26,7 +26,8 @@ files and everything else happens client-side.
 
 ## Development
 
-Requires Node 20+ and pnpm.
+Requires Node 20.11+ (see `engines`) and pnpm (version pinned via
+`packageManager` — Corepack handles it).
 
 ```bash
 pnpm install
@@ -70,9 +71,9 @@ Accepted time spellings include `2026-11-03(13:30-15:20)`,
 `2026年11月3日 13:30～15:20`, `2026/11/3 9:00`, plain Excel date cells,
 full-width punctuation, and more. If only a start time is given, a standard
 110-minute exam is assumed. Class lists may use `,` `，` `;` `；` `、` or line
-breaks as separators. Rows that cannot be parsed are reported in the import
-summary instead of failing silently. CSV files in UTF-8, UTF-16 or legacy GBK
-encodings are all supported.
+breaks as separators. Rows that cannot be parsed are listed under “Import
+notes” in the schedules card instead of failing silently. CSV files in UTF-8,
+UTF-16 or legacy GBK encodings are all supported.
 
 ## Deploying to GitHub Pages
 

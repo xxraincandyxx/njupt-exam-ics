@@ -12,6 +12,8 @@ interface Props {
   chips: string[];
   onChipsChange: (chips: string[]) => void;
   classStats: ClassStat[];
+  /** Upper-cased chips, shared with the exam list highlight. */
+  chipSet: Set<string>;
   matchedCount: number;
   matchedDays: number;
 }
@@ -22,17 +24,18 @@ export default function SearchPanel({
   chips,
   onChipsChange,
   classStats,
+  chipSet,
   matchedCount,
   matchedDays,
 }: Props) {
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
-  const inputRef = useRef<HTMLInputElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
 
-  const chipSet = useMemo(
-    () => new Set(chips.map((c) => c.toUpperCase())),
-    [chips],
+  const statMap = useMemo(
+    () => new Map(classStats.map((c) => [c.name.toUpperCase(), c] as const)),
+    [classStats],
   );
 
   const suggestions = useMemo(() => {
@@ -52,8 +55,7 @@ export default function SearchPanel({
   const addChip = (raw: string) => {
     const t = raw.trim();
     if (!t) return;
-    const upper = t.toUpperCase();
-    if (!chipSet.has(upper)) {
+    if (!chipSet.has(t.toUpperCase())) {
       onChipsChange([...chips, t]);
     }
     setQuery('');
@@ -65,6 +67,9 @@ export default function SearchPanel({
   };
 
   const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    // While an IME is composing, keys belong to the input method.
+    if (e.nativeEvent.isComposing) return;
+
     if (e.key === 'ArrowDown') {
       e.preventDefault();
       setOpen(true);
@@ -74,19 +79,14 @@ export default function SearchPanel({
       setActive((i) => Math.max(i - 1, -1));
     } else if (e.key === 'Enter') {
       e.preventDefault();
-      const pick = open && active >= 0 ? suggestions[active] : undefined;
-      addChip(pick ? pick.name : query);
+      addChip(open && active >= 0 ? suggestions[active].name : query);
       setOpen(false);
-    } else if (e.key === ',' || e.key === ' ' || e.key === 'Tab') {
-      if (query.trim()) {
-        e.preventDefault();
-        addChip(query);
-        setOpen(false);
-      }
-    } else if (e.key === 'Backspace') {
-      if (!query && chips.length > 0) {
-        onChipsChange(chips.slice(0, -1));
-      }
+    } else if ((e.key === ',' || e.key === ' ') && query.trim()) {
+      e.preventDefault();
+      addChip(query);
+      setOpen(false);
+    } else if (e.key === 'Backspace' && !query && chips.length > 0) {
+      onChipsChange(chips.slice(0, -1));
     } else if (e.key === 'Escape') {
       setQuery('');
       setOpen(false);
@@ -96,34 +96,52 @@ export default function SearchPanel({
 
   const onPaste = (e: React.ClipboardEvent<HTMLInputElement>) => {
     const text = e.clipboardData.getData('text');
-    if (/[,，;；、\n\t]/.test(text)) {
+    if (/[,，;；、|\n\r\t]+| {2,}/.test(text)) {
       e.preventDefault();
-      for (const part of text.split(/[,，;；、\n\t]+/)) addChip(part);
+      for (const part of text.split(/[,，;；、|\n\r\t]+| {2,}/)) addChip(part);
     }
   };
 
-  const commitIfComplete = () => {
-    if (query.trim()) addChip(query);
+  const onBlur = (e: React.FocusEvent) => {
+    // Focus moving anywhere inside the search box (chip ✕, suggestions) is
+    // not a real blur; suggestions use mousedown+preventDefault so they are
+    // covered by relatedTarget already pointing back into the container.
+    if (e.relatedTarget && containerRef.current?.contains(e.relatedTarget)) return;
     setOpen(false);
+    setActive(-1);
+    // Commit only what is unambiguously a known class; anything else stays
+    // in the input for the user to finish.
+    const q = query.trim();
+    if (q && statMap.has(q.toUpperCase())) addChip(q);
   };
 
+  const dropdownId = 'class-suggestions';
+
   return (
-    <div className="search">
+    <div className="search" ref={containerRef}>
       <div className={`chipbox ${open ? 'is-open' : ''}`}>
         {chips.map((c) => {
-          const stat = classStats.find((s) => s.name.toUpperCase() === c.toUpperCase());
+          const stat = statMap.get(c.toUpperCase());
           return (
-            <span key={c} className={`chip ${stat ? '' : 'chip-unknown'}`} title={stat ? `${stat.count} sessions` : 'Not found in loaded schedules'}>
+            <span
+              key={c}
+              className={`chip ${stat ? '' : 'chip-unknown'}`}
+              title={stat ? `${stat.count} sessions` : 'Not found in loaded schedules'}
+            >
               {c}
               {stat && <em>{stat.count}</em>}
-              <button type="button" className="chip-x" aria-label={`Remove ${c}`} onClick={() => removeChip(c)}>
+              <button
+                type="button"
+                className="chip-x"
+                aria-label={`Remove ${c}`}
+                onClick={() => removeChip(c)}
+              >
                 <IconX />
               </button>
             </span>
           );
         })}
         <input
-          ref={inputRef}
           className="chipbox-input"
           placeholder={chips.length === 0 ? 'Type a class, e.g. B230101' : 'Add another class…'}
           value={query}
@@ -133,20 +151,31 @@ export default function SearchPanel({
             setActive(-1);
           }}
           onFocus={() => setOpen(true)}
-          onBlur={() => window.setTimeout(() => { setOpen(false); commitIfComplete(); }, 120)}
+          onBlur={onBlur}
           onKeyDown={onKeyDown}
           onPaste={onPaste}
           spellCheck={false}
           autoComplete="off"
           aria-label="Class code"
+          role="combobox"
+          aria-expanded={open && suggestions.length > 0}
+          aria-controls={dropdownId}
+          aria-activedescendant={
+            open && active >= 0 ? `${dropdownId}-opt-${active}` : undefined
+          }
         />
       </div>
 
-      <div className={`suggest ${open && suggestions.length > 0 ? 'is-open' : ''}`} role="listbox">
+      <div
+        id={dropdownId}
+        className={`suggest ${open && suggestions.length > 0 ? 'is-open' : ''}`}
+        role="listbox"
+      >
         {suggestions.map((s, i) => (
           <button
             type="button"
             key={s.name}
+            id={`${dropdownId}-opt-${i}`}
             role="option"
             aria-selected={i === active}
             className={`suggest-item ${i === active ? 'is-active' : ''} ${chipSet.has(s.name.toUpperCase()) ? 'is-chosen' : ''}`}
@@ -154,7 +183,6 @@ export default function SearchPanel({
             onMouseDown={(e) => {
               e.preventDefault();
               addChip(s.name);
-              inputRef.current?.focus();
             }}
           >
             <span className="suggest-name">{s.name}</span>
@@ -166,8 +194,8 @@ export default function SearchPanel({
       <div className="search-hint">
         {chips.length === 0 ? (
           <>
-            Type one or more class codes — separate them with commas. Tip: press Enter to
-            accept the top suggestion.
+            One or more class codes, separated by commas — suggestions open as you
+            type. Unknown codes are kept but marked with a dashed outline.
           </>
         ) : matchedCount > 0 ? (
           <>

@@ -166,7 +166,7 @@ export function parseExamTime(v: unknown): TimeInterval | null {
 }
 
 /** FNV-1a 32-bit hash → stable short id. */
-export function hashId(s: string): string {
+function hashId(s: string): string {
   let h = 0x811c9dc5;
   for (let i = 0; i < s.length; i++) {
     h ^= s.charCodeAt(i);
@@ -371,7 +371,6 @@ export function parseWorkbookData(
     exams,
     skipped,
     totalRows: Math.max(0, rows.length - headerIdx - 1),
-    sheetName: wb.SheetNames[0],
     mapping,
   };
 }

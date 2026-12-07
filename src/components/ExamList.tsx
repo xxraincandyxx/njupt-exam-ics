@@ -2,6 +2,9 @@ import type { Exam } from '../types';
 import { formatDay, formatRange, type DayGroup } from '../lib/format';
 import { IconAlert, IconClock, IconPin } from './icons';
 
+/** Max class chips shown per row before collapsing into "+N more". */
+const MAX_CLASSES = 10;
+
 interface Props {
   groups: DayGroup[];
   excluded: Set<string>;
@@ -40,7 +43,7 @@ export default function ExamList({
                     if (el) el.indeterminate = someSelected;
                   }}
                   onChange={() => onToggleDay(g.exams)}
-                  aria-label={`Select all exams on ${formatDay(g.date)}`}
+                  aria-label={`Toggle all exams on ${formatDay(g.date)}`}
                 />
                 <span className="day-title">{formatDay(g.date)}</span>
               </label>
@@ -76,20 +79,28 @@ interface RowProps {
 }
 
 function ExamRow({ exam: e, selected, conflictWith, chipSet, showSource, onToggle }: RowProps) {
-  const MAX_CLASSES = 10;
   const shownClasses = e.classes.slice(0, MAX_CLASSES);
   const hidden = e.classes.length - shownClasses.length;
 
   return (
     <label className={`exam-row ${selected ? 'is-selected' : ''}`}>
-      <input type="checkbox" className="check" checked={selected} onChange={onToggle} />
+      <input
+        type="checkbox"
+        className="check"
+        checked={selected}
+        onChange={onToggle}
+        aria-label={`${selected ? 'Exclude' : 'Include'} ${e.courseName || e.courseCode || 'this exam'}`}
+      />
       <span className="exam-main">
         <span className="exam-top">
           <span className="exam-title">{e.courseName || e.courseCode || 'Untitled exam'}</span>
           {conflictWith.length > 0 && (
             <span
               className="badge-warn"
-              title={`Overlaps with: ${conflictWith.map((c) => c.courseName).join(', ')}`}
+              title={`Overlaps with: ${conflictWith
+                .map((c) => c.courseName)
+                .filter(Boolean)
+                .join(', ')}`}
             >
               <IconAlert />
               overlaps ×{conflictWith.length}
@@ -122,7 +133,11 @@ function ExamRow({ exam: e, selected, conflictWith, chipSet, showSource, onToggl
               {c}
             </span>
           ))}
-          {hidden > 0 && <span className="cls-more">+{hidden} more</span>}
+          {hidden > 0 && (
+            <span className="cls-more" title={e.classes.slice(MAX_CLASSES).join(' ')}>
+              +{hidden} more
+            </span>
+          )}
         </span>
       </span>
     </label>

@@ -32,14 +32,19 @@ export default function ActionBar({
               className="ab-conflict"
               title="Some selected exams share the same time slot — you can only attend one of them."
             >
-              <IconAlert /> {conflictCount} exam{conflictCount === 1 ? '' : 's'} overlap
-              {conflictCount === 1 ? 's' : ''}
+              <IconAlert /> {conflictCount} overlapping exam
+              {conflictCount === 1 ? '' : 's'}
             </span>
           )}
         </div>
         <div className="ab-actions">
-          <button type="button" className="ab-reset" onClick={onReset}>
-            Reset
+          <button
+            type="button"
+            className="ab-reset"
+            onClick={onReset}
+            title="Re-check every exam in the list"
+          >
+            Re-check all
           </button>
           <label className="ab-reminder">
             <input

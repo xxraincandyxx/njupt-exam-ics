@@ -3,6 +3,10 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
+  "packageManager": "pnpm@11.28.5",
+  "engines": {
+    "node": ">=20.11"
+  },
   "description": "Search university exam schedules by class and export a tidy .ics calendar — runs entirely in the browser.",
   "scripts": {
     "dev": "node scripts/sync-data.mjs && vite",

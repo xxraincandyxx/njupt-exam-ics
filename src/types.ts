@@ -32,7 +32,6 @@ export interface ParseResult {
   skipped: SkippedRow[];
   /** Total data rows seen under the header. */
   totalRows: number;
-  sheetName: string;
   /** Detected column mapping: field → header text as it appeared. */
   mapping: Partial<Record<ExamField, string>>;
 }
@@ -54,11 +53,8 @@ export interface Dataset {
   label: string;
   /** Where the data came from: 'bundled' or 'upload'. */
   kind: 'bundled' | 'upload';
-  /** File name for bundled datasets, original file name for uploads. */
-  fileName: string;
   status: 'loading' | 'ready' | 'error';
   exams: Exam[];
   skipped: SkippedRow[];
-  mapping: Partial<Record<ExamField, string>>;
   error?: string;
 }
