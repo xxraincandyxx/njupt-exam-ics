@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/hero.svg" alt="NJUPT Exams → Calendar, on a laptop, tablet and phone" width="100%">
+  <img src="docs/images/hero-en.svg" alt="NJUPT Exams → Calendar, on a laptop, tablet and phone" width="100%">
 </p>
 
 <h1 align="center">NJUPT Exams → Calendar</h1>
@@ -15,6 +15,17 @@
   <img alt="EN · 中文" src="https://img.shields.io/badge/EN-%C2%B7%20%E4%B8%AD%E6%96%87-211e18?style=flat-square">
   <img alt="light · dark" src="https://img.shields.io/badge/light-%C2%B7%20dark-211e18?style=flat-square">
   <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-blue?style=flat-square"></a>
+</p>
+
+<p align="center">
+  <b>English</b> · <a href="README.zh-CN.md">简体中文</a>
+</p>
+
+<p align="center">
+  <img src="docs/images/promo-search.svg" width="23.5%" alt="Find your class — search with live suggestions">
+  <img src="docs/images/promo-pick.svg" width="23.5%" alt="Keep what you need — day grouping and clash warnings">
+  <img src="docs/images/promo-export.svg" width="23.5%" alt="One tidy .ics — RFC 5545 with alarms">
+  <img src="docs/images/promo-private.svg" width="23.5%" alt="Private by design — no backend, no tracking">
 </p>
 
 ## What it does
