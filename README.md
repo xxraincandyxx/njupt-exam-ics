@@ -49,6 +49,12 @@
 | 考试教室 / 教室名称 / 考场 | Room | | 教东-501 |
 | 校区 / 开课学院 / 任课教师 / 人数 / 学生所在学院 | Optional context | | 仙林 |
 
+## Media assets
+
+The hero covers, vertical covers and promo cards in this README are regenerable
+SVGs — see [`docs/images/`](docs/images/). Rebuild with
+`node scripts/generate-hero.mjs && node scripts/generate-promos.mjs`.
+
 ## Develop
 
 Requires Node 20.11+ and pnpm (pinned via `packageManager`).

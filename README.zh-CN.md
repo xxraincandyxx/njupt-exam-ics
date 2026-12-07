@@ -53,6 +53,12 @@
 （`2026年11月3日 13:30～15:20`、`2026/11/3 9:00`、Excel 日期单元格、全角标点…）。
 CSV 支持 UTF-8 / UTF-16 / GBK。
 
+## 宣传素材
+
+README 中的封面、竖版封面和宣传卡片都是可再生的 SVG，见
+[`docs/images/`](docs/images/)。重新生成：
+`node scripts/generate-hero.mjs && node scripts/generate-promos.mjs`。
+
 ## 开发
 
 需要 Node 20.11+ 和 pnpm（版本由 `packageManager` 锁定）。

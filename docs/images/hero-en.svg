@@ -11,8 +11,6 @@
 
   <rect width="2400" height="1350" fill="#f5f2ec"/>
 
-  <!-- ==================== devices (right) ==================== -->
-
   <!-- tablet, back right -->
   <g transform="translate(1810,150)" filter="url(#lift)">
     <rect width="520" height="681" rx="34" fill="#1a1917"/>
@@ -48,8 +46,7 @@
     </g>
   </g>
 
-  <!-- ==================== copy (left) ==================== -->
-
+  <!-- copy (left) -->
   <g transform="translate(140,430)">
     <rect width="710" height="92" rx="46" fill="#b23a25"/>
     <text x="355" y="60" text-anchor="middle" font-size="38" font-weight="600" fill="#fffdf9" letter-spacing="0.5">100% in your browser · no backend</text>
