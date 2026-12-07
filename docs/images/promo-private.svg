@@ -1,29 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="1600" viewBox="0 0 900 1600" font-family="-apple-system, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif">
-  <rect width="900" height="1600" fill="#f5f2ec"/>
-  <text x="70" y="118" font-size="24" font-weight="600" letter-spacing="4" fill="#b23a25">04 · PRIVACY</text>
-  <text x="70" y="240" font-family="Georgia, 'Iowan Old Style', 'Times New Roman', 'Songti SC', serif" font-size="64" font-weight="700" fill="#211e18" letter-spacing="-0.5">Private by design.</text>
-  <text x="70" y="420" font-size="30" fill="#7d7669">No backend. No accounts. No tracking.</text>
-  <text x="70" y="466" font-size="30" fill="#7d7669">Your files never leave the device.</text>
+  <defs>
+    <linearGradient id="paperGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f8f6f1"/>
+      <stop offset="1" stop-color="#f0ede5"/>
+    </linearGradient>
+    <linearGradient id="deckGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a3835"/>
+      <stop offset="1" stop-color="#23211e"/>
+    </linearGradient>
+    <linearGradient id="bezelGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#26241f"/>
+      <stop offset="1" stop-color="#17161a"/>
+    </linearGradient>
+    <linearGradient id="glareGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0.35" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.055"/>
+      <stop offset="0.62" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="dotGrid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.5" fill="#211e18" opacity="0.055"/>
+    </pattern>
+    <filter id="lift" x="-25%" y="-25%" width="150%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#2b241c" flood-opacity="0.14"/>
+      <feDropShadow dx="0" dy="26" stdDeviation="34" flood-color="#2b241c" flood-opacity="0.16"/>
+    </filter>
+    <filter id="liftSmall" x="-25%" y="-25%" width="150%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#2b241c" flood-opacity="0.10"/>
+    </filter>
+  </defs>
   
-  <g>
-    <path d="M450 520 L640 590 V780 Q640 920 450 1010 Q260 920 260 780 V590 Z"
+  <rect width="900" height="1600" fill="url(#paperGrad)"/>
+  <rect width="900" height="1600" fill="url(#dotGrid)"/>
+  <g fill="none" stroke="#b23a25" stroke-opacity="0.07">
+    <circle cx="450" cy="900" r="230"/>
+    <circle cx="450" cy="900" r="420"/>
+    <circle cx="450" cy="900" r="640"/>
+  </g>
+  <circle cx="450" cy="900" r="640" fill="#b23a25" opacity="0.025"/>
+  
+  <rect x="70" y="102" width="12" height="12" rx="3" fill="#b23a25"/>
+  <text x="94" y="118" font-size="24" font-weight="600" letter-spacing="4" fill="#b23a25">04 · PRIVACY</text>
+  <text x="70" y="252" font-family="Georgia, 'Iowan Old Style', 'Times New Roman', 'Songti SC', serif" font-size="60" font-weight="700" fill="#211e18" letter-spacing="-0.5">Private by design.</text>
+  <text x="70" y="424" font-size="29" fill="#7d7669">No backend. No accounts. No tracking.</text>
+  <text x="70" y="468" font-size="29" fill="#7d7669">Your files never leave the device.</text>
+  
+  <g filter="url(#liftSmall)">
+    <path d="M450 540 L648 612 V806 Q648 950 450 1042 Q252 950 252 806 V612 Z"
           fill="#fffefb" stroke="#b23a25" stroke-width="7"/>
-    <rect x="405" y="700" width="90" height="90" rx="18" fill="#b23a25"/>
-    <text x="450" y="762" text-anchor="middle" font-family="Georgia, 'Iowan Old Style', 'Times New Roman', 'Songti SC', serif" font-size="48" font-weight="600" fill="#fffdf9">考</text>
+    <rect x="404" y="726" width="92" height="92" rx="18" fill="#b23a25"/>
+    <text x="450" y="789" text-anchor="middle" font-family="Georgia, 'Iowan Old Style', 'Times New Roman', 'Songti SC', serif" font-size="48" font-weight="600" fill="#fffdf9">考</text>
   </g>
-  <g font-size="29" fill="#211e18">
-    <circle cx="92" cy="1120" r="21" fill="#f6eae5"/>
-    <path d="M83 1120 l6 7 l11 -13" stroke="#b23a25" stroke-width="3" fill="none"/>
-    <text x="132" y="1130">No backend — the page is static files</text>
-    <circle cx="92" cy="1190" r="21" fill="#f6eae5"/>
-    <path d="M83 1190 l6 7 l11 -13" stroke="#b23a25" stroke-width="3" fill="none"/>
-    <text x="132" y="1200">No accounts — nothing to sign in to</text>
-    <circle cx="92" cy="1260" r="21" fill="#f6eae5"/>
-    <path d="M83 1260 l6 7 l11 -13" stroke="#b23a25" stroke-width="3" fill="none"/>
-    <text x="132" y="1270">No tracking — schedules stay on-device</text>
+  <g font-size="28" fill="#211e18">
+    <circle cx="92" cy="1128" r="21" fill="#f6eae5"/>
+    <path d="M83 1128 l6 7 l11 -13" stroke="#b23a25" stroke-width="3" fill="none"/>
+    <text x="132" y="1138">No backend — the page is static files</text>
+    <circle cx="92" cy="1196" r="21" fill="#f6eae5"/>
+    <path d="M83 1196 l6 7 l11 -13" stroke="#b23a25" stroke-width="3" fill="none"/>
+    <text x="132" y="1206">No accounts — nothing to sign in to</text>
+    <circle cx="92" cy="1264" r="21" fill="#f6eae5"/>
+    <path d="M83 1264 l6 7 l11 -13" stroke="#b23a25" stroke-width="3" fill="none"/>
+    <text x="132" y="1274">No tracking — schedules stay on-device</text>
   </g>
+  
   <line x1="70" y1="1470" x2="830" y2="1470" stroke="#e7e2d6"/>
-  <rect x="70" y="1502" width="56" height="56" rx="12" fill="#b23a25"/>
-  <text x="98" y="1541" text-anchor="middle" font-family="Georgia, 'Iowan Old Style', 'Times New Roman', 'Songti SC', serif" font-size="30" font-weight="600" fill="#fffdf9">考</text>
+  
+  <g transform="translate(70,1502)">
+    <rect width="56" height="56" rx="11.76" fill="#b23a25"/>
+    <text x="28" y="40.32" text-anchor="middle" font-family="Georgia, 'Iowan Old Style', 'Times New Roman', 'Songti SC', serif" font-size="30.800000000000004" font-weight="600" fill="#fffdf9">考</text>
+  </g>
   <text x="146" y="1538" font-size="26" fill="#7d7669">NJUPT Exams → Calendar</text>
+  <text x="830" y="1538" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="20" fill="#a89f90">njupt-exam-ics</text>
 </svg>
