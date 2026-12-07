@@ -1,13 +1,14 @@
 import { useI18n } from '../lib/i18n';
+import { REPO_URL } from '../lib/config';
 import type { Theme } from '../lib/theme';
-import { IconMoon, IconSun } from './icons';
+import { IconGitHub, IconMoon, IconSun } from './icons';
 
 interface Props {
   theme: Theme;
   onToggleTheme: () => void;
 }
 
-/** Language + theme controls, grouped in the masthead. */
+/** Language, theme and repository controls, grouped in the masthead. */
 export default function TopControls({ theme, onToggleTheme }: Props) {
   const { t, setLang, lang } = useI18n();
 
@@ -39,7 +40,7 @@ export default function TopControls({ theme, onToggleTheme }: Props) {
       </div>
       <button
         type="button"
-        className="theme-btn"
+        className="icon-btn"
         onClick={(e) => {
           onToggleTheme();
           noPointerFocus(e);
@@ -49,6 +50,16 @@ export default function TopControls({ theme, onToggleTheme }: Props) {
       >
         {theme === 'dark' ? <IconSun /> : <IconMoon />}
       </button>
+      <a
+        className="icon-btn"
+        href={REPO_URL}
+        target="_blank"
+        rel="noreferrer"
+        title="GitHub"
+        aria-label="GitHub"
+      >
+        <IconGitHub />
+      </a>
     </div>
   );
 }

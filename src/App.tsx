@@ -5,12 +5,13 @@ import { buildIcs, icsFileName } from './lib/ics';
 import { findConflicts, groupByDay, dayKey } from './lib/format';
 import { I18nProvider, useI18n } from './lib/i18n';
 import { useTheme } from './lib/theme';
+import { BUY_ME_A_COFFEE_URL, REPO_URL } from './lib/config';
 import SearchPanel, { type ClassStat } from './components/SearchPanel';
 import SourcesBar from './components/SourcesBar';
 import ExamList from './components/ExamList';
 import ActionBar from './components/ActionBar';
 import TopControls from './components/TopControls';
-import { IconAlert, IconCalendar } from './components/icons';
+import { IconAlert, IconCalendar, IconCoffee } from './components/icons';
 
 function upsert(list: Dataset[], next: Dataset): Dataset[] {
   const i = list.findIndex((d) => d.id === next.id);
@@ -335,9 +336,15 @@ function AppBody() {
       )}
 
       <footer className="footer">
+        {BUY_ME_A_COFFEE_URL && (
+          <a className="coffee-link" href={BUY_ME_A_COFFEE_URL} target="_blank" rel="noreferrer">
+            <IconCoffee className="coffee-icon" />
+            {t('buyMeACoffee')}
+          </a>
+        )}
         <p>{t('footerNote')}</p>
         <p className="footer-links">
-          <a href="https://github.com/xxraincandyxx/njupt-exam-ics" target="_blank" rel="noreferrer">
+          <a href={REPO_URL} target="_blank" rel="noreferrer">
             GitHub
           </a>{' '}
           · MIT License

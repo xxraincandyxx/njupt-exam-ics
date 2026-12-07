@@ -10,6 +10,7 @@ const en = {
   language: 'Language',
   themeToLight: 'Switch to light theme',
   themeToDark: 'Switch to dark theme',
+  buyMeACoffee: 'Buy me a coffee',
 
   // schedules card
   schedules: 'Schedules',
@@ -104,6 +105,7 @@ const zh: Record<keyof typeof en, string> = {
   language: '语言',
   themeToLight: '切换到浅色主题',
   themeToDark: '切换到深色主题',
+  buyMeACoffee: '请作者喝杯咖啡',
 
   schedules: '考试表',
   loadedSummary: '已加载 {ready} 份 · 共 {total} 场考试',
