@@ -1,34 +1,26 @@
 #!/usr/bin/env node
 /**
- * Generates the bilingual hero covers — docs/images/hero-en.svg,
- * hero-zh.svg (landscape) and hero-vertical-en.svg, hero-vertical-zh.svg
- * (portrait, matches the promo card set).
- *
- * Source JPEGs live in docs/images/src/. No dependencies.
+ * Generates the bilingual hero covers — landscape (hero-en/zh.svg, 2400×1350)
+ * and portrait (hero-vertical-en/zh.svg, 900×1600) — using the shared design
+ * system in design-system.mjs.
  *
  *   node scripts/generate-hero.mjs
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { T, defs, bg, phone, tablet, laptop, seal } from './design-system.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const src = join(here, '..', 'docs', 'images', 'src');
 const b64 = (f) => readFileSync(join(src, f)).toString('base64');
-
-const INK = '#211e18';
-const MUTED = '#7d7669';
-const SEAL = '#b23a25';
-const PAPER = '#f5f2ec';
-const BEZEL = '#1a1917';
-const SANS = `-apple-system, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif`;
-const SERIF = `Georgia, 'Iowan Old Style', 'Times New Roman', serif`;
 
 const COPY = {
   en: {
     badge: '100% in your browser · no backend',
     badgeW: 710,
     badgeShort: '100% in your browser',
+    badgeShortW: 430,
     tag1: 'Search your class. Keep what you need.',
     tag2: 'Export a tidy .ics — EN / 中文, light / dark.',
     tag2Short: 'Export a tidy .ics — light / dark.',
@@ -38,6 +30,7 @@ const COPY = {
     badge: '100% 浏览器内完成 · 无后端',
     badgeW: 660,
     badgeShort: '100% 浏览器内完成',
+    badgeShortW: 420,
     tag1: '按班级查找考试，保留所需场次。',
     tag2: '导出干净的 .ics —— 中英界面，深浅主题。',
     tag2Short: '导出干净的 .ics —— 深浅主题。',
@@ -47,128 +40,66 @@ const COPY = {
 
 function heroLandscape(c) {
   return `<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1350" viewBox="0 0 2400 1350" font-family="${SANS}">
-  <defs>
-    <filter id="lift" x="-20%" y="-20%" width="140%" height="150%">
-      <feDropShadow dx="0" dy="16" stdDeviation="22" flood-color="#2b241c" flood-opacity="0.18"/>
-    </filter>
-    <clipPath id="laptopScreen"><rect x="0" y="0" width="768" height="480" rx="10"/></clipPath>
-    <clipPath id="tabletScreen"><rect x="0" y="0" width="484" height="645" rx="18"/></clipPath>
-    <clipPath id="phoneScreen"><rect x="0" y="0" width="209" height="452" rx="26"/></clipPath>
-  </defs>
-
-  <rect width="2400" height="1350" fill="${PAPER}"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1350" viewBox="0 0 2400 1350" font-family="${T.sans}">
+  ${defs()}
+  ${bg(2400, 1350, 1720, 760)}
 
   <!-- tablet, back right -->
-  <g transform="translate(1810,150)" filter="url(#lift)">
-    <rect width="520" height="681" rx="34" fill="${BEZEL}"/>
-    <g transform="translate(18,18)">
-      <g clip-path="url(#tabletScreen)">
-        <image href="data:image/jpeg;base64,${b64('tablet.jpg')}" width="484" height="645" preserveAspectRatio="xMidYMid slice"/>
-      </g>
-      <rect width="484" height="645" rx="18" fill="none" stroke="#000" stroke-opacity="0.35"/>
-    </g>
-  </g>
+  ${tablet({ x: 1800, y: 150, w: 530, href: b64('tablet.jpg'), uid: 't1' })}
 
   <!-- laptop, center -->
-  <g transform="translate(900,330)" filter="url(#lift)">
-    <rect width="800" height="512" rx="20" fill="${BEZEL}"/>
-    <g transform="translate(16,16)">
-      <g clip-path="url(#laptopScreen)">
-        <image href="data:image/jpeg;base64,${b64('desktop.jpg')}" width="768" height="480" preserveAspectRatio="xMidYMid slice"/>
-      </g>
-      <rect width="768" height="480" rx="10" fill="none" stroke="#000" stroke-opacity="0.35"/>
-    </g>
-    <path d="M-52 512 h904 a10 10 0 0 1 -10 14 h-884 a10 10 0 0 1 -10 -14 Z" fill="#33312e"/>
-  </g>
+  ${laptop({ x: 890, y: 325, w: 810, href: b64('desktop.jpg'), uid: 'l1' })}
 
   <!-- phone, front left of the tablet -->
-  <g transform="translate(1640,600)" filter="url(#lift)">
-    <rect width="233" height="476" rx="40" fill="${BEZEL}"/>
-    <g transform="translate(12,12)">
-      <g clip-path="url(#phoneScreen)">
-        <image href="data:image/jpeg;base64,${b64('phone.jpg')}" width="209" height="452" preserveAspectRatio="xMidYMid slice"/>
-      </g>
-      <rect width="209" height="452" rx="26" fill="none" stroke="#000" stroke-opacity="0.35"/>
-      <rect x="70" y="10" width="69" height="18" rx="9" fill="${BEZEL}"/>
-    </g>
-  </g>
+  ${phone({ x: 1645, y: 585, w: 230, href: b64('phone.jpg'), uid: 'p1' })}
 
   <!-- copy (left) -->
-  <g transform="translate(140,430)">
-    <rect width="${c.badgeW}" height="92" rx="46" fill="${SEAL}"/>
-    <text x="${c.badgeW / 2}" y="60" text-anchor="middle" font-size="38" font-weight="600" fill="#fffdf9" letter-spacing="0.5">${c.badge}</text>
+  <g transform="translate(140,440)">
+    <rect width="${c.badgeW}" height="92" rx="46" fill="${T.seal}"/>
+    <text x="${c.badgeW / 2}" y="61" text-anchor="middle" font-size="38" font-weight="600" fill="${T.onSeal}" letter-spacing="0.5">${c.badge}</text>
   </g>
 
-  <text x="140" y="700" font-family="${SERIF}" font-size="104" font-weight="700" fill="${INK}" letter-spacing="-1">NJUPT Exams</text>
-  <text x="140" y="830" font-family="${SERIF}" font-size="104" font-weight="700" fill="${INK}" letter-spacing="-1">→ Calendar</text>
+  <text x="140" y="725" font-family="${T.serif}" font-size="108" font-weight="700" fill="${T.ink}" letter-spacing="-1.5">NJUPT Exams</text>
+  <text x="140" y="862" font-family="${T.serif}" font-size="108" font-weight="700" fill="${T.ink}" letter-spacing="-1.5"><tspan fill="${T.seal}">→</tspan> Calendar</text>
 
-  <text x="140" y="935" font-size="46" fill="${MUTED}">${c.tag1}</text>
-  <text x="140" y="1000" font-size="46" fill="${MUTED}">${c.tag2}</text>
+  <text x="140" y="975" font-size="46" fill="${T.muted}">${c.tag1}</text>
+  <text x="140" y="1042" font-size="46" fill="${T.muted}">${c.tag2}</text>
+
+  <g transform="translate(140,1120)" font-size="30" fill="${T.muted}">
+    ${seal(0, -26, 40)}
+    <text x="64" y="10" font-weight="600" fill="${T.ink}">NJUPT Exams → Calendar</text>
+    <text x="64" y="52" font-size="26" fill="${T.faint}">RFC 5545 · Asia/Shanghai · optional alarms</text>
+  </g>
 </svg>
 `;
 }
 
 function heroVertical(c) {
   return `<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1600" viewBox="0 0 900 1600" font-family="${SANS}">
-  <defs>
-    <filter id="lift" x="-30%" y="-30%" width="160%" height="160%">
-      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#2b241c" flood-opacity="0.18"/>
-    </filter>
-    <clipPath id="vLaptopScreen"><rect x="0" y="0" width="707" height="442" rx="9"/></clipPath>
-    <clipPath id="vTabletScreen"><rect x="0" y="0" width="406" height="541" rx="15"/></clipPath>
-    <clipPath id="vPhoneScreen"><rect x="0" y="0" width="209" height="452" rx="26"/></clipPath>
-  </defs>
-
-  <rect width="900" height="1600" fill="${PAPER}"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1600" viewBox="0 0 900 1600" font-family="${T.sans}">
+  ${defs()}
+  ${bg(900, 1600, 480, 1080)}
 
   <!-- copy -->
-  <g transform="translate(70,150)">
-    <rect width="640" height="80" rx="40" fill="${SEAL}"/>
-    <text x="320" y="52" text-anchor="middle" font-size="33" font-weight="600" fill="#fffdf9" letter-spacing="0.5">${c.badgeShort}</text>
+  <g transform="translate(70,124)">
+    <rect width="${c.badgeShortW}" height="80" rx="40" fill="${T.seal}"/>
+    <text x="${c.badgeShortW / 2}" y="52" text-anchor="middle" font-size="32" font-weight="600" fill="${T.onSeal}" letter-spacing="0.5">${c.badgeShort}</text>
   </g>
 
-  <text x="70" y="330" font-family="${SERIF}" font-size="84" font-weight="700" fill="${INK}" letter-spacing="-1">NJUPT Exams</text>
-  <text x="70" y="448" font-family="${SERIF}" font-size="84" font-weight="700" fill="${INK}" letter-spacing="-1">→ Calendar</text>
+  <text x="70" y="336" font-family="${T.serif}" font-size="72" font-weight="700" fill="${T.ink}" letter-spacing="-1">NJUPT Exams</text>
+  <text x="70" y="444" font-family="${T.serif}" font-size="72" font-weight="700" fill="${T.ink}" letter-spacing="-1"><tspan fill="${T.seal}">→</tspan> Calendar</text>
 
-  <text x="70" y="546" font-size="34" fill="${MUTED}">${c.tag1}</text>
-  <text x="70" y="600" font-size="34" fill="${MUTED}">${c.tag2Short}</text>
+  <text x="70" y="552" font-size="31" fill="${T.muted}">${c.tag1}</text>
+  <text x="70" y="602" font-size="31" fill="${T.muted}">${c.tag2Short}</text>
 
   <!-- tablet, back right -->
-  <g transform="translate(420,640) scale(0.85)" filter="url(#lift)">
-    <rect width="520" height="681" rx="34" fill="${BEZEL}"/>
-    <g transform="translate(18,18)">
-      <g clip-path="url(#vTabletScreen)">
-        <image href="data:image/jpeg;base64,${b64('tablet.jpg')}" width="484" height="645" preserveAspectRatio="xMidYMid slice"/>
-      </g>
-      <rect width="484" height="645" rx="18" fill="none" stroke="#000" stroke-opacity="0.35"/>
-    </g>
-  </g>
+  ${tablet({ x: 450, y: 700, w: 390, href: b64('tablet.jpg'), uid: 'vt' })}
+
+  <!-- phone, front between tablet and laptop -->
+  ${phone({ x: 508, y: 852, w: 205, href: b64('phone.jpg'), uid: 'vp' })}
 
   <!-- laptop, bottom -->
-  <g transform="translate(45,1020) scale(0.92)" filter="url(#lift)">
-    <rect width="800" height="512" rx="20" fill="${BEZEL}"/>
-    <g transform="translate(16,16)">
-      <g clip-path="url(#vLaptopScreen)">
-        <image href="data:image/jpeg;base64,${b64('desktop.jpg')}" width="768" height="480" preserveAspectRatio="xMidYMid slice"/>
-      </g>
-      <rect width="768" height="480" rx="9" fill="none" stroke="#000" stroke-opacity="0.35"/>
-    </g>
-    <path d="M-52 512 h904 a10 10 0 0 1 -10 14 h-884 a10 10 0 0 1 -10 -14 Z" fill="#33312e"/>
-  </g>
-
-  <!-- phone, front -->
-  <g transform="translate(520,860)" filter="url(#lift)">
-    <rect width="233" height="476" rx="40" fill="${BEZEL}"/>
-    <g transform="translate(12,12)">
-      <g clip-path="url(#vPhoneScreen)">
-        <image href="data:image/jpeg;base64,${b64('phone.jpg')}" width="209" height="452" preserveAspectRatio="xMidYMid slice"/>
-      </g>
-      <rect width="209" height="452" rx="26" fill="none" stroke="#000" stroke-opacity="0.35"/>
-      <rect x="70" y="10" width="69" height="18" rx="9" fill="${BEZEL}"/>
-    </g>
-  </g>
+  ${laptop({ x: 85, y: 1108, w: 680, href: b64('desktop.jpg'), uid: 'vl' })}
 </svg>
 `;
 }
