@@ -75,6 +75,12 @@ optionally set a label in [`data/labels.json`](data/labels.json), push.
 The included workflow builds and publishes on every push to `master`/`main` — set
 **Settings → Pages → Source: GitHub Actions** once.
 
+## Reference & support
+
+- The README design is inspired by
+  [deepseek-harness-mobile](https://github.com/sorsama/deepseek-harness-mobile) — go check it out.
+- [☕ Buy me a coffee](https://buymeacoffee.com/xxraincandyxx) — if this saved you some time.
+
 ---
 
 *Unofficial student tool — always verify against official announcements.*
