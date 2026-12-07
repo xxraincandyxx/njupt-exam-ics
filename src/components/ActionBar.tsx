@@ -21,39 +21,45 @@ export default function ActionBar({
 }: Props) {
   return (
     <div className="action-bar">
-      <div className="ab-info">
-        <span className="step-label">03 · Export</span>
-        <span className="ab-count">
-          <strong>{selectedCount}</strong> of {matchedCount} selected
-        </span>
-        {conflictCount > 0 && (
-          <span className="ab-conflict" title="Some selected exams share the same time slot — you can only attend one of them.">
-            <IconAlert /> {conflictCount} overlap{conflictCount === 1 ? '' : 's'}
+      <div className="action-bar-inner">
+        <div className="ab-info">
+          <span className="step-label">03 · Export</span>
+          <span className="ab-count">
+            <strong>{selectedCount}</strong> of {matchedCount} selected
           </span>
-        )}
-      </div>
-      <div className="ab-actions">
-        <button type="button" className="ab-reset" onClick={onReset}>
-          Reset
-        </button>
-        <label className="ab-reminder">
-          <input
-            type="checkbox"
-            className="check check-sm"
-            checked={reminder}
-            onChange={(e) => onReminder(e.target.checked)}
-          />
-          30-min reminder
-        </label>
-        <button
-          type="button"
-          className="btn-primary"
-          disabled={selectedCount === 0}
-          onClick={onDownload}
-        >
-          <IconDownload />
-          Download .ics ({selectedCount})
-        </button>
+          {conflictCount > 0 && (
+            <span
+              className="ab-conflict"
+              title="Some selected exams share the same time slot — you can only attend one of them."
+            >
+              <IconAlert /> {conflictCount} exam{conflictCount === 1 ? '' : 's'} overlap
+              {conflictCount === 1 ? 's' : ''}
+            </span>
+          )}
+        </div>
+        <div className="ab-actions">
+          <button type="button" className="ab-reset" onClick={onReset}>
+            Reset
+          </button>
+          <label className="ab-reminder">
+            <input
+              type="checkbox"
+              className="check check-sm"
+              checked={reminder}
+              onChange={(e) => onReminder(e.target.checked)}
+            />
+            30-min reminder
+          </label>
+          <button
+            type="button"
+            className="btn-primary"
+            disabled={selectedCount === 0}
+            onClick={onDownload}
+          >
+            <IconDownload />
+            Download .ics ({selectedCount})
+          </button>
+        </div>
       </div>
     </div>
   );

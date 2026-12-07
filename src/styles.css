@@ -1,11 +1,13 @@
 /* ---------------------------------------------------------------------------
    NJUPT Exams → Calendar
-   A calm, paper-and-seal aesthetic: warm paper, ink text, vermilion accent,
-   serif display type. References the restraint of Apple's marketing pages and
-   the quiet warmth of Japanese stationery.
+   Flat "paper & seal" system: warm paper, ink text, one vermilion accent.
+   Surfaces are separated by hairline borders and tone — never by drop
+   shadows. Typography is tokenized: three families with strict roles and a
+   fixed size scale.
 --------------------------------------------------------------------------- */
 
 :root {
+  /* surfaces */
   --paper: #f5f2ec;
   --card: #fffefb;
   --ink: #211e19;
@@ -20,14 +22,30 @@
   --amber-ink: #8a6a1f;
   --ok: #3d7a5c;
   --radius: 12px;
-  --shadow:
-    0 1px 2px rgb(33 30 25 / 5%),
-    0 10px 30px -18px rgb(33 30 25 / 18%);
-  --serif: 'Iowan Old Style', 'Palatino', Georgia, 'Times New Roman', 'Songti SC', 'STSong', serif;
-  --sans:
-    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB',
+
+  /* type families — serif for display, sans for everything running text,
+     mono strictly for class/course codes */
+  --font-serif: 'Iowan Old Style', 'Palatino', Georgia, 'Songti SC', 'STSong', 'SimSun', serif;
+  --font-sans:
+    system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB',
     'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
-  --mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+
+  /* type scale — the only font sizes in this file */
+  --text-caption: 11px; /* uppercase labels, tiny badges */
+  --text-small: 12.5px; /* metadata, counts, table body */
+  --text-ui: 13.5px;    /* buttons, hints, list items */
+  --text-body: 15px;    /* base running text, inputs */
+  --text-head: 16px;    /* day headings */
+  --text-title: 17px;   /* exam titles */
+  --text-display: 28px; /* page title */
+
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --leading-body: 1.6;
+  --leading-tight: 1.3;
+  --tracking-caps: 0.14em;
+  --tracking-code: 0.03em;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -45,9 +63,6 @@
     --amber-bg: #2d2516;
     --amber-ink: #d0aa40;
     --ok: #6fae8d;
-    --shadow:
-      0 1px 2px rgb(0 0 0 / 35%),
-      0 10px 30px -18px rgb(0 0 0 / 55%);
   }
 }
 
@@ -63,9 +78,9 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--sans);
-  font-size: 15px;
-  line-height: 1.55;
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -73,7 +88,7 @@ body {
 .page {
   max-width: 780px;
   margin: 0 auto;
-  padding: 48px 24px 140px;
+  padding: 48px 24px 160px;
 }
 
 /* --------------------------------------------------------------- masthead */
@@ -94,20 +109,19 @@ body {
   color: #fffdf9;
   display: grid;
   place-items: center;
-  font-family: var(--serif);
+  font-family: var(--font-serif);
   font-size: 26px;
-  font-weight: 600;
-  box-shadow: inset 0 0 0 2px rgb(255 255 255 / 18%), 0 6px 16px -8px rgb(178 58 37 / 60%);
+  font-weight: var(--weight-semibold);
   user-select: none;
 }
 
 .masthead h1 {
   margin: 0;
-  font-family: var(--serif);
-  font-size: 27px;
-  font-weight: 600;
+  font-family: var(--font-serif);
+  font-size: var(--text-display);
+  font-weight: var(--weight-semibold);
   letter-spacing: 0.01em;
-  line-height: 1.2;
+  line-height: var(--leading-tight);
 }
 
 .masthead-arrow {
@@ -118,7 +132,7 @@ body {
 .tagline {
   margin: 6px 0 0;
   color: var(--muted);
-  font-size: 14.5px;
+  font-size: var(--text-ui);
   max-width: 52ch;
 }
 
@@ -132,7 +146,6 @@ body {
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  box-shadow: var(--shadow);
   padding: 22px 24px;
 }
 
@@ -146,16 +159,16 @@ body {
 }
 
 .step-label {
-  font-size: 11px;
-  font-weight: 600;
+  font-size: var(--text-caption);
+  font-weight: var(--weight-semibold);
   text-transform: uppercase;
-  letter-spacing: 0.14em;
+  letter-spacing: var(--tracking-caps);
   color: var(--seal);
   white-space: nowrap;
 }
 
 .card-side {
-  font-size: 12.5px;
+  font-size: var(--text-small);
   color: var(--muted);
 }
 
@@ -177,7 +190,7 @@ body {
   border: 1px solid var(--line-strong);
   border-radius: 999px;
   background: var(--paper);
-  font-size: 12.5px;
+  font-size: var(--text-small);
   max-width: 100%;
 }
 
@@ -190,7 +203,7 @@ body {
 
 .source-chip em {
   font-style: normal;
-  font-size: 11px;
+  font-size: var(--text-caption);
   color: var(--muted);
   background: var(--line);
   border-radius: 999px;
@@ -239,29 +252,29 @@ body {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  font-size: 13.5px;
+  font-size: var(--text-ui);
 }
 
 .dz-text strong {
   color: inherit;
-  font-weight: 600;
+  font-weight: var(--weight-semibold);
 }
 
 .dz-text span {
-  font-size: 12px;
+  font-size: var(--text-small);
   color: var(--faint);
 }
 
 .format-guide {
   margin-top: 14px;
-  font-size: 13px;
+  font-size: var(--text-small);
   color: var(--muted);
 }
 
 .format-guide summary {
   cursor: pointer;
-  font-size: 12.5px;
-  font-weight: 600;
+  font-size: var(--text-small);
+  font-weight: var(--weight-semibold);
   color: var(--muted);
   user-select: none;
   width: fit-content;
@@ -275,7 +288,7 @@ body {
   width: 100%;
   border-collapse: collapse;
   margin: 12px 0 8px;
-  font-size: 12.5px;
+  font-size: var(--text-small);
   background: var(--paper);
   border: 1px solid var(--line);
   border-radius: 8px;
@@ -291,11 +304,11 @@ body {
 }
 
 .format-guide th {
-  font-size: 11px;
+  font-size: var(--text-caption);
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--faint);
-  font-weight: 600;
+  font-weight: var(--weight-semibold);
 }
 
 .format-guide tbody tr:last-child td {
@@ -303,8 +316,8 @@ body {
 }
 
 .format-guide code {
-  font-family: var(--mono);
-  font-size: 11.5px;
+  font-family: var(--font-mono);
+  font-size: var(--text-small);
   background: var(--paper);
   border: 1px solid var(--line);
   border-radius: 5px;
@@ -314,8 +327,8 @@ body {
 
 .format-note {
   margin: 8px 0 0;
-  font-size: 12.5px;
-  line-height: 1.7;
+  font-size: var(--text-small);
+  line-height: var(--leading-body);
 }
 
 /* ----------------------------------------------------------------- search */
@@ -335,13 +348,14 @@ body {
   border-radius: 10px;
   background: var(--paper);
   cursor: text;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition: border-color 0.15s ease;
 }
 
 .chipbox.is-open,
 .chipbox:focus-within {
   border-color: var(--seal);
-  box-shadow: 0 0 0 3px rgb(178 58 37 / 12%);
+  outline: 1.5px solid var(--seal);
+  outline-offset: -1.5px;
 }
 
 .chip {
@@ -353,16 +367,16 @@ body {
   border-radius: 999px;
   background: var(--seal);
   color: #fffdf9;
-  font-family: var(--mono);
-  font-size: 12.5px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
+  font-family: var(--font-mono);
+  font-size: var(--text-small);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-code);
 }
 
 .chip em {
   font-style: normal;
-  font-family: var(--sans);
-  font-size: 11px;
+  font-family: var(--font-sans);
+  font-size: var(--text-caption);
   opacity: 0.75;
 }
 
@@ -401,7 +415,7 @@ body {
   outline: none;
   background: transparent;
   font: inherit;
-  font-size: 14.5px;
+  font-size: var(--text-body);
   color: var(--ink);
   padding: 4px 2px;
 }
@@ -419,7 +433,6 @@ body {
   background: var(--card);
   border: 1px solid var(--line-strong);
   border-radius: 10px;
-  box-shadow: var(--shadow);
   overflow: hidden;
   display: none;
   max-height: 320px;
@@ -440,7 +453,7 @@ body {
   border: none;
   background: transparent;
   font: inherit;
-  font-size: 13.5px;
+  font-size: var(--text-ui);
   color: var(--ink);
   cursor: pointer;
   text-align: left;
@@ -456,26 +469,26 @@ body {
 }
 
 .suggest-name {
-  font-family: var(--mono);
-  font-size: 13px;
-  letter-spacing: 0.02em;
+  font-family: var(--font-mono);
+  font-size: var(--text-small);
+  letter-spacing: var(--tracking-code);
 }
 
 .suggest-count {
-  font-size: 12px;
+  font-size: var(--text-small);
   color: var(--faint);
   white-space: nowrap;
 }
 
 .search-hint {
   margin-top: 12px;
-  font-size: 13px;
+  font-size: var(--text-ui);
   color: var(--muted);
 }
 
 .search-hint strong {
   color: var(--ink);
-  font-weight: 600;
+  font-weight: var(--weight-semibold);
 }
 
 /* -------------------------------------------------------------- exam list */
@@ -501,14 +514,14 @@ body {
 }
 
 .day-title {
-  font-family: var(--serif);
-  font-size: 15.5px;
-  font-weight: 600;
+  font-family: var(--font-serif);
+  font-size: var(--text-head);
+  font-weight: var(--weight-semibold);
   letter-spacing: 0.01em;
 }
 
 .day-count {
-  font-size: 12px;
+  font-size: var(--text-small);
   color: var(--faint);
   font-variant-numeric: tabular-nums;
 }
@@ -561,10 +574,10 @@ body {
 }
 
 .exam-title {
-  font-family: var(--serif);
-  font-size: 16.5px;
-  font-weight: 600;
-  line-height: 1.3;
+  font-family: var(--font-serif);
+  font-size: var(--text-title);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
   overflow-wrap: anywhere;
 }
 
@@ -576,8 +589,8 @@ body {
   border-radius: 999px;
   background: var(--amber-bg);
   color: var(--amber-ink);
-  font-size: 11px;
-  font-weight: 600;
+  font-size: var(--text-caption);
+  font-weight: var(--weight-semibold);
   white-space: nowrap;
 }
 
@@ -586,7 +599,7 @@ body {
   align-items: center;
   gap: 14px;
   flex-wrap: wrap;
-  font-size: 13px;
+  font-size: var(--text-ui);
   color: var(--muted);
 }
 
@@ -602,7 +615,7 @@ body {
 }
 
 .exam-room {
-  font-weight: 500;
+  font-weight: var(--weight-medium);
   color: var(--seal);
 }
 
@@ -611,7 +624,7 @@ body {
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
-  font-size: 12px;
+  font-size: var(--text-small);
   color: var(--faint);
 }
 
@@ -622,9 +635,9 @@ body {
 }
 
 .exam-code {
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.04em;
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  letter-spacing: var(--tracking-code);
 }
 
 .exam-src {
@@ -638,24 +651,25 @@ body {
 }
 
 .cls {
-  font-family: var(--mono);
-  font-size: 11px;
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
   padding: 1px 7px;
   border-radius: 5px;
   background: var(--paper);
   border: 1px solid var(--line);
   color: var(--muted);
+  letter-spacing: var(--tracking-code);
 }
 
 .cls-hl {
   background: var(--seal-soft);
   border-color: rgb(178 58 37 / 35%);
   color: var(--seal);
-  font-weight: 600;
+  font-weight: var(--weight-semibold);
 }
 
 .cls-more {
-  font-size: 11px;
+  font-size: var(--text-caption);
   color: var(--faint);
   align-self: center;
 }
@@ -666,7 +680,7 @@ body {
   text-align: center;
   padding: 44px 28px;
   color: var(--muted);
-  font-size: 14px;
+  font-size: var(--text-body);
 }
 
 .empty-card p {
@@ -682,13 +696,13 @@ body {
 }
 
 .empty-sub {
-  font-size: 12.5px;
+  font-size: var(--text-small);
   color: var(--faint);
 }
 
 .empty-card code {
-  font-family: var(--mono);
-  font-size: 12.5px;
+  font-family: var(--font-mono);
+  font-size: var(--text-small);
   background: var(--paper);
   border: 1px solid var(--line);
   border-radius: 5px;
@@ -696,27 +710,25 @@ body {
   color: var(--seal);
 }
 
-/* ------------------------------------------------------------- action bar */
+/* ------------------------------------------------------------- export bar */
 
 .action-bar {
   position: fixed;
   z-index: 50;
-  left: 50%;
-  bottom: 20px;
-  transform: translateX(-50%);
-  width: min(780px - 32px, calc(100vw - 32px));
+  inset-inline: 0;
+  bottom: 0;
+  background: var(--paper);
+  border-top: 1px solid var(--line-strong);
+}
+
+.action-bar-inner {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 12px 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 12px 16px 12px 20px;
-  background: color-mix(in srgb, var(--card) 88%, transparent);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid var(--line-strong);
-  border-radius: 16px;
-  box-shadow: 0 12px 40px -12px rgb(33 30 25 / 30%);
-  animation: rise 0.3s ease both;
 }
 
 .ab-info {
@@ -728,23 +740,24 @@ body {
 }
 
 .ab-count {
-  font-size: 13.5px;
+  font-size: var(--text-ui);
   color: var(--muted);
   white-space: nowrap;
 }
 
 .ab-count strong {
   color: var(--ink);
-  font-size: 16px;
-  font-weight: 650;
+  font-size: var(--text-title);
+  font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums;
 }
 
 .ab-conflict {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 12px;
-  font-weight: 600;
+  font-size: var(--text-small);
+  font-weight: var(--weight-semibold);
   color: var(--amber-ink);
   background: var(--amber-bg);
   border-radius: 999px;
@@ -764,7 +777,7 @@ body {
   border: none;
   background: none;
   font: inherit;
-  font-size: 13px;
+  font-size: var(--text-ui);
   color: var(--muted);
   cursor: pointer;
   padding: 4px 2px;
@@ -781,7 +794,7 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  font-size: 13px;
+  font-size: var(--text-ui);
   color: var(--muted);
   cursor: pointer;
   white-space: nowrap;
@@ -796,11 +809,10 @@ body {
   background: var(--seal);
   color: #fffdf9;
   font: inherit;
-  font-size: 14px;
-  font-weight: 600;
+  font-size: var(--text-ui);
+  font-weight: var(--weight-semibold);
   padding: 10px 18px;
   cursor: pointer;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 15%), 0 4px 12px -4px rgb(178 58 37 / 50%);
   transition: background 0.15s ease, transform 0.05s ease;
   white-space: nowrap;
 }
@@ -816,6 +828,14 @@ body {
 .btn-primary:disabled {
   opacity: 0.45;
   cursor: not-allowed;
+}
+
+.btn-primary:focus-visible,
+.ab-reset:focus-visible,
+.chip-x:focus-visible,
+.dropzone:focus-visible {
+  outline: 2px solid var(--seal);
+  outline-offset: 2px;
 }
 
 /* --------------------------------------------------------------- checkbox */
@@ -885,9 +905,9 @@ input.check:focus-visible {
   margin-top: 56px;
   padding-top: 20px;
   border-top: 1px solid var(--line);
-  font-size: 12.5px;
+  font-size: var(--text-small);
   color: var(--faint);
-  line-height: 1.7;
+  line-height: var(--leading-body);
 }
 
 .footer p {
@@ -914,30 +934,11 @@ input.check:focus-visible {
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.action-bar {
-  transform: translateX(-50%);
-}
-
-.action-bar {
-  animation: riseBar 0.3s ease both;
-}
-
-@keyframes riseBar {
-  from {
-    opacity: 0;
-    transform: translateX(-50%) translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
+    transform: none;
   }
 }
 
@@ -969,7 +970,7 @@ input.check:focus-visible {
 
 @media (max-width: 640px) {
   .page {
-    padding: 32px 16px 150px;
+    padding: 32px 16px 170px;
   }
 
   .masthead {
@@ -984,21 +985,23 @@ input.check:focus-visible {
   }
 
   .masthead h1 {
-    font-size: 21px;
+    font-size: 22px;
   }
 
   .card {
     padding: 18px 16px;
   }
 
-  .action-bar {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 10px;
-    padding: 12px 14px;
+  .action-bar-inner {
+    padding: 12px 16px;
+  }
+
+  .ab-info {
+    width: 100%;
   }
 
   .ab-actions {
+    width: 100%;
     justify-content: space-between;
   }
 
