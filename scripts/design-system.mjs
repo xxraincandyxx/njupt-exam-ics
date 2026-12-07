@@ -2,6 +2,16 @@
  * Shared design tokens and drawing helpers for the SVG generators
  * (generate-hero.mjs, generate-promos.mjs). Pure string builders.
  */
+import { readFileSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const here = dirname(fileURLToPath(import.meta.url));
+/** White 考 glyph rendered in Songti SC, transparent PNG — embedded instead
+ *  of <text> so brand stamps never depend on the viewer's CJK fonts. */
+export const KAO_PNG = readFileSync(
+  join(here, '..', 'docs', 'images', 'src', 'kao-white.png'),
+).toString('base64');
 
 export const T = {
   paperTop: '#f8f6f1',
@@ -156,12 +166,14 @@ export function laptop({ x, y, w, href, uid }) {
   </g>`;
 }
 
-/** Small square seal stamp with the 考 glyph. */
+/** Small square seal stamp with the 考 glyph (embedded raster, font-free). */
 export function seal(x, y, size) {
+  const pad = Math.round(size * 0.14);
+  const glyph = size - pad * 2;
   return `
   <g transform="translate(${x},${y})">
     <rect width="${size}" height="${size}" rx="${size * 0.21}" fill="${T.seal}"/>
-    <text x="${size / 2}" y="${size * 0.72}" text-anchor="middle" font-family="${T.serif}" font-size="${size * 0.55}" font-weight="600" fill="${T.onSeal}">考</text>
+    <image x="${pad}" y="${pad}" width="${glyph}" height="${glyph}" href="data:image/png;base64,${KAO_PNG}"/>
   </g>`;
 }
 

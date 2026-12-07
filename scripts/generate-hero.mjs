@@ -9,7 +9,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { T, defs, bg, phone, tablet, laptop, seal } from './design-system.mjs';
+import { T, defs, bg, phone, tablet, laptop, seal, KAO_PNG } from './design-system.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const src = join(here, '..', 'docs', 'images', 'src');
@@ -114,3 +114,12 @@ for (const c of Object.values(COPY)) {
   writeFileSync(join(here, '..', 'docs', 'images', verticalName), vertical);
   console.log(`wrote ${verticalName} (${Math.round(vertical.length / 1024)} KB)`);
 }
+
+// Favicon: seal square + the embedded raster glyph — no font dependency.
+const favicon = `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="${T.seal}"/>
+  <image x="12" y="9" width="40" height="42" href="data:image/png;base64,${KAO_PNG}"/>
+</svg>
+`;
+writeFileSync(join(here, '..', 'public', 'favicon.svg'), favicon);
+console.log('wrote public/favicon.svg');
