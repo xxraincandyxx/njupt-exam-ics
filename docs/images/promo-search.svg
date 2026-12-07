@@ -68,7 +68,7 @@
     <text x="806" y="932" text-anchor="end" font-size="24" fill="#a89f90">8 sessions</text>
   </g>
   <text x="70" y="1024" font-size="23" fill="#a89f90">Unknown codes are kept — marked with a dashed outline.</text>
-  <rect x="70" y="1050" width="150" height="46" rx="10" fill="none" stroke="#d6cfc0"/>
+  <rect x="70" y="1050" width="150" height="46" rx="10" fill="none" stroke="#d6cfc0" stroke-dasharray="7 6"/>
   <text x="86" y="1081" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="24" fill="#7d7669">B2301</text>
   
   <line x1="70" y1="1470" x2="830" y2="1470" stroke="#e7e2d6"/>

@@ -22,10 +22,10 @@
 </p>
 
 <p align="center">
-  <img src="docs/images/promo-search.svg" width="23.5%" alt="查找班级——输入即出建议">
-  <img src="docs/images/promo-pick.svg" width="23.5%" alt="按天分组勾选，时间冲突提醒">
-  <img src="docs/images/promo-export.svg" width="23.5%" alt="导出一份干净的 .ics">
-  <img src="docs/images/promo-private.svg" width="23.5%" alt="隐私设计——无后端无追踪">
+  <img src="docs/images/promo-search-zh.svg" width="23.5%" alt="查找班级——输入即出建议">
+  <img src="docs/images/promo-pick-zh.svg" width="23.5%" alt="按天分组勾选，时间冲突提醒">
+  <img src="docs/images/promo-export-zh.svg" width="23.5%" alt="导出一份干净的 .ics">
+  <img src="docs/images/promo-private-zh.svg" width="23.5%" alt="隐私设计——无后端无追踪">
 </p>
 
 ## 它能做什么

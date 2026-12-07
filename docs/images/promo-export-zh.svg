@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1600" viewBox="0 0 900 1600" font-family="-apple-system, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif">
+  <defs>
+    <linearGradient id="paperGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f9f7f1"/>
+      <stop offset="1" stop-color="#ebe6da"/>
+    </linearGradient>
+    <linearGradient id="deckGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a3835"/>
+      <stop offset="1" stop-color="#23211e"/>
+    </linearGradient>
+    <linearGradient id="bezelGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#302d28"/>
+      <stop offset="1" stop-color="#131211"/>
+    </linearGradient>
+    <linearGradient id="glareGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0.35" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.055"/>
+      <stop offset="0.62" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="dotGrid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.7" fill="#211e18" opacity="0.1"/>
+    </pattern>
+    <filter id="lift" x="-25%" y="-25%" width="150%" height="160%">
+      <feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#2b241c" flood-opacity="0.22"/>
+      <feDropShadow dx="0" dy="30" stdDeviation="30" flood-color="#2b241c" flood-opacity="0.30"/>
+    </filter>
+    <filter id="liftSmall" x="-25%" y="-25%" width="150%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#2b241c" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+  
+  <rect width="900" height="1600" fill="url(#paperGrad)"/>
+  <rect width="900" height="1600" fill="url(#dotGrid)"/>
+  <g fill="none" stroke="#b23a25" stroke-opacity="0.16">
+    <circle cx="450" cy="900" r="230"/>
+    <circle cx="450" cy="900" r="420"/>
+    <circle cx="450" cy="900" r="640"/>
+  </g>
+  <circle cx="450" cy="900" r="640" fill="#b23a25" opacity="0.05"/>
+  
+  <rect x="70" y="102" width="12" height="12" rx="3" fill="#b23a25"/>
+  <text x="94" y="118" font-size="24" font-weight="600" letter-spacing="4" fill="#b23a25">03 · 导出</text>
+  <text x="70" y="252" font-family="Georgia, 'Iowan Old Style', 'Times New Roman', 'Songti SC', serif" font-size="60" font-weight="700" fill="#211e18" letter-spacing="-0.5">一份干净的</text>
+  <text x="70" y="334" font-family="Georgia, 'Iowan Old Style', 'Times New Roman', 'Songti SC', serif" font-size="60" font-weight="700" fill="#211e18" letter-spacing="-0.5">.ics。</text>
+  <text x="70" y="424" font-size="29" fill="#7d7669">符合 RFC 5545，Asia/Shanghai 时区。</text>
+  <text x="70" y="468" font-size="29" fill="#7d7669">可选 30 分钟考前提醒。</text>
+  
+  <g filter="url(#liftSmall)">
+    <rect x="70" y="540" width="760" height="250" rx="16" fill="#fffefb" stroke="#d6cfc0"/>
+    <rect x="70" y="540" width="12" height="250" rx="6" fill="#b23a25"/>
+    <text x="114" y="602" font-family="Georgia, 'Iowan Old Style', 'Times New Roman', 'Songti SC', serif" font-size="33" font-weight="700" fill="#211e18">考试 · 语音信号与数字音频</text>
+    <text x="114" y="652" font-size="26" fill="#7d7669">13:30–15:20 · 锁金-100 · 锁金村</text>
+    <text x="114" y="696" font-size="23" letter-spacing="2" fill="#a89f90">11月5日 星期四</text>
+    <text x="800" y="602" text-anchor="end" font-size="22" fill="#a89f90">30 分钟提醒 ✓</text>
+  </g>
+  <g filter="url(#liftSmall)">
+    <rect x="70" y="836" width="760" height="170" rx="12" fill="#211e19"/>
+    <text x="98" y="882" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="25" fill="#ece7db">DTSTART;TZID=Asia/Shanghai:</text>
+    <text x="98" y="920" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="25" fill="#ece7db">&#160;&#160;20261118T133000</text>
+    <text x="98" y="958" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="25" fill="#8f8878">TRIGGER:-PT30M &#160;ACTION:DISPLAY</text>
+  </g>
+  <text x="70" y="1078" font-size="24" fill="#a89f90">完美导入 Apple Calendar、Google</text>
+  <text x="70" y="1114" font-size="24" fill="#a89f90">Calendar、Outlook。</text>
+  
+  <line x1="70" y1="1470" x2="830" y2="1470" stroke="#e7e2d6"/>
+  
+  <g transform="translate(70,1502)">
+    <rect width="56" height="56" rx="11.76" fill="#b23a25"/>
+    <image x="8" y="8" width="40" height="40" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPYAAAEACAYAAACArot4AAAQAElEQVR4nOydCfymY73Gr6kTkjCWKMqSPVmyVtQoFZHmjDRJGCoRJUt1KtpMOh8jFaWsjRyf0MG0cDgxZHQyJKYIkxjM2LcSjf1cl+eeMTP/7V3u+1nu5/p+Pr/PPfO+z7zzPvdzX++9/e7f72UwxmTHy2CMyQ4L25gMsbCNyRAL25gMsbCNyRAL25gMsbCNyRAL25gMsbCNyRAL25gMsbCNyRAL25gMsbCNyRAL25gMsbCNyRAL25gMsbCNyRAL25gMsbCNyRAL25gMsbCNyRAL25gMsbCNyRALu0JeeOGF3WiX0jaAMRGxsKtlH9q7aTdR3LfQxsKYCFjY1fLQAn9el3YBxf0Q7cu0l8OYHrGwq+WBQV5bnvYt2pMU909oy8OYLrGwq+X+Yd5bjDaB9iDFfTltIxjTIRZ2tdzXwTWjaGNoMyjumbRdYcwIWNjVMgfdsTbtvynuR2hHeB5uhsLCrpZOeuzBGE07CsU8/Ke0FWDMAljY1fIA+kPz8D31ORT3lbRNYQyK+ZupCApRP6zPIS630Y4YNWrUOTCtxcKuGIr7eaR5Do/RJlHgR8O0Dgu7YijsZ1j8G9LxOO2T7sHbhefY1RN7KL4or6adrUU2mNZgYVfPMyiHPSnu8TCtwMKunrKELd4J0wo8x64Y9qJyK30N0vMCbXXOte+CyZ6UizamM8rosSXqiRZ1e/BQvHqeRloepW1NUX8VLYIjoe3QYizs6kklbPXSp9FWpKivQYugqHXfU1le0VZ/egu7ep5HfGbS1qOgP0FLvZ1WKyjknVjsG/6qxcK7+dpKaBkWdvU8i3g8RTuAYl6XNhMtIwSlOG+Rl19Lm8X33o4WYWFXT6we9WLachT0j9FerqQtPsjrS9CmUdwHoCVY2NUTayi+L0X9JFoKRTuJxXDRXrW1e6LCTaEFWNjV06o5cAoo1m1YHNbh5RN4/fW0JZAxFrZpNBToUiimId04W21Cm8N/uwYyxcI2TedS2qvQPcvRbqW4d0CGWNimsSj+Oout0DuvoF3Ez/kKMsPCNo2EYtRweiL6R0P4ify8XyAjLGzTOChC9bRTEfcQ0y783L/SlkEGWNimiVyIIlJrbNaizaa4N0TDsbBNo6Do9mfxHqRDq+wzmh6UwsI2I8JGviRqAL+HetQfIj3ShcJJHYGGYmGbYWHj1oGKJ1gejgoJoZqnodw2exT/30ZGebWwzZCwUW/O4pTw12PCyamqOJu2MsrnS00cllvYZlDCSanf4qU2ohXoKXx9A5RMENZuqI7Tw4ihMVjYZgChEV9HW3RurVBa0/l+ihXpob7LG1iciWpRPeyBBmFhm8HQdtJqQ7ynVeMbyohMwv9DRzCvReEhVjWNyotmYZuFoJi+xmIk/2n1opcjPTpfXUYE1074NRqEhW3mExbHvt7h5dvy+mRBHcJnb4nq0Rn3z40aNWoqGoTDD5sXoZDWZHEBuuNT/Hd/ZqOPurccttg+hWpQauObaDfQfsV7K2NkEh0L2yAEHeh1LnsC//2tFMCliMAiW2xlcQftONpPeR//QAZY2Eb8HsX55F7QNpiOPm5AUdyGPuBnrICFt9hS8zDtwBwzkXqO3XIoptNRRBTpB/X01/GzlkaPDLPFlorvUNAr5Jpe2MJuMRTTfiz2QRwk6uv6cOS4BMVqe2qUoGFHCrpSF9nUWNgthQJU5JHYq9o6pHEJuoTfRQETtkd67qa9gaK+GJlT+zl2WEz5Pu1e2mza7TTN5W6h3dm2TBcxYJ2uiPiBCuaxPT//OD6XQzu5mNeOY1FGaKKbaW9uS3tpwuKZFnXeNtSbbBjKpDGX9jiKTBhPh/KZ8PpTwf4VbC7KzUk9EmsiDjqk8USH134Qaeeyh/C73EQRnTbcRbxmPRZlzHFn0N7C75MinVItaUR+bDaAE1gcBNMklBTwHRTTVYO+WYQNnoNibp4SbeNt3SZRi8YkvmdD0NB7XZgmodHR0hTVgBESn+dfWKyPtEzn/701WkiTFs+U7eEpmCYhx5djF32RotbwO7WoZ7RV1KIxPbZgg3g/ipNHpjnMpcBeOe8vfIZKxXMs0nIr7U1tXlhtlLAFG8ZJLPaDaRIrUmQP8dm9C0XmjpTtTjsmGww2/G8TjRO2UPxnFHumphkoqujfUGxRLoZ0yOd7fYq69VO2pgp7JRZ3IW0jMXHQNuTaNP0YvxrpUHtYl6KeC9PMQyB8ePeHOFjdHjMU8/a3VT69gFU1H1sdgydr7xY57tRp+KkDFjpcci7tT0granmUWdQL0Mgeex4U92QWew/xtnoKDf20j6q9zD/Tbq7bggrv4RoWW6B/Xsd7uxc1IoRPUk+dMl2tRL2ORb0wjT62yYc5gY1nDIr4XHKIuJF2Ku10vvdPmKrRD6pFXQE5nMfWYYYdaT/zokl94A/ub5A2AKBEvZ5FPTiNF7bm2ywmw9QGilrhglOe1vJC2Qj42KaJCkU9icXHkI47YVGPiIVtohG8ylIGMNA+tUXdARa2iQJFvSfSuopqO8/OJx1iYZu+oaiVYOAMpENbZutZ1J1jYZu+oKgV1F8Hc1L5RMgX4U1t9/3uFocfNj1DUa+DtDmrdWZ7I4e/6h732KYngr/+H5HOX19uqK2JURYbC9t0TYgfrjQ4r0Iarqdt2rZwRjGxsE1XUNRKDiDX3eWRBoUzalTgQaX7pelg0p1lpBfuBAvbdExIBqDh9+uRhqsaGs5IaYmU7lcJD6ahBljYpiNCT6Qh8oZIw1SKels0DNaLMo1utcBLbw2nDivFwjYjEkStY68bIQ2XUNTvRsMITjmfHuStvfnef6BCLGwzLGFOnTJU8C8p6h3QMFgvSmQ4eZhLvs1rdkVFWNhmSLQohCLi5zpIw7kU9QfRMFgvo1EE8BhJP+fy2s1QARa2GRQ2SKUAmol0gRLOpKjHo5n8AZ1t9UlfV7EuV0HJWNhmACH9jvyzU6W1PZmi3gsNhHXzS3SXb01JE27gv1sCJWJhm4VgA1wGhahfhzScQFF/Cg2EdaOsoB9A96yAYpuwNCxsM58wd9Twe2WkYRJF/Vk0ENbN+1gchd5Zn5/xPygJC9u8CBudehVl0XgN0nAURf0FNBDWzeosfoX+T7DtoNzhKAEL28w70KHh93JIw1co6q+igYSdAUVbfQXioNzh+yMxFnbLCSu2EvWySMOhFPXRaC6/QzFHjsmJrPeUwR4t7DbDxqVVbwUySJWl49MU9XfRUEICyBT70BrSX8TPXw+JsLBbChuV9qflUbYU4qPkDftQ1D9CQ2H97Iu0WV01tL8mLFhGx8JuISHyiUSd4jy1RL0HRT0ZDSV4i52C9GikNCPFUc+eQiPxiyjZmrI8PEF7hPYQTXmjlJ1BIWKVMlXztjscgK5e8NltgGJPNUYiwAEfTxvHZz4FDYX1o3PmOoZZVqenI7Cax0c9rtrT8n3IdHk2uuOFYAp1o0P0z4Y/q3wmvNdG1JBirLg+gKJeR0ILQali3elH/FE0G0WHWRLlcxZ/EKMlWuh5X47iPobF52GMicWRFPdERKCvDXeKeyqL7WCMicVHKO5z0Cf9CluTfuVSKv30ijGZoqmpUgPfgT7oO8g7xb0ii1moZl5iTI7cR2G/Fn3Q98ofv8CDKIbjDhVrTBxWZoc5Dn0QZUmf4r4GaTfzjWkbfYVVirZXR3GfxuIkGGP6Rb4hfXntRU+kxiHE1Vg4HOtQPIxiz/Pv4c/30+6j3UObg2JRTo4vbd3f7pZVaTrvmyo7x7dop8Gk5HHaIzGSJaQQtjya7sLAc70SsYbs59LO5pd/EiYKrPPNUQTXS+FNpkb2MT6vn8E0hiSpT9nQ1Huooc2mXUA7gw3jIZjohBC3+rFM4QIpT7J3hDUU0yBS5TQ2JUBRy/PvGKRB06NNKOrZMI3D+bEbCkV9KouPIw0305QYby5MI7GwG0ZIjHcZbQzScCEFvTNMo/F57AYR4n0rM8cYpGGSRZ0H7rEbQghjpGyXKQIOakvxExT16TBZYGE3AIp6SxZXIs12lrYdt/PKd154KF5zKOoJLBSxJoWo5W+wmkWdHxZ2jaGoT2TxE6R5TpfQ1rB/QZ5Y2DVEOamDa+4BSMPXlZM6huuiqScWds0IAfwVFLITf/tuUWy5nSjob6BFsE6Xpt1FOwwtwZ5nNYIN750ohsgp5tPyJNui38gcTYT1KocbBefX6v8HWAcXInPcY9cENr6DWVyONKK+jrZKS0WtaLrzMm6oI5sSQjBnjYVdA9jQzmLxPaQZQf2Igt68jfHdw4/l+EVe1hbv9BA/PFs8FK8QNi7FiZtO2xDx0XxaES/PRwth3W6DYu9/qDauM//a6nsOGWJhVwQb3loozqenyN2kgBVbsdHehRYS0gLPoi0xwqVXs47eigzxULwC2PDGosidlULUiqKySotFrZDYWlMYSdRia16fpRuthV0ybEgnoAg+ESuR+vyPph1CQb+/5fvTF6O7OPf75LgN5qF4SYSTWUq+thHio1hZ8ve+Di2GdfxNFkeie7LbBrOwS4ANTplJlcExRYL5G2jbslH+Ey2GdbwTi1+jd5SBY2PW41+QAR6KJ4YN7rMo5nwpRH08G+KmFvULa6CY3vRDVttg7rETESKdqLHtgvhoT3osBX0xWg7rWYtkissWS5By512j6dtg7rETwMamvEtalU4hag0VV7Go56NouDF7WSWin4aGY2FHhqJ+P4o91NgZSLXAcywF/SbawzCqa2XL2AzxeWvTt8E8FI8IG8MkFocjPk/QdqSgG9+TxIJ1vTeLyUjL4azz76CBWNgRCPM8uS9ugfhcS3tX2xfIFoT1vQmKBcnUI87GboN5KN4nIb3OA4gvajWqI9motrSoX4L1vQyKOXAZbbexp8Es7D7gA/8aCn/v2FtZj6E4Oz0RZlFU30uhPBq5DeaheA8EL7IrkGbhRihyqMMWDUQd0ZKohkadBrOwu4Si3hZp09Wa+tKY02AeincBRa0EeHINtajbiU6DfQ8NwD12B/Bh6nilVr1TBEQwzUKLmm+se5gp99gjQFG/l8U9sKhNgTrD2vfaFvYwhID9ihrayaF90x5S+CtExbm7BoGCXhHF2em1YcxApqPmWNiLQFGPY/Ez2mKIyy9pUxEP7XHH2s+dgSKVkBkabXPJR38a59ezUXMs7ECIlfVz2r8jLopuoiOW0UTN77o74ola++XbO4dXXljYmB/h5DeIe/xP6Dz2eIrmGUQinPP+MeJxgkWdH61fPKNQvo3iQEFMUauXfg8FMy6mqAP/SVsacdD3PBQmO1q7jx2CIVxBWwdxid5LzyMcgFDvGmukpYQC58BkRyt77JBM/k7EFXXKXnoeSgUUS9Q3W9T50qoeO5yb1tnadyEuU2gfTihofXc5yPwZcZD31Ia5ROQ0A2nN4llIUfsrxD1iqV76QxTI/yI9P0c8pljUedOKoThFfRKK+XRMUWsYu3wZoub33w0vziGqEwAACrVJREFUpYLtl6dpe8FkTdY9NgWxJorDGzEDCypayi4UdJneRycjHt9wRJb8ybbHpqi/yOKviCdqzUu157tSmaLmfcjDbFnE4X5+96Nhsie7xbOwjXUZbX3EQ0f0dqAoZqJEeC/ar9b2VqwEflq1vxQme7LqsSmEg1EE6o8lauVz+grFsGbZog6ciXiinm5Rt4cseuxwGksuoRsjHtejiOV9PyogRMa8EXGekfzBV2vC4QUTh8b32BTAfigCzcUStfJifZwieEtVog5o1T3WD+/puYqaz/+CELLKLEBjV8VDuCLlr9oS8VAaVrmDPokK4b2NRbyILcoi8mlkSAiEMTb8+ZV8bp+BeZFG9tghvct9iCdq9cxvY8P4QNWiDpyGeByc0iOuKoJb8AELvHRQyOVl0LA5dlgllkvoNoiD5p7fZsM/AjWB9/hDxOth79DCHzKDdaR47kocMFjHdBrv+RNoOY0RNh/meBZn0BZHHNQwdql4Hr0QIV2Qvles57I57+86ZETIyKGdj+ESB0zmfe+DFlN7YfNB6gHKxzvWwQ15XU3ggz8PNSIEUJBXW6xz4ZfwHndARoQ6up22WgeXn8X7/xhaSq3n2KGXVpypGKKW55h6/GXrJuqA4qzFErX233dHfigDSyeiFnuw/ZyNllLLVfEw3FIvHSudyi20Xet6oon3KzfPDyMek3ivjyIjWEdHsXhvd/8K4xXLjnWxG1pG7YbifBAHsvgu4nhcadh9AB/sf6Gm8H4PZzEJ8XiU97scMiJs/12A3vkF62QsWkRthM2HtyqKoVaM/Vutdp9CO7Cu2RHD2sG5tJ0QF0VE/QUygfWkKDc3of/R5YWsl53REmoh7JBn+quIM+e/ljauzp5WvN9Psjge8TOMzOB9b4JMCOmK70a8023ZLSgORaXCDv7QF6HzBZHh0CLbXnxwF6GGhECEmidOQNyAD/P/C9pavP/bkQmsM62JxDylJy5jHW2PzKlM2HxoJ7A4MMJ30AqwFou+jJrCez0fhetjyvp+BMVUJhf0o78p0nAF28t2yJjShc1GvhWKdDevQf/IC23Puq8A856vYvF2mDpxFdvNtsiU0oQdUuj8lPZR9I+idX6kKQH5wvbdvYh3ttrE4Wq2oVhbqrWiFAcVNuz3sVCv2q+o5f6pM9IbNUXUgt9V8/8vwNSNrdk2a585sxeS9thhwUj7j/3OZ+bSvkSB1D7h+HCwPm5F/Mwjpn/+yLa1GTIiWY/NRnwIiwfRn6i1H63QwUs3XdSBHVGsXpt68Ra211rupvRKdGFrC4umLZfj0PucUo1fQRQUEXT/XM4Th62o42DqyI5st99EJkQbiofFsVNpe/f5ub9DsdJ9BzKFdaUgESvB1A11KEuy7c1Fw4ki7ODLqxXvfhwvbqDtzUr9EzKH9aXILzEXbTS6uRH5sSfK/wE8lG3wu2g4ffnfhuig8kvuZ8tAQf33YWX+Di2B93pNOFL4EfSHephDM1l/GADr6ACUzyuRAT332Kx0+XYfid5/HBRZdL+6uoCmhvWn9Qdtg/U6ytG6w84lJQQsneBufBPKRf4RW7BOn0LD6XrxTPGmaDpg8Q30Jup7UDiXrNpWUYuwILgHeuMx2nq5ijpwEMpBz0GjxZ2Df0TjRS067rEpZsUaU2aKXg+tK9H851hxU2Dmw3qdiu62BJWRZLPcE+uxXmYhzuGgwVAkWon5xFzbY0fCZiXrqJvCCS2J7rmNdhAr8BKYAQQnHsU6W6yDy3+tEMnInBAz/hHERaMcjXCOb8N6TqdDccUc61bUCkc0hpW4tkU9NKybv7PoJND9xDaIOnAw4qFt03VZd6Np49uySNtpj62AAP9AZw4nynmlyCW/h+kY1rG2+wZLU6RE9QoccSFaAuvibyxixUPXAu0paBkd9dhhw364ypHrp9LjrBlyXlnU3bMFiugvC6K96dVbJmoNw2OJWu1yMlpIN6vih6FYQVwQCf4HtGVCepxsvcVSo1VymhxXFPtNjhkr8O9vpt2LdvFZxOPGXNyRu6VjYS/Sa+v4pA55vEqJ0HJfoS0T1uUcRVUNRz3byF6Ix0/QUrpyUAlbXuuz0d0AYyLD9vVaFH4OUT4Omfh990JXDiZh896iNqk4EvGY2VZRi8bmxzZZMh7xOBMtplFpdE2+hEyj1yIeywYfgVbiHtvUha8hHne0WdTCwjZ1oduEe8PR2iyb87CwTeVwGL4vOvOV75TGB0roF8+xTeVEjt4qP4BV0XLcY5tKCVlWY4ZkPg/GwjaVczTi8h0YD8VNtbDHfgK9nfMfjAc4DHf0V7jHNhVCUSvlUyxRiwtgXsQ9tqmMyPmv5RuuBBMPwrjHNtVAUa+BuEntZ1jUL2Fhm6qIvcj1dZj5eChuSifEVNeiWax84Y+zt14aZj7usU0VfBHxRC0mwyyEe2xTOuyxNRdeAXHQotnoth/6WBT32KZUKOr3IZ6oxTUW9UDcY5tSibzFJd5NYU+FWQgL25QGRb0piz8iHo9Q1MvDDMBDcVMmJyIuJ8MMintsUwrsrVdHkW4nFkoG8Gr22E/CDMA9timLkxCXKy3qoXGPbZLD3lrnrZWkMWZ725rCng4zKBa2SQ6F/QcWmyEe91PUK8MMiYfiJikU9TaIK2rxPZhhcY9tkkFRKzecUvbEDH6gbDRK3fM8zJC4xzYpOQNxRS1OtqhHxj22SQJ764+zOBVxeRZFymavho9AN/mxjekIivp4xBe1ON+i7gz32DWAQlDcr7lNH2KGOfVltDGIj0MfdYHn2PVgNm00haHeSA13Fop9X6UsVqK6P7FBP4OaEgR9GO1LtNFIw+UWdee4x64YimJFFg90cOnTtEdRrDLfjkL4N9GuR5ELuvTent9dIj6GtidtcaTljbzH22E6wj129Uzo8Drltlop2KaLvkmRSfiP0x6mzQk2C4V/9l9pd9Jm9/oDwM9fi8UWtI1oW9I2ppV1smqaRd0d7rErhoK5HGnmpEMhYWt1WT8E2hPWEP+58Lp+6F8ebLFgCmFU9SLruhT2TJiOsbArhsLeisVnUIj7dfAzWZT/o6jfDtMVbkQ1IkTvHEfbnSZXTAcRANansG+B6QoLu8aEoPqH0MbSXo/28VuKegxM11jYDYEiV++tIfsnUQzZc0f71q+nsOfAdI2F3UAo8g1YTKTthGKBK0fOpqh3h+kJC7vhUOT7o0hvk1P6WK3UL2v30d6xr3jDYeP/cQg6sCvixhSrkkMs6v5wj50Z7MF3YPFz2lJoJsqauQlMX1jYGUJxy71TSeB3RLN4jLYWhf0wTF9Y2BlDgWub7Dw0Y8ql7JtrU9T3wvSN59gZQ5FMYfFR1J+5tDdb1PGwsDOHYjmHxRGoLzrZtjG/Zy4Lf7XAQ/GWwGH5b1hsj3qhEcWHKOrnYKJiYbeEBCl2+kEny/YKowmTAA/FWwJFNIvF1agWHQ1V5NLRFnVa3GO3iARpbDtFi2Nn0T5PQT8KkxwLu2VQ3P9isQTKQVFbjqWYfwBTKh6Kt4/UW0rajz6TtiYFvbpFXQ2OedY+FABxDcRFi2HTUPTOF8NUjnvs9hEr9axOYP2WtivFvDhte4u6PniO3TI4x9YBi+vRG1oEu4r2I4r4fJjaYmG3EIpb0Uk7DdCgVeyptO9TzNNgGsH/AwAA//87xnMHAAAABklEQVQDAGhHpAGASWa8AAAAAElFTkSuQmCC"/>
+  </g>
+  <text x="146" y="1538" font-size="26" fill="#7d7669">NJUPT Exams → Calendar</text>
+  <text x="830" y="1538" text-anchor="end" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="20" fill="#a89f90">njupt-exam-ics</text>
+</svg>
