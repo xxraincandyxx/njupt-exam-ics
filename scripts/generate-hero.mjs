@@ -25,6 +25,15 @@ const COPY = {
     tag2: 'Export a tidy .ics — EN / 中文, light / dark.',
     tag2Short: 'Export a tidy .ics — light / dark.',
     out: 'hero-en.svg',
+    badgeTextW: 620,
+    title1W: 640,
+    title2W: 560,
+    tag1W: 640,
+    tag2W: 600,
+    badgeShortTextW: 360,
+    vTitle1W: 470,
+    vTitle2W: 400,
+    vTagW: 600,
   },
   zh: {
     badge: '100% 浏览器内完成 · 无后端',
@@ -35,6 +44,15 @@ const COPY = {
     tag2: '导出干净的 .ics —— 中英界面，深浅主题。',
     tag2Short: '导出干净的 .ics —— 深浅主题。',
     out: 'hero-zh.svg',
+    badgeTextW: 560,
+    title1W: 520,
+    title2W: 460,
+    tag1W: 660,
+    tag2W: 640,
+    badgeShortTextW: 350,
+    vTitle1W: 440,
+    vTitle2W: 380,
+    vTagW: 520,
   },
 };
 
@@ -56,14 +74,14 @@ function heroLandscape(c) {
   <!-- copy (left) -->
   <g transform="translate(140,440)">
     <rect width="${c.badgeW}" height="92" rx="46" fill="${T.seal}"/>
-    <text x="${c.badgeW / 2}" y="61" text-anchor="middle" font-size="38" font-weight="600" fill="${T.onSeal}" letter-spacing="0.5">${c.badge}</text>
+    <text x="${c.badgeW / 2}" y="61" text-anchor="middle" font-size="38" font-weight="600" fill="${T.onSeal}" letter-spacing="0.5" textLength="${c.badgeTextW}" lengthAdjust="spacingAndGlyphs">${c.badge}</text>
   </g>
 
-  <text x="140" y="725" font-family="${T.serif}" font-size="108" font-weight="700" fill="${T.ink}" letter-spacing="-1.5">NJUPT Exams</text>
-  <text x="140" y="862" font-family="${T.serif}" font-size="108" font-weight="700" fill="${T.ink}" letter-spacing="-1.5"><tspan fill="${T.seal}">→</tspan> Calendar</text>
+  <text x="140" y="725" font-family="${T.serif}" font-size="108" font-weight="700" fill="${T.ink}" letter-spacing="-1.5" textLength="${c.title1W}" lengthAdjust="spacingAndGlyphs">NJUPT Exams</text>
+  <text x="140" y="862" font-family="${T.serif}" font-size="108" font-weight="700" fill="${T.ink}" letter-spacing="-1.5" textLength="${c.title2W}" lengthAdjust="spacingAndGlyphs"><tspan fill="${T.seal}">→</tspan> Calendar</text>
 
-  <text x="140" y="975" font-size="46" fill="${T.muted}">${c.tag1}</text>
-  <text x="140" y="1042" font-size="46" fill="${T.muted}">${c.tag2}</text>
+  <text x="140" y="975" font-size="46" fill="${T.muted}" textLength="${c.tag1W}" lengthAdjust="spacingAndGlyphs">${c.tag1}</text>
+  <text x="140" y="1042" font-size="46" fill="${T.muted}" textLength="${c.tag2W}" lengthAdjust="spacingAndGlyphs">${c.tag2}</text>
 
   <g transform="translate(140,1120)" font-size="30" fill="${T.muted}">
     ${seal(0, -26, 40)}

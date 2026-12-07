@@ -92,14 +92,14 @@
   <!-- copy (left) -->
   <g transform="translate(140,440)">
     <rect width="710" height="92" rx="46" fill="#b23a25"/>
-    <text x="355" y="61" text-anchor="middle" font-size="38" font-weight="600" fill="#fffdf9" letter-spacing="0.5">100% in your browser · no backend</text>
+    <text x="355" y="61" text-anchor="middle" font-size="38" font-weight="600" fill="#fffdf9" letter-spacing="0.5" textLength="620" lengthAdjust="spacingAndGlyphs">100% in your browser · no backend</text>
   </g>
 
-  <text x="140" y="725" font-family="Georgia, 'Iowan Old Style', 'Times New Roman', 'Songti SC', serif" font-size="108" font-weight="700" fill="#211e18" letter-spacing="-1.5">NJUPT Exams</text>
-  <text x="140" y="862" font-family="Georgia, 'Iowan Old Style', 'Times New Roman', 'Songti SC', serif" font-size="108" font-weight="700" fill="#211e18" letter-spacing="-1.5"><tspan fill="#b23a25">→</tspan> Calendar</text>
+  <text x="140" y="725" font-family="Georgia, 'Iowan Old Style', 'Times New Roman', 'Songti SC', serif" font-size="108" font-weight="700" fill="#211e18" letter-spacing="-1.5" textLength="640" lengthAdjust="spacingAndGlyphs">NJUPT Exams</text>
+  <text x="140" y="862" font-family="Georgia, 'Iowan Old Style', 'Times New Roman', 'Songti SC', serif" font-size="108" font-weight="700" fill="#211e18" letter-spacing="-1.5" textLength="560" lengthAdjust="spacingAndGlyphs"><tspan fill="#b23a25">→</tspan> Calendar</text>
 
-  <text x="140" y="975" font-size="46" fill="#7d7669">Search your class. Keep what you need.</text>
-  <text x="140" y="1042" font-size="46" fill="#7d7669">Export a tidy .ics — EN / 中文, light / dark.</text>
+  <text x="140" y="975" font-size="46" fill="#7d7669" textLength="640" lengthAdjust="spacingAndGlyphs">Search your class. Keep what you need.</text>
+  <text x="140" y="1042" font-size="46" fill="#7d7669" textLength="600" lengthAdjust="spacingAndGlyphs">Export a tidy .ics — EN / 中文, light / dark.</text>
 
   <g transform="translate(140,1120)" font-size="30" fill="#7d7669">
     

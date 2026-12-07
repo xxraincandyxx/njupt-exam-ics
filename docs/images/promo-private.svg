@@ -41,9 +41,9 @@
   
   <rect x="70" y="102" width="12" height="12" rx="3" fill="#b23a25"/>
   <text x="94" y="118" font-size="24" font-weight="600" letter-spacing="4" fill="#b23a25">04 · PRIVACY</text>
-  <text x="70" y="252" font-family="Georgia, 'Iowan Old Style', 'Times New Roman', 'Songti SC', serif" font-size="60" font-weight="700" fill="#211e18" letter-spacing="-0.5">Private by design.</text>
-  <text x="70" y="424" font-size="29" fill="#7d7669">No backend. No accounts. No tracking.</text>
-  <text x="70" y="468" font-size="29" fill="#7d7669">Your files never leave the device.</text>
+  <text x="70" y="252" font-family="Georgia, 'Iowan Old Style', 'Times New Roman', 'Songti SC', serif" font-size="60" font-weight="700" fill="#211e18" letter-spacing="-0.5" textLength="560" lengthAdjust="spacingAndGlyphs">Private by design.</text>
+  <text x="70" y="424" font-size="29" fill="#7d7669" textLength="620" lengthAdjust="spacingAndGlyphs">No backend. No accounts. No tracking.</text>
+  <text x="70" y="468" font-size="29" fill="#7d7669" textLength="620" lengthAdjust="spacingAndGlyphs">Your files never leave the device.</text>
   
   <g filter="url(#liftSmall)">
     <path d="M450 540 L648 612 V806 Q648 950 450 1042 Q252 950 252 806 V612 Z"

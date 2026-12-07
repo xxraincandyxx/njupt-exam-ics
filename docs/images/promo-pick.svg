@@ -41,10 +41,10 @@
   
   <rect x="70" y="102" width="12" height="12" rx="3" fill="#b23a25"/>
   <text x="94" y="118" font-size="24" font-weight="600" letter-spacing="4" fill="#b23a25">02 · PICK</text>
-  <text x="70" y="252" font-family="Georgia, 'Iowan Old Style', 'Times New Roman', 'Songti SC', serif" font-size="60" font-weight="700" fill="#211e18" letter-spacing="-0.5">Keep what</text>
-  <text x="70" y="334" font-family="Georgia, 'Iowan Old Style', 'Times New Roman', 'Songti SC', serif" font-size="60" font-weight="700" fill="#211e18" letter-spacing="-0.5">you need.</text>
-  <text x="70" y="424" font-size="29" fill="#7d7669">Exams grouped by day. Uncheck what</text>
-  <text x="70" y="468" font-size="29" fill="#7d7669">you don’t — clashes get flagged.</text>
+  <text x="70" y="252" font-family="Georgia, 'Iowan Old Style', 'Times New Roman', 'Songti SC', serif" font-size="60" font-weight="700" fill="#211e18" letter-spacing="-0.5" textLength="560" lengthAdjust="spacingAndGlyphs">Keep what</text>
+  <text x="70" y="334" font-family="Georgia, 'Iowan Old Style', 'Times New Roman', 'Songti SC', serif" font-size="60" font-weight="700" fill="#211e18" letter-spacing="-0.5" textLength="560" lengthAdjust="spacingAndGlyphs">you need.</text>
+  <text x="70" y="424" font-size="29" fill="#7d7669" textLength="620" lengthAdjust="spacingAndGlyphs">Exams grouped by day. Uncheck what</text>
+  <text x="70" y="468" font-size="29" fill="#7d7669" textLength="620" lengthAdjust="spacingAndGlyphs">you don’t — clashes get flagged.</text>
   
   <g>
     <text x="70" y="596" font-family="Georgia, 'Iowan Old Style', 'Times New Roman', 'Songti SC', serif" font-size="32" font-weight="700" fill="#211e18">Thursday, Nov 5, 2026</text>
