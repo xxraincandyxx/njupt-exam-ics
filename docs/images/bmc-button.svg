@@ -6,5 +6,5 @@
     <path d="M7 12 h20 v8.5 a8 8 0 0 1 -8 8 h-4 a8 8 0 0 1 -8 -8 Z" fill="#0D0C0D"/>
     <path d="M27 14.5 h3.5 a5 5 0 0 1 0 10 h-3.5" stroke="#0D0C0D" stroke-width="2.6" fill="none"/>
   </g>
-  <text x="68" y="35" font-family="-apple-system,'Segoe UI','PingFang SC',Arial,sans-serif" font-size="20" font-weight="700" fill="#0D0C0D" textLength="176" lengthAdjust="spacingAndGlyphs">Buy me a coffee</text>
+  <text x="68" y="35" font-family="-apple-system,'Segoe UI','PingFang SC',Arial,sans-serif" font-size="20" font-weight="700" fill="#0D0C0D">Buy me a coffee</text>
 </svg>

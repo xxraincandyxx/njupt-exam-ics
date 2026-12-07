@@ -41,9 +41,9 @@
   
   <rect x="70" y="102" width="12" height="12" rx="3" fill="#b23a25"/>
   <text x="94" y="118" font-size="24" font-weight="600" letter-spacing="4" fill="#b23a25">03 · EXPORT</text>
-  <text x="70" y="252" font-family="Georgia, 'Iowan Old Style', 'Times New Roman', 'Songti SC', serif" font-size="60" font-weight="700" fill="#211e18" letter-spacing="-0.5" textLength="560" lengthAdjust="spacingAndGlyphs">One tidy .ics.</text>
-  <text x="70" y="424" font-size="29" fill="#7d7669" textLength="620" lengthAdjust="spacingAndGlyphs">RFC 5545 with Asia/Shanghai time</text>
-  <text x="70" y="468" font-size="29" fill="#7d7669" textLength="620" lengthAdjust="spacingAndGlyphs">and optional 30-minute alarms.</text>
+  <text x="70" y="252" font-family="Georgia, 'Iowan Old Style', 'Times New Roman', 'Songti SC', serif" font-size="60" font-weight="700" fill="#211e18" letter-spacing="-0.5">One tidy .ics.</text>
+  <text x="70" y="424" font-size="29" fill="#7d7669">RFC 5545 with Asia/Shanghai time</text>
+  <text x="70" y="468" font-size="29" fill="#7d7669">and optional 30-minute alarms.</text>
   
   <g filter="url(#liftSmall)">
     <rect x="70" y="540" width="760" height="250" rx="16" fill="#fffefb" stroke="#d6cfc0"/>

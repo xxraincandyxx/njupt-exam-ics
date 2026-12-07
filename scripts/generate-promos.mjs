@@ -26,13 +26,13 @@ function card({ kickerText, head, body, art }) {
   ${head
     .map(
       (line, i) =>
-        `<text x="${M}" y="${252 + i * 82}" font-family="${T.serif}" font-size="60" font-weight="700" fill="${T.ink}" letter-spacing="-0.5" textLength="560" lengthAdjust="spacingAndGlyphs">${line}</text>`,
+        `<text x="${M}" y="${252 + i * 82}" font-family="${T.serif}" font-size="60" font-weight="700" fill="${T.ink}" letter-spacing="-0.5">${line}</text>`,
     )
     .join('\n  ')}
   ${body
     .map(
       (line, i) =>
-        `<text x="${M}" y="${424 + i * 44}" font-size="29" fill="${T.muted}" textLength="620" lengthAdjust="spacingAndGlyphs">${line}</text>`,
+        `<text x="${M}" y="${424 + i * 44}" font-size="29" fill="${T.muted}">${line}</text>`,
     )
     .join('\n  ')}
   ${art}

@@ -74,14 +74,14 @@ function heroLandscape(c) {
   <!-- copy (left) -->
   <g transform="translate(140,440)">
     <rect width="${c.badgeW}" height="92" rx="46" fill="${T.seal}"/>
-    <text x="${c.badgeW / 2}" y="61" text-anchor="middle" font-size="38" font-weight="600" fill="${T.onSeal}" letter-spacing="0.5" textLength="${c.badgeTextW}" lengthAdjust="spacingAndGlyphs">${c.badge}</text>
+    <text x="${c.badgeW / 2}" y="61" text-anchor="middle" font-size="34" font-weight="600" fill="${T.onSeal}" letter-spacing="0.5">${c.badge}</text>
   </g>
 
-  <text x="140" y="725" font-family="${T.serif}" font-size="108" font-weight="700" fill="${T.ink}" letter-spacing="-1.5" textLength="${c.title1W}" lengthAdjust="spacingAndGlyphs">NJUPT Exams</text>
-  <text x="140" y="862" font-family="${T.serif}" font-size="108" font-weight="700" fill="${T.ink}" letter-spacing="-1.5" textLength="${c.title2W}" lengthAdjust="spacingAndGlyphs"><tspan fill="${T.seal}">→</tspan> Calendar</text>
+  <text x="140" y="725" font-family="${T.serif}" font-size="92" font-weight="700" fill="${T.ink}" letter-spacing="-1">NJUPT Exams</text>
+  <text x="140" y="862" font-family="${T.serif}" font-size="92" font-weight="700" fill="${T.ink}" letter-spacing="-1"><tspan fill="${T.seal}">→</tspan> Calendar</text>
 
-  <text x="140" y="975" font-size="46" fill="${T.muted}" textLength="${c.tag1W}" lengthAdjust="spacingAndGlyphs">${c.tag1}</text>
-  <text x="140" y="1042" font-size="46" fill="${T.muted}" textLength="${c.tag2W}" lengthAdjust="spacingAndGlyphs">${c.tag2}</text>
+  <text x="140" y="972" font-size="34" fill="${T.muted}">${c.tag1}</text>
+  <text x="140" y="1038" font-size="34" fill="${T.muted}">${c.tag2}</text>
 
   <g transform="translate(140,1120)" font-size="30" fill="${T.muted}">
     ${seal(0, -26, 40)}
