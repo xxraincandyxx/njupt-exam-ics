@@ -53,7 +53,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme='light']) {
     color-scheme: dark;
 
     --paper: #15130f;
@@ -70,6 +70,29 @@
     --amber-ink: #d0aa40;
     --ok: #6fae8d;
   }
+}
+
+/* Manual override — wins over both blocks above (kept in sync by useTheme). */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --paper: #15130f;
+  --card: #1e1b16;
+  --ink: #ece7db;
+  --muted: #a59d8d;
+  --faint: #8f8878;
+  --line: #2e2a22;
+  --line-strong: #3b362b;
+  --seal: #c4472f;
+  --seal-hover: #d5553b;
+  --seal-soft: #32221c;
+  --amber-bg: #2d2516;
+  --amber-ink: #d0aa40;
+  --ok: #6fae8d;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
 }
 
 * {
@@ -104,6 +127,57 @@ body {
   align-items: center;
   gap: 18px;
   margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+
+.top-controls {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lang-toggle {
+  display: inline-flex;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.lang-toggle button {
+  border: none;
+  background: transparent;
+  font: inherit;
+  font-size: var(--text-small);
+  font-weight: var(--weight-medium);
+  padding: 5px 12px;
+  cursor: pointer;
+  color: var(--muted);
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.lang-toggle button.is-on {
+  background: var(--seal);
+  color: var(--on-seal);
+}
+
+.theme-btn {
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--muted);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: border-color 0.12s ease, color 0.12s ease;
+}
+
+.theme-btn:hover {
+  color: var(--seal);
+  border-color: var(--seal);
 }
 
 .seal {
@@ -837,7 +911,9 @@ body {
 .chip-x:focus-visible,
 .dropzone:focus-visible,
 .suggest-item:focus-visible,
-.format-guide summary:focus-visible {
+.format-guide summary:focus-visible,
+.lang-toggle button:focus-visible,
+.theme-btn:focus-visible {
   outline: 2px solid var(--seal);
   outline-offset: 2px;
 }
@@ -1042,6 +1118,12 @@ input.check:focus-visible {
   .masthead {
     gap: 14px;
     margin-bottom: 28px;
+  }
+
+  .top-controls {
+    margin-left: 0;
+    width: 100%;
+    justify-content: flex-end;
   }
 
   .seal {

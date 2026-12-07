@@ -1,5 +1,6 @@
 import type { Exam } from '../types';
 import { formatDay, formatRange, type DayGroup } from '../lib/format';
+import { useI18n } from '../lib/i18n';
 import { IconAlert, IconClock, IconPin } from './icons';
 
 /** Max class chips shown per row before collapsing into "+N more". */
@@ -25,6 +26,7 @@ export default function ExamList({
   onToggleExam,
   onToggleDay,
 }: Props) {
+  const { t } = useI18n();
   return (
     <div className="exam-list">
       {groups.map((g) => {
@@ -43,12 +45,12 @@ export default function ExamList({
                     if (el) el.indeterminate = someSelected;
                   }}
                   onChange={() => onToggleDay(g.exams)}
-                  aria-label={`Toggle all exams on ${formatDay(g.date)}`}
+                  aria-label={t('dayToggleAria', { d: formatDay(g.date) })}
                 />
                 <span className="day-title">{formatDay(g.date)}</span>
               </label>
               <span className="day-count">
-                {g.exams.length - excludedCount}/{g.exams.length} selected
+                {t('daySelected', { sel: g.exams.length - excludedCount, total: g.exams.length })}
               </span>
             </div>
             {g.exams.map((e) => (
@@ -79,6 +81,7 @@ interface RowProps {
 }
 
 function ExamRow({ exam: e, selected, conflictWith, chipSet, showSource, onToggle }: RowProps) {
+  const { t } = useI18n();
   const shownClasses = e.classes.slice(0, MAX_CLASSES);
   const hidden = e.classes.length - shownClasses.length;
 
@@ -89,7 +92,11 @@ function ExamRow({ exam: e, selected, conflictWith, chipSet, showSource, onToggl
         className="check"
         checked={selected}
         onChange={onToggle}
-        aria-label={`${selected ? 'Exclude' : 'Include'} ${e.courseName || e.courseCode || 'this exam'}`}
+        aria-label={
+          selected
+            ? t('excludeExam', { name: e.courseName || e.courseCode || t('thisExam') })
+            : t('includeExam', { name: e.courseName || e.courseCode || t('thisExam') })
+        }
       />
       <span className="exam-main">
         <span className="exam-top">
@@ -97,13 +104,12 @@ function ExamRow({ exam: e, selected, conflictWith, chipSet, showSource, onToggl
           {conflictWith.length > 0 && (
             <span
               className="badge-warn"
-              title={`Overlaps with: ${conflictWith
-                .map((c) => c.courseName)
-                .filter(Boolean)
-                .join(', ')}`}
+              title={t('overlapsTitle', {
+                names: conflictWith.map((c) => c.courseName).filter(Boolean).join(', '),
+              })}
             >
               <IconAlert />
-              overlaps ×{conflictWith.length}
+              {t('overlaps', { n: conflictWith.length })}
             </span>
           )}
         </span>
@@ -122,7 +128,7 @@ function ExamRow({ exam: e, selected, conflictWith, chipSet, showSource, onToggl
           {e.courseCode && <span className="exam-code">{e.courseCode}</span>}
           {e.college && <span>{e.college}</span>}
           {e.teachers.length > 0 && <span>{e.teachers.join(', ')}</span>}
-          {e.studentCount && <span>{e.studentCount} students</span>}
+          {e.studentCount && <span>{t('students', { n: e.studentCount })}</span>}
           {showSource && e.sources.length > 0 && (
             <span className="exam-src">{e.sources.join(' · ')}</span>
           )}
@@ -135,7 +141,7 @@ function ExamRow({ exam: e, selected, conflictWith, chipSet, showSource, onToggl
           ))}
           {hidden > 0 && (
             <span className="cls-more" title={e.classes.slice(MAX_CLASSES).join(' ')}>
-              +{hidden} more
+              {t('clsMore', { n: hidden })}
             </span>
           )}
         </span>

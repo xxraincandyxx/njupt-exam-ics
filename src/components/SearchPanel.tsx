@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState } from 'react';
+import { useI18n } from '../lib/i18n';
 import { IconX } from './icons';
 
 export interface ClassStat {
@@ -28,6 +29,7 @@ export default function SearchPanel({
   matchedCount,
   matchedDays,
 }: Props) {
+  const { t } = useI18n();
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
@@ -53,10 +55,10 @@ export default function SearchPanel({
   }, [query, classStats]);
 
   const addChip = (raw: string) => {
-    const t = raw.trim();
-    if (!t) return;
-    if (!chipSet.has(t.toUpperCase())) {
-      onChipsChange([...chips, t]);
+    const token = raw.trim();
+    if (!token) return;
+    if (!chipSet.has(token.toUpperCase())) {
+      onChipsChange([...chips, token]);
     }
     setQuery('');
     setActive(-1);
@@ -126,14 +128,14 @@ export default function SearchPanel({
             <span
               key={c}
               className={`chip ${stat ? '' : 'chip-unknown'}`}
-              title={stat ? `${stat.count} sessions` : 'Not found in loaded schedules'}
+              title={stat ? t('chipSessionsTitle', { n: stat.count }) : t('chipUnknownTitle')}
             >
               {c}
               {stat && <em>{stat.count}</em>}
               <button
                 type="button"
                 className="chip-x"
-                aria-label={`Remove ${c}`}
+                aria-label={t('removeChip', { c })}
                 onClick={() => removeChip(c)}
               >
                 <IconX />
@@ -143,7 +145,7 @@ export default function SearchPanel({
         })}
         <input
           className="chipbox-input"
-          placeholder={chips.length === 0 ? 'Type a class, e.g. B230101' : 'Add another class…'}
+          placeholder={chips.length === 0 ? t('placeholderNew') : t('placeholderAdd')}
           value={query}
           onChange={(e) => {
             setQuery(e.target.value);
@@ -156,7 +158,7 @@ export default function SearchPanel({
           onPaste={onPaste}
           spellCheck={false}
           autoComplete="off"
-          aria-label="Class code"
+          aria-label={t('searchLabel')}
           role="combobox"
           aria-expanded={open && suggestions.length > 0}
           aria-controls={dropdownId}
@@ -186,25 +188,24 @@ export default function SearchPanel({
             }}
           >
             <span className="suggest-name">{s.name}</span>
-            <span className="suggest-count">{s.count} sessions</span>
+            <span className="suggest-count">{t('suggestCount', { n: s.count })}</span>
           </button>
         ))}
       </div>
 
       <div className="search-hint">
         {chips.length === 0 ? (
-          <>
-            One or more class codes, separated by commas — suggestions open as you
-            type. Unknown codes are kept but marked with a dashed outline.
-          </>
+          t('hintEmpty')
         ) : matchedCount > 0 ? (
-          <>
-            <strong>{matchedCount}</strong> session{matchedCount === 1 ? '' : 's'} across{' '}
-            <strong>{matchedDays}</strong> day{matchedDays === 1 ? '' : 's'} involve{' '}
-            {chips.length === 1 ? 'this class' : 'these classes'}.
-          </>
+          t('hintMatched', {
+            n: matchedCount,
+            s: matchedCount === 1 ? '' : 's',
+            d: matchedDays,
+            ds: matchedDays === 1 ? '' : 's',
+            target: chips.length === 1 ? t('thisClass') : t('theseClasses'),
+          })
         ) : (
-          <>No sessions found for the classes above — double-check the code, e.g. B230101.</>
+          t('hintNone')
         )}
       </div>
     </div>

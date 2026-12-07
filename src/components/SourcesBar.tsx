@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import type { Dataset } from '../types';
+import { useI18n } from '../lib/i18n';
 import { IconAlert, IconCheck, IconSpinner, IconUpload, IconX } from './icons';
 
 interface Props {
@@ -8,7 +9,21 @@ interface Props {
   onFiles: (files: File[]) => void;
 }
 
+const FORMAT_ROWS: Array<{ header: string; meaningKey: 'meaningCourse' | 'meaningClasses' | 'meaningTime' | 'meaningRoom' | 'meaningContext'; required: 'reqOneOf' | 'yes' | '' ; example: string }> = [
+  { header: '课程名称 / 课程代码', meaningKey: 'meaningCourse', required: 'reqOneOf', example: '高等数学 / MA1001T0C' },
+  { header: '班级名称 / 行政班级', meaningKey: 'meaningClasses', required: 'yes', example: 'B230101,B230102' },
+  { header: '考试时间 / 时间', meaningKey: 'meaningTime', required: 'yes', example: '2026-11-03(13:30-15:20)' },
+  { header: '考试教室 / 教室名称 / 考场', meaningKey: 'meaningRoom', required: '', example: '教东-501' },
+  {
+    header: '校区 / 开课学院 / 任课教师 / 人数 / 学生所在学院',
+    meaningKey: 'meaningContext',
+    required: '',
+    example: '仙林 / 20130095/李欣',
+  },
+];
+
 export default function SourcesBar({ datasets, onRemove, onFiles }: Props) {
+  const { t, tr } = useI18n();
   const inputRef = useRef<HTMLInputElement>(null);
   const dragDepth = useRef(0);
   const [dragging, setDragging] = useState(false);
@@ -19,11 +34,11 @@ export default function SourcesBar({ datasets, onRemove, onFiles }: Props) {
   return (
     <section className="card sources">
       <div className="card-head">
-        <span className="step-label">Schedules</span>
+        <span className="step-label">{t('schedules')}</span>
         <span className="card-side">
           {ready.length > 0
-            ? `${ready.length} loaded · ${total} sessions`
-            : 'No schedules loaded yet'}
+            ? t('loadedSummary', { ready: ready.length, total })
+            : t('noneLoaded')}
         </span>
       </div>
 
@@ -33,7 +48,7 @@ export default function SourcesBar({ datasets, onRemove, onFiles }: Props) {
             <span
               key={d.id}
               className={`source-chip is-${d.status}`}
-              title={d.status === 'error' ? d.error : `${d.exams.length} exam sessions`}
+              title={d.status === 'error' ? d.error : t('chipSessions', { n: d.exams.length })}
               aria-label={d.status === 'error' ? `${d.label}: ${d.error}` : undefined}
             >
               {d.status === 'loading' && <IconSpinner />}
@@ -45,7 +60,7 @@ export default function SourcesBar({ datasets, onRemove, onFiles }: Props) {
                 <button
                   type="button"
                   className="chip-x"
-                  aria-label={`Remove ${d.label}`}
+                  aria-label={t('removeDataset', { label: d.label })}
                   onClick={() => onRemove(d.id)}
                 >
                   <IconX />
@@ -58,20 +73,22 @@ export default function SourcesBar({ datasets, onRemove, onFiles }: Props) {
 
       {datasets.some((d) => d.status === 'ready' && d.skipped.length > 0) && (
         <details className="import-summary">
-          <summary>Import notes</summary>
+          <summary>{t('importNotes')}</summary>
           {datasets
             .filter((d) => d.status === 'ready' && d.skipped.length > 0)
             .map((d) => (
               <div key={d.id} className="import-note">
                 <strong>{d.label}</strong>
                 <span>
-                  {d.exams.length} rows imported · {d.skipped.length} skipped
+                  {t('importedLine', { imported: d.exams.length, skipped: d.skipped.length })}
                 </span>
                 <ul>
                   {d.skipped.slice(0, 20).map((s) => (
-                    <li key={s.row}>row {s.row}: {s.reason}</li>
+                    <li key={s.row}>
+                      {t('rowLabel', { n: s.row })} {tr(s.reason)}
+                    </li>
                   ))}
-                  {d.skipped.length > 20 && <li>… and {d.skipped.length - 20} more</li>}
+                  {d.skipped.length > 20 && <li>{t('moreRows', { n: d.skipped.length - 20 })}</li>}
                 </ul>
               </div>
             ))}
@@ -119,68 +136,40 @@ export default function SourcesBar({ datasets, onRemove, onFiles }: Props) {
         />
         <IconUpload className="dz-icon" />
         <span className="dz-text">
-          <strong>Drop your own schedule here, or click to browse</strong>
-          <span>.xlsx · .xls · .csv — parsed locally, nothing is uploaded</span>
+          <strong>{t('dropTitle')}</strong>
+          <span>{t('dropSub')}</span>
         </span>
       </div>
 
       <details className="format-guide">
-        <summary>Accepted table format</summary>
-        <p>
-          The first row containing recognizable column names is used as the header; extra
-          columns are ignored, and column order does not matter. Required fields are{' '}
-          <strong>course</strong>, <strong>class list</strong> and{' '}
-          <strong>exam time</strong> — everything else is optional and simply displayed.
-        </p>
+        <summary>{t('formatGuide')}</summary>
+        <p>{t('formatIntro')}</p>
         <table>
           <thead>
             <tr>
-              <th>Column header (Chinese)</th>
-              <th>Meaning</th>
-              <th>Required</th>
-              <th>Example</th>
+              <th>{t('thHeader')}</th>
+              <th>{t('thMeaning')}</th>
+              <th>{t('thRequired')}</th>
+              <th>{t('thExample')}</th>
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <td>课程名称 / 课程代码</td>
-              <td>Course name or code</td>
-              <td>one of them</td>
-              <td>高等数学 / MA1001T0C</td>
-            </tr>
-            <tr>
-              <td>班级名称 / 行政班级</td>
-              <td>Administrative classes, list allowed</td>
-              <td>✓</td>
-              <td>B230101,B230102</td>
-            </tr>
-            <tr>
-              <td>考试时间 / 时间</td>
-              <td>Date and time range</td>
-              <td>✓</td>
-              <td>2026-11-03(13:30-15:20)</td>
-            </tr>
-            <tr>
-              <td>考试教室 / 教室名称 / 考场</td>
-              <td>Room</td>
-              <td></td>
-              <td>教东-501</td>
-            </tr>
-            <tr>
-              <td>校区 / 开课学院 / 任课教师 / 人数 / 学生所在学院</td>
-              <td>Optional context columns</td>
-              <td></td>
-              <td>仙林 / 20130095/李欣</td>
-            </tr>
+            {FORMAT_ROWS.map((row) => (
+              <tr key={row.header}>
+                <td>{row.header}</td>
+                <td>{t(row.meaningKey)}</td>
+                <td>{row.required === 'reqOneOf' ? t('reqOneOf') : row.required === 'yes' ? '✓' : ''}</td>
+                <td>{row.example}</td>
+              </tr>
+            ))}
           </tbody>
         </table>
         <p className="format-note">
-          Accepted time formats include <code>2026-11-03(13:30-15:20)</code>,{' '}
-          <code>2026年11月3日 13:30～15:20</code>, <code>2026/11/3 9:00</code>, plain Excel
-          date cells, full-width punctuation, and more. If only a start time is given, a
-          standard 110-minute exam is assumed. Rows that cannot be parsed are listed
-          under “Import notes” instead of failing silently. CSV files in UTF-8,
-          UTF-16 or legacy GBK encodings are all supported.
+          {t('formatNote', {
+            t1: '2026-11-03(13:30-15:20)',
+            t2: '2026年11月3日 13:30～15:20',
+            t3: '2026/11/3 9:00',
+          })}
         </p>
       </details>
     </section>

@@ -1,3 +1,4 @@
+import { useI18n } from '../lib/i18n';
 import { IconAlert, IconDownload } from './icons';
 
 interface Props {
@@ -19,21 +20,18 @@ export default function ActionBar({
   onDownload,
   onReset,
 }: Props) {
+  const { t } = useI18n();
   return (
     <div className="action-bar">
       <div className="action-bar-inner">
         <div className="ab-info">
-          <span className="step-label">03 · Export</span>
+          <span className="step-label">{t('stepExport')}</span>
           <span className="ab-count">
-            <strong>{selectedCount}</strong> of {matchedCount} selected
+            {t('selectedCount', { sel: selectedCount, total: matchedCount })}
           </span>
           {conflictCount > 0 && (
-            <span
-              className="ab-conflict"
-              title="Some selected exams share the same time slot — you can only attend one of them."
-            >
-              <IconAlert /> {conflictCount} overlapping exam
-              {conflictCount === 1 ? '' : 's'}
+            <span className="ab-conflict" title={t('conflictTitle')}>
+              <IconAlert /> {t('conflict', { n: conflictCount })}
             </span>
           )}
         </div>
@@ -42,9 +40,9 @@ export default function ActionBar({
             type="button"
             className="ab-reset"
             onClick={onReset}
-            title="Re-check every exam in the list"
+            title={t('recheckAllTitle')}
           >
-            Re-check all
+            {t('recheckAll')}
           </button>
           <label className="ab-reminder">
             <input
@@ -53,7 +51,7 @@ export default function ActionBar({
               checked={reminder}
               onChange={(e) => onReminder(e.target.checked)}
             />
-            30-min reminder
+            {t('reminder')}
           </label>
           <button
             type="button"
@@ -62,7 +60,7 @@ export default function ActionBar({
             onClick={onDownload}
           >
             <IconDownload />
-            Download .ics ({selectedCount})
+            {t('download', { n: selectedCount })}
           </button>
         </div>
       </div>

@@ -3,10 +3,13 @@ import type { Dataset, Exam } from './types';
 import { mergeExams, parseWorkbookData } from './lib/parse';
 import { buildIcs, icsFileName } from './lib/ics';
 import { findConflicts, groupByDay, dayKey } from './lib/format';
+import { I18nProvider, useI18n } from './lib/i18n';
+import { useTheme } from './lib/theme';
 import SearchPanel, { type ClassStat } from './components/SearchPanel';
 import SourcesBar from './components/SourcesBar';
 import ExamList from './components/ExamList';
 import ActionBar from './components/ActionBar';
+import TopControls from './components/TopControls';
 import { IconAlert, IconCalendar } from './components/icons';
 
 function upsert(list: Dataset[], next: Dataset): Dataset[] {
@@ -20,6 +23,16 @@ function upsert(list: Dataset[], next: Dataset): Dataset[] {
 }
 
 export default function App() {
+  return (
+    <I18nProvider>
+      <AppBody />
+    </I18nProvider>
+  );
+}
+
+function AppBody() {
+  const { t, lang } = useI18n();
+  const [themePref, setThemePref] = useTheme();
   const [datasets, setDatasets] = useState<Dataset[]>([]);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [reloadTick, setReloadTick] = useState(0);
@@ -27,6 +40,13 @@ export default function App() {
   const [excluded, setExcluded] = useState<Set<string>>(new Set());
   const [reminder, setReminder] = useState(false);
   const inFlight = useRef(false);
+
+  // Localize the document alongside the UI.
+  useEffect(() => {
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    document.title =
+      lang === 'zh' ? 'NJUPT 考试安排 → 日历 (.ics)' : 'NJUPT Exams → Calendar (.ics)';
+  }, [lang]);
 
   // Load bundled schedules. The in-flight guard keeps StrictMode's
   // double-invoked effect from fetching twice.
@@ -225,23 +245,23 @@ export default function App() {
           <h1>
             NJUPT Exams <span className="masthead-arrow">→</span> Calendar
           </h1>
-          <p className="tagline">
-            Find the exams for your class, keep only what you need, and export a tidy .ics
-            calendar file.
-          </p>
+          <p className="tagline">{t('tagline')}</p>
         </div>
+        <TopControls themePref={themePref} onThemePref={setThemePref} />
       </header>
 
       <main className="stack">
-        <SourcesBar datasets={datasets} onRemove={(id) => setDatasets((ds) => ds.filter((d) => d.id !== id))} onFiles={handleFiles} />
+        <SourcesBar
+          datasets={datasets}
+          onRemove={(id) => setDatasets((ds) => ds.filter((d) => d.id !== id))}
+          onFiles={handleFiles}
+        />
 
         <section className="card">
           <div className="card-head">
-            <span className="step-label">01 · Find your class</span>
+            <span className="step-label">{t('stepFind')}</span>
             {ready.length > 0 && (
-              <span className="card-side">
-                {allExams.length} sessions available
-              </span>
+              <span className="card-side">{t('sessionsAvailable', { n: allExams.length })}</span>
             )}
           </div>
           <SearchPanel
@@ -257,10 +277,8 @@ export default function App() {
         {hasChips && !noMatch && (
           <section className="card exam-card">
             <div className="card-head">
-              <span className="step-label">02 · Choose your exams</span>
-              <span className="card-side">
-                Uncheck anything you don’t need — only checked exams are exported.
-              </span>
+              <span className="step-label">{t('stepChoose')}</span>
+              <span className="card-side">{t('chooseHint')}</span>
             </div>
             <ExamList
               groups={groups}
@@ -278,14 +296,11 @@ export default function App() {
           <section className="card empty-card">
             <IconCalendar className="empty-icon" />
             <p>
-              <strong>{allExams.length} exam sessions</strong> from {ready.length}{' '}
-              schedule{ready.length === 1 ? '' : 's'} loaded. Type your administrative class
-              above, e.g. <code>B230101</code>.
+              <strong>{t('emptySessions', { n: allExams.length })}</strong>{' '}
+              {t('emptyLoaded', { m: ready.length, s: ready.length === 1 ? '' : 's' })}{' '}
+              <code>B230101</code>.
             </p>
-            <p className="empty-sub">
-              Multiple classes are allowed — separate them with commas. Everything runs in
-              your browser; nothing is uploaded anywhere.
-            </p>
+            <p className="empty-sub">{t('emptySub')}</p>
           </section>
         )}
 
@@ -293,18 +308,15 @@ export default function App() {
           <section className="card empty-card" role="alert">
             <IconAlert className="empty-icon" />
             <p>
-              Couldn’t load the bundled schedules: <strong>{loadError}</strong>
+              {t('errorLead')} <strong>{loadError}</strong>
             </p>
-            <p className="empty-sub">
-              Check your connection and try again — or use the drop zone above to load a
-              schedule file yourself.
-            </p>
+            <p className="empty-sub">{t('errorSub')}</p>
             <button
               type="button"
               className="btn-retry"
               onClick={() => setReloadTick((t) => t + 1)}
             >
-              Retry
+              {t('retry')}
             </button>
           </section>
         )}
@@ -323,13 +335,9 @@ export default function App() {
       )}
 
       <footer className="footer">
-        <p>
-          Runs entirely in your browser — schedules and files never leave this device.
-          Unofficial tool for NJUPT students; always double-check against official
-          announcements.
-        </p>
+        <p>{t('footerNote')}</p>
         <p className="footer-links">
-          <a href="https://github.com/raincandy_u/njupt-exam-ics" target="_blank" rel="noreferrer">
+          <a href="https://github.com/xxraincandyxx/njupt-exam-ics" target="_blank" rel="noreferrer">
             GitHub
           </a>{' '}
           · MIT License
