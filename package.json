@@ -1,0 +1,27 @@
+{
+  "name": "njupt-exam-ics",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Search university exam schedules by class and export a tidy .ics calendar — runs entirely in the browser.",
+  "scripts": {
+    "dev": "node scripts/sync-data.mjs && vite",
+    "build": "node scripts/sync-data.mjs && tsc --noEmit && vite build",
+    "preview": "node scripts/sync-data.mjs && vite preview",
+    "sync-data": "node scripts/sync-data.mjs",
+    "smoke": "tsx scripts/smoke.ts"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "tsx": "^4.19.2",
+    "typescript": "~5.6.3",
+    "vite": "^5.4.11"
+  }
+}
