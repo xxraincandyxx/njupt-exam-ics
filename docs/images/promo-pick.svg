@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1600" viewBox="0 0 900 1600" font-family="-apple-system, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif">
+  <rect width="900" height="1600" fill="#f5f2ec"/>
+  <text x="70" y="118" font-size="24" font-weight="600" letter-spacing="4" fill="#b23a25">02 · PICK</text>
+  <text x="70" y="240" font-family="Georgia, 'Iowan Old Style', 'Times New Roman', 'Songti SC', serif" font-size="64" font-weight="700" fill="#211e18" letter-spacing="-0.5">Keep what</text>
+  <text x="70" y="324" font-family="Georgia, 'Iowan Old Style', 'Times New Roman', 'Songti SC', serif" font-size="64" font-weight="700" fill="#211e18" letter-spacing="-0.5">you need.</text>
+  <text x="70" y="420" font-size="30" fill="#7d7669">Exams grouped by day. Uncheck what</text>
+  <text x="70" y="466" font-size="30" fill="#7d7669">you don’t — clashes get flagged.</text>
+  
+  <g>
+    <text x="70" y="600" font-family="Georgia, 'Iowan Old Style', 'Times New Roman', 'Songti SC', serif" font-size="32" font-weight="700" fill="#211e18">Thursday, Nov 5, 2026</text>
+    <text x="830" y="600" text-anchor="end" font-size="24" fill="#a89f90">2/3 selected</text>
+    <line x1="70" y1="622" x2="830" y2="622" stroke="#e7e2d6"/>
+
+    <rect x="70" y="648" width="34" height="34" rx="8" fill="#b23a25"/>
+    <path d="M78 664 l7 8 l12 -14" stroke="#fffdf9" stroke-width="3" fill="none"/>
+    <text x="126" y="676" font-family="Georgia, 'Iowan Old Style', 'Times New Roman', 'Songti SC', serif" font-size="31" font-weight="600" fill="#211e18">语音信号与数字音频</text>
+    <text x="126" y="712" font-size="23" fill="#7d7669">13:30–15:20 · 锁金-100 · 锁金村</text>
+    <rect x="650" y="654" width="180" height="40" rx="20" fill="#faf1dc"/>
+    <text x="740" y="682" text-anchor="middle" font-size="21" font-weight="600" fill="#8a6a1f">overlaps ×1</text>
+    <line x1="70" y1="742" x2="830" y2="742" stroke="#e7e2d6"/>
+
+    <rect x="70" y="768" width="34" height="34" rx="8" fill="#fffefb" stroke="#d6cfc0" stroke-width="2"/>
+    <text x="126" y="796" font-family="Georgia, 'Iowan Old Style', 'Times New Roman', 'Songti SC', serif" font-size="31" font-weight="600" fill="#7d7669" text-decoration="line-through">数字信号处理B</text>
+    <text x="126" y="832" font-size="23" fill="#a89f90">13:30–15:20 · 教3-202 · 仙林</text>
+    <line x1="70" y1="862" x2="830" y2="862" stroke="#e7e2d6"/>
+
+    <rect x="70" y="888" width="34" height="34" rx="8" fill="#b23a25"/>
+    <path d="M78 904 l7 8 l12 -14" stroke="#fffdf9" stroke-width="3" fill="none"/>
+    <text x="126" y="916" font-family="Georgia, 'Iowan Old Style', 'Times New Roman', 'Songti SC', serif" font-size="31" font-weight="600" fill="#211e18">信息论基础C</text>
+    <text x="126" y="952" font-size="23" fill="#7d7669">18:30–20:20 · 教3-201 · 仙林</text>
+  </g>
+  <g>
+    <rect x="70" y="1030" width="760" height="96" rx="14" fill="#faf1dc"/>
+    <text x="94" y="1070" font-size="24" font-weight="600" fill="#8a6a1f">Two picked exams share a time slot?</text>
+    <text x="94" y="1104" font-size="24" fill="#8a6a1f">You’ll see it before it sees you.</text>
+  </g>
+  <line x1="70" y1="1470" x2="830" y2="1470" stroke="#e7e2d6"/>
+  <rect x="70" y="1502" width="56" height="56" rx="12" fill="#b23a25"/>
+  <text x="98" y="1541" text-anchor="middle" font-family="Georgia, 'Iowan Old Style', 'Times New Roman', 'Songti SC', serif" font-size="30" font-weight="600" fill="#fffdf9">考</text>
+  <text x="146" y="1538" font-size="26" fill="#7d7669">NJUPT Exams → Calendar</text>
+</svg>
