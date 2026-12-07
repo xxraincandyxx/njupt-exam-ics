@@ -7,6 +7,12 @@ interface Props {
   onThemePref: (pref: ThemePref) => void;
 }
 
+/** Pointer clicks leave the ring behind in some browsers; keyboard focus
+ *  (e.detail === 0) keeps it — that's the accessibility indicator. */
+function noPointerFocus(e: React.MouseEvent<HTMLButtonElement>) {
+  if (e.detail > 0) e.currentTarget.blur();
+}
+
 /** Language + theme controls, grouped in the masthead. */
 export default function TopControls({ themePref, onThemePref }: Props) {
   const { t, setLang, lang } = useI18n();
@@ -21,7 +27,10 @@ export default function TopControls({ themePref, onThemePref }: Props) {
           type="button"
           className={lang === 'en' ? 'is-on' : ''}
           aria-pressed={lang === 'en'}
-          onClick={() => setLang('en')}
+          onClick={(e) => {
+            setLang('en');
+            noPointerFocus(e);
+          }}
         >
           EN
         </button>
@@ -29,7 +38,10 @@ export default function TopControls({ themePref, onThemePref }: Props) {
           type="button"
           className={lang === 'zh' ? 'is-on' : ''}
           aria-pressed={lang === 'zh'}
-          onClick={() => setLang('zh')}
+          onClick={(e) => {
+            setLang('zh');
+            noPointerFocus(e);
+          }}
         >
           中文
         </button>
@@ -37,9 +49,10 @@ export default function TopControls({ themePref, onThemePref }: Props) {
       <button
         type="button"
         className="theme-btn"
-        onClick={() =>
-          onThemePref(themePref === 'system' ? 'light' : themePref === 'light' ? 'dark' : 'system')
-        }
+        onClick={(e) => {
+          onThemePref(themePref === 'system' ? 'light' : themePref === 'light' ? 'dark' : 'system');
+          noPointerFocus(e);
+        }}
         title={themeLabel}
         aria-label={themeLabel}
       >
