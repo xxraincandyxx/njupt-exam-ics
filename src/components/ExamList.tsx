@@ -84,6 +84,7 @@ function ExamRow({ exam: e, selected, conflictWith, chipSet, showSource, onToggl
   const { t } = useI18n();
   const shownClasses = e.classes.slice(0, MAX_CLASSES);
   const hidden = e.classes.length - shownClasses.length;
+  const minutes = Math.max(1, Math.round((e.end.getTime() - e.start.getTime()) / 60000));
 
   return (
     <label className={`exam-row ${selected ? 'is-selected' : ''}`}>
@@ -117,6 +118,7 @@ function ExamRow({ exam: e, selected, conflictWith, chipSet, showSource, onToggl
           <span className="exam-time">
             <IconClock />
             {formatRange(e.start, e.end)}
+            <span className="exam-dur"> · {t('durationMin', { n: minutes })}</span>
           </span>
           <span className="exam-room">
             <IconPin />

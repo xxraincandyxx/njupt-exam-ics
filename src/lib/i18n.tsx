@@ -3,6 +3,7 @@ import { createContext, createElement, useContext, useMemo, useState, type React
 export type Lang = 'en' | 'zh';
 
 const en = {
+  kicker: 'No backend · Runs locally · MIT',
   tagline:
     'Find the exams for your class, keep only what you need, and export a tidy .ics calendar file.',
 
@@ -73,6 +74,7 @@ const en = {
   thisExam: 'this exam',
   clsMore: '+{n} more',
   students: '{n} students',
+  durationMin: '{n} min',
 
   // empty / error states
   emptySessions: '{n} exam sessions',
@@ -100,6 +102,7 @@ const en = {
 };
 
 const zh: Record<keyof typeof en, string> = {
+  kicker: '无后端 · 本地运行 · MIT',
   tagline: '按行政班级查找考试，勾选需要的场次，导出一份干净的 .ics 日历文件。',
 
   language: '语言',
@@ -163,6 +166,7 @@ const zh: Record<keyof typeof en, string> = {
   thisExam: '该考试',
   clsMore: '+{n} 个班级',
   students: '{n} 人',
+  durationMin: '{n} 分钟',
 
   emptySessions: '{n} 场考试',
   emptyLoaded: '来自 {m} 份考试表。在上方输入你的行政班级即可，例如',

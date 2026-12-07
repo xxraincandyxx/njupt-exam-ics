@@ -243,6 +243,7 @@ function AppBody() {
           考
         </span>
         <div>
+          <p className="masthead-kicker">{t('kicker')}</p>
           <h1>
             NJUPT Exams <span className="masthead-arrow">→</span> Calendar
           </h1>

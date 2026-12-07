@@ -42,7 +42,7 @@
   --text-body: 15px;    /* base running text, inputs */
   --text-head: 16px;    /* day headings */
   --text-title: 17px;   /* exam titles */
-  --text-display: 28px; /* page title */
+  --text-display: 30px; /* page title */
 
   --weight-medium: 500;
   --weight-semibold: 600;
@@ -197,6 +197,15 @@ body {
   user-select: none;
 }
 
+.masthead-kicker {
+  margin: 0 0 8px;
+  font-size: var(--text-caption);
+  font-weight: var(--weight-semibold);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--seal);
+}
+
 .masthead h1 {
   margin: 0;
   font-family: var(--font-serif);
@@ -236,7 +245,9 @@ body {
   align-items: baseline;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 16px;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
   flex-wrap: wrap;
 }
 
@@ -388,6 +399,13 @@ body {
   letter-spacing: var(--tracking-caps);
   color: var(--faint);
   font-weight: var(--weight-semibold);
+  background: var(--paper);
+}
+
+.format-guide td:last-child {
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  color: var(--ink);
 }
 
 .format-guide tbody tr:last-child td {
@@ -450,6 +468,14 @@ body {
   font-size: var(--text-small);
   font-weight: var(--weight-medium);
   letter-spacing: var(--tracking-code);
+  animation: chipIn 0.15s ease;
+}
+
+@keyframes chipIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
 }
 
 .chip em {
@@ -520,6 +546,29 @@ body {
 
 .suggest.is-open {
   display: block;
+  transform-origin: top center;
+  animation: pop 0.16s ease;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.99);
+  }
+}
+
+.suggest {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+.suggest::-webkit-scrollbar {
+  width: 8px;
+}
+
+.suggest::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 999px;
 }
 
 .suggest-item {
@@ -608,7 +657,7 @@ body {
 .exam-row {
   display: flex;
   gap: 14px;
-  padding: 14px 6px 14px 2px;
+  padding: 16px 8px 16px 2px;
   border-bottom: 1px solid var(--line);
   cursor: pointer;
   transition: background 0.12s ease;
@@ -690,6 +739,11 @@ body {
 .exam-time {
   font-variant-numeric: tabular-nums;
   color: var(--ink);
+}
+
+.exam-dur {
+  color: var(--faint);
+  font-size: var(--text-small);
 }
 
 .exam-room {
