@@ -51,7 +51,7 @@ function heroLandscape(c) {
   ${laptop({ x: 890, y: 325, w: 810, href: b64('desktop.jpg'), uid: 'l1' })}
 
   <!-- phone, front left of the tablet -->
-  ${phone({ x: 1645, y: 585, w: 230, href: b64('phone.jpg'), uid: 'p1' })}
+  ${phone({ x: 1702, y: 618, w: 215, href: b64('phone.jpg'), uid: 'p1' })}
 
   <!-- copy (left) -->
   <g transform="translate(140,440)">
@@ -96,7 +96,7 @@ function heroVertical(c) {
   ${tablet({ x: 450, y: 700, w: 390, href: b64('tablet.jpg'), uid: 'vt' })}
 
   <!-- phone, front between tablet and laptop -->
-  ${phone({ x: 508, y: 852, w: 205, href: b64('phone.jpg'), uid: 'vp' })}
+  ${phone({ x: 492, y: 846, w: 200, href: b64('phone.jpg'), uid: 'vp' })}
 
   <!-- laptop, bottom -->
   ${laptop({ x: 85, y: 1108, w: 680, href: b64('desktop.jpg'), uid: 'vl' })}

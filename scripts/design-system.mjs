@@ -32,16 +32,16 @@ export const T = {
 export function defs() {
   return `<defs>
     <linearGradient id="paperGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="${T.paperTop}"/>
-      <stop offset="1" stop-color="${T.paperBottom}"/>
+      <stop offset="0" stop-color="#f9f7f1"/>
+      <stop offset="1" stop-color="#ebe6da"/>
     </linearGradient>
     <linearGradient id="deckGrad" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="${T.deckTop}"/>
       <stop offset="1" stop-color="${T.deckBottom}"/>
     </linearGradient>
     <linearGradient id="bezelGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#26241f"/>
-      <stop offset="1" stop-color="${T.bezel}"/>
+      <stop offset="0" stop-color="#302d28"/>
+      <stop offset="1" stop-color="#131211"/>
     </linearGradient>
     <linearGradient id="glareGrad" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0.35" stop-color="#ffffff" stop-opacity="0"/>
@@ -49,11 +49,11 @@ export function defs() {
       <stop offset="0.62" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
     <pattern id="dotGrid" width="44" height="44" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1.5" fill="${T.ink}" opacity="0.055"/>
+      <circle cx="2" cy="2" r="1.7" fill="${T.ink}" opacity="0.1"/>
     </pattern>
     <filter id="lift" x="-25%" y="-25%" width="150%" height="160%">
-      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#2b241c" flood-opacity="0.14"/>
-      <feDropShadow dx="0" dy="26" stdDeviation="34" flood-color="#2b241c" flood-opacity="0.16"/>
+      <feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#2b241c" flood-opacity="0.22"/>
+      <feDropShadow dx="0" dy="30" stdDeviation="30" flood-color="#2b241c" flood-opacity="0.30"/>
     </filter>
     <filter id="liftSmall" x="-25%" y="-25%" width="150%" height="160%">
       <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#2b241c" flood-opacity="0.10"/>
@@ -69,12 +69,12 @@ export function bg(w, h, cx, cy) {
   return `
   <rect width="${w}" height="${h}" fill="url(#paperGrad)"/>
   <rect width="${w}" height="${h}" fill="url(#dotGrid)"/>
-  <g fill="none" stroke="${T.seal}" stroke-opacity="0.07">
+  <g fill="none" stroke="${T.seal}" stroke-opacity="0.16">
     <circle cx="${cx}" cy="${cy}" r="230"/>
     <circle cx="${cx}" cy="${cy}" r="420"/>
     <circle cx="${cx}" cy="${cy}" r="640"/>
   </g>
-  <circle cx="${cx}" cy="${cy}" r="640" fill="${T.seal}" opacity="0.025"/>`;
+  <circle cx="${cx}" cy="${cy}" r="640" fill="${T.seal}" opacity="0.05"/>`;
 }
 
 function screenGlare(x, y, w, h) {
