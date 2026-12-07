@@ -4,3 +4,4 @@ public/data/
 shots/
 .DS_Store
 *.local
+.pnpm-store/
