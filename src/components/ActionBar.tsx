@@ -31,7 +31,8 @@ export default function ActionBar({
           </span>
           {conflictCount > 0 && (
             <span className="ab-conflict" title={t('conflictTitle')}>
-              <IconAlert /> {t('conflict', { n: conflictCount })}
+              <IconAlert />{' '}
+              {t('conflict', { n: conflictCount, s: conflictCount === 1 ? '' : 's' })}
             </span>
           )}
         </div>
