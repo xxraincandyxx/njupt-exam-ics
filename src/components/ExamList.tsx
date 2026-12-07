@@ -7,6 +7,8 @@ interface Props {
   excluded: Set<string>;
   conflicts: Map<string, Exam[]>;
   chipSet: Set<string>;
+  /** Show the per-exam source label (only useful with multiple datasets). */
+  showSources: boolean;
   onToggleExam: (id: string) => void;
   onToggleDay: (exams: Exam[]) => void;
 }
@@ -16,6 +18,7 @@ export default function ExamList({
   excluded,
   conflicts,
   chipSet,
+  showSources,
   onToggleExam,
   onToggleDay,
 }: Props) {
@@ -52,6 +55,7 @@ export default function ExamList({
                 selected={!excluded.has(e.id)}
                 conflictWith={conflicts.get(e.id) ?? []}
                 chipSet={chipSet}
+                showSource={showSources}
                 onToggle={() => onToggleExam(e.id)}
               />
             ))}
@@ -67,10 +71,11 @@ interface RowProps {
   selected: boolean;
   conflictWith: Exam[];
   chipSet: Set<string>;
+  showSource: boolean;
   onToggle: () => void;
 }
 
-function ExamRow({ exam: e, selected, conflictWith, chipSet, onToggle }: RowProps) {
+function ExamRow({ exam: e, selected, conflictWith, chipSet, showSource, onToggle }: RowProps) {
   const MAX_CLASSES = 10;
   const shownClasses = e.classes.slice(0, MAX_CLASSES);
   const hidden = e.classes.length - shownClasses.length;
@@ -107,7 +112,9 @@ function ExamRow({ exam: e, selected, conflictWith, chipSet, onToggle }: RowProp
           {e.college && <span>{e.college}</span>}
           {e.teachers.length > 0 && <span>{e.teachers.join(', ')}</span>}
           {e.studentCount && <span>{e.studentCount} students</span>}
-          {e.sources.length > 0 && <span className="exam-src">{e.sources.join(' · ')}</span>}
+          {showSource && e.sources.length > 0 && (
+            <span className="exam-src">{e.sources.join(' · ')}</span>
+          )}
         </span>
         <span className="exam-classes">
           {shownClasses.map((c) => (

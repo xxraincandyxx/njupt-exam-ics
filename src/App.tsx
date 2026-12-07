@@ -247,6 +247,7 @@ export default function App() {
               excluded={excluded}
               conflicts={conflicts}
               chipSet={chipSet}
+              showSources={ready.length > 1}
               onToggleExam={toggleExam}
               onToggleDay={toggleDay}
             />
