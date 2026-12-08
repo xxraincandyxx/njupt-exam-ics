@@ -63,7 +63,7 @@ const en = {
   removeChip: 'Remove {c}',
   suggestCount: '{n} sessions',
   hintEmpty:
-    'One or more class codes, separated by commas — suggestions open as you type. Unknown codes are kept but marked with a dashed outline.',
+    'One or more class codes, separated by commas. Unknown codes are kept but marked with a dashed outline.',
   hintMatched: '{n} session{s} across {d} day{ds} involve {target}.',
   thisClass: 'this class',
   theseClasses: 'these classes',
@@ -172,7 +172,7 @@ const zh: Record<keyof typeof en, string> = {
   chipUnknownTitle: '未在已加载的考试表中找到',
   removeChip: '移除 {c}',
   suggestCount: '{n} 场',
-  hintEmpty: '输入一个或多个班级代码，用逗号分隔——输入时会自动给出建议。无法识别的班级会保留，并以虚线框标出。',
+  hintEmpty: '输入一个或多个班级代码，用逗号分隔。无法识别的班级会保留，并以虚线框标出。',
   hintMatched: '共 {n} 场考试，分布在 {d} 天。',
   thisClass: '该班级',
   theseClasses: '这些班级',
