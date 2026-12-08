@@ -21,7 +21,7 @@ const PALETTES = {
 } as const;
 
 function escapeText(value: string): string {
-  return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
 function wrapClasses(classes: string[], font: string, available: number): string[] {
@@ -51,23 +51,26 @@ function wrapClasses(classes: string[], font: string, available: number): string
   return lines;
 }
 
-export function buildOverviewSvg(
+async function buildOverviewSvg(
   exams: Exam[],
   opts: { lang: 'en' | 'zh'; title: string; sub: string; theme?: OverviewTheme },
-): { svg: string; width: number; height: number } {
+): Promise<{ svg: string; width: number; height: number }> {
   const W = 900;
   const lang = opts.lang;
   const zh = opts.lang === 'zh';
   const C = PALETTES[opts.theme ?? 'light'];
-  const SANS = `-apple-system, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif`;
-  const SERIF = `Georgia, 'Iowan Old Style', 'Songti SC', serif`;
-  const MONO = `ui-monospace, 'SF Mono', Menlo, monospace`;
+  const styles = getComputedStyle(document.documentElement);
+  const SANS = styles.getPropertyValue('--font-sans').trim();
+  const SERIF = styles.getPropertyValue('--font-serif').trim();
+  const MONO = styles.getPropertyValue('--font-mono').trim();
 
   const pad = 70;
   const classFontSize = 23;
   const classLineHeight = 32;
   const classes = [...new Set(exams.flatMap((e) => e.classes))];
-  const classLines = wrapClasses(classes, classFontSize + 'px ' + SANS, W - 2 * pad);
+  const classFont = classFontSize + 'px ' + MONO;
+  await document.fonts.load(classFont, classes.join(' · '));
+  const classLines = wrapClasses(classes, classFont, W - 2 * pad);
   const classHeight = classLines.length * classLineHeight;
   const headY = 250 + classHeight;
 
@@ -96,7 +99,7 @@ export function buildOverviewSvg(
 
   for (const g of groups) {
     parts.push(`
-  <text x="${pad}" y="${y}" font-family="${SERIF}" font-size="34" font-weight="700" fill="${C.ink}">${g.label}</text>
+  <text x="${pad}" y="${y}" font-family="${escapeText(SERIF)}" font-size="34" font-weight="700" fill="${C.ink}">${g.label}</text>
   <text x="${W - pad}" y="${y}" text-anchor="end" font-size="22" fill="${C.faint}">${zh ? '共' : ''} ${g.exams.length} ${zh ? '场' : g.exams.length === 1 ? 'exam' : 'exams'}</text>
   <line x1="${pad}" y1="${y + 22}" x2="${W - pad}" y2="${y + 22}" stroke="${C.line}"/>`);
     y += 58;
@@ -106,8 +109,8 @@ export function buildOverviewSvg(
   <g>
     <rect x="${pad}" y="${y}" width="${W - 2 * pad}" height="118" rx="14" fill="${C.card}" stroke="${C.line}"/>
     <rect x="${pad}" y="${y}" width="10" height="118" rx="5" fill="${C.seal}"/>
-    <text x="${pad + 40}" y="${y + 46}" font-family="${SERIF}" font-size="30" font-weight="700" fill="${C.ink}">${escapeText(e.courseName || e.courseCode)}</text>
-    <text x="${pad + 40}" y="${y + 88}" font-family="${MONO}" font-size="24" font-weight="600" fill="${C.seal}">${time_str}</text>
+    <text x="${pad + 40}" y="${y + 46}" font-family="${escapeText(SERIF)}" font-size="30" font-weight="700" fill="${C.ink}">${escapeText(e.courseName || e.courseCode)}</text>
+    <text x="${pad + 40}" y="${y + 88}" font-family="${escapeText(MONO)}" font-size="24" font-weight="600" fill="${C.seal}">${time_str}</text>
     <text x="${pad + 40 + time_str.length * 14.5 + 20}" y="${y + 88}" font-size="23" fill="${C.muted}">${escapeText(e.room || '')}${e.campus ? ` · ${escapeText(e.campus)}` : ''}</text>
   </g>`);
       y += 140;
@@ -124,7 +127,7 @@ export function buildOverviewSvg(
     width: W,
     height,
     svg: `<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${height}" viewBox="0 0 ${W} ${height}" font-family="${SANS}">
+<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${height}" viewBox="0 0 ${W} ${height}" font-family="${escapeText(SANS)}">
   <defs>
     <linearGradient id="pg" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="${C.bgTop}"/>
@@ -139,10 +142,10 @@ export function buildOverviewSvg(
 
   <rect x="${pad}" y="96" width="64" height="64" rx="14" fill="${C.seal}"/>
   <image x="${pad + 13}" y="107" width="38" height="42" href="data:image/png;base64,${KAO_PNG}"/>
-  <text x="${pad + 86}" y="132" font-family="${SERIF}" font-size="50" font-weight="700" fill="${C.ink}" letter-spacing="-0.5">${escapeText(opts.title)}</text>
+  <text x="${pad + 86}" y="132" font-family="${escapeText(SERIF)}" font-size="50" font-weight="700" fill="${C.ink}" letter-spacing="-0.5">${escapeText(opts.title)}</text>
   <text x="${pad + 88}" y="176" font-size="26" fill="${C.muted}">${escapeText(sub)}</text>
   ${classLines.map((line, i) =>
-    `<text x="${pad}" y="${212 + i * classLineHeight}" font-size="${classFontSize}" fill="${C.muted}">${escapeText(line)}</text>`
+    `<text x="${pad}" y="${212 + i * classLineHeight}" font-family="${escapeText(MONO)}" font-size="${classFontSize}" fill="${C.muted}">${escapeText(line)}</text>`
   ).join('\n')}
   <line x1="${pad}" y1="${212 + classHeight}" x2="${W - pad}" y2="${212 + classHeight}" stroke="${C.line}"/>
 
@@ -157,3 +160,46 @@ export function buildOverviewSvg(
   };
 }
 
+
+/** SVG images cannot access the page's web fonts. Draw their text on the
+ * document canvas after the required font faces and glyph ranges load. */
+export async function renderOverview(
+  ...args: Parameters<typeof buildOverviewSvg>
+): Promise<HTMLCanvasElement> {
+  const { svg, width, height } = await buildOverviewSvg(...args);
+  const doc = new DOMParser().parseFromString(svg, 'image/svg+xml');
+  if (doc.querySelector('parsererror')) throw new Error('Invalid overview SVG');
+  const root = doc.documentElement;
+  const labels = Array.from(root.querySelectorAll('text'), el => {
+    const family = el.getAttribute('font-family') ?? root.getAttribute('font-family');
+    const font = `${el.getAttribute('font-weight') ?? 400} ${el.getAttribute('font-size')}px ${family}`;
+    el.remove();
+    return { el, font, text: el.textContent ?? '' };
+  });
+  await Promise.all(labels.map(({ font, text }) => document.fonts.load(font, text)));
+
+  const background = new Blob([new XMLSerializer().serializeToString(root)], { type: 'image/svg+xml' });
+  const url = URL.createObjectURL(background);
+  try {
+    const image = new Image();
+    image.src = url;
+    await image.decode();
+    const canvas = document.createElement('canvas');
+    canvas.width = width * 2;
+    canvas.height = height * 2;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) throw new Error('canvas unavailable');
+    ctx.scale(2, 2);
+    ctx.drawImage(image, 0, 0, width, height);
+    for (const { el, font, text } of labels) {
+      ctx.font = font;
+      ctx.fillStyle = el.getAttribute('fill') ?? 'black';
+      ctx.textAlign = el.getAttribute('text-anchor') === 'end' ? 'right' : 'left';
+      ctx.letterSpacing = (el.getAttribute('letter-spacing') ?? '0') + 'px';
+      ctx.fillText(text, Number(el.getAttribute('x')), Number(el.getAttribute('y')));
+    }
+    return canvas;
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}

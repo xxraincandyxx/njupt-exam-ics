@@ -1,5 +1,5 @@
 import type { Exam } from '../types';
-import { buildOverviewSvg } from './overview-svg';
+import { renderOverview } from './overview-svg';
 
 /**
  * Exports the selected exams as a single-page PDF: the overview is composed
@@ -11,45 +11,13 @@ export async function downloadOverviewPdf(
   exams: Exam[],
   opts: { lang: 'en' | 'zh'; title: string; sub: string; theme?: 'light' | 'dark' },
 ): Promise<void> {
-  const { svg, width, height } = buildOverviewSvg(exams, opts);
-
-  const svgBlob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
-  const svgUrl = URL.createObjectURL(svgBlob);
-  let pdfBlob: Blob;
-  try {
-    const img = new Image();
-    await new Promise<void>((resolve, reject) => {
-      img.onload = () => resolve();
-      img.onerror = () => reject(new Error('overview render failed'));
-      img.src = svgUrl;
-    });
-    if (img.decode) {
-      try {
-        await img.decode();
-      } catch {
-        /* best effort */
-      }
-    }
-
-    const scale = 2;
-    const canvas = document.createElement('canvas');
-    canvas.width = width * scale;
-    canvas.height = height * scale;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) throw new Error('canvas unavailable');
-    ctx.scale(scale, scale);
-    ctx.drawImage(img, 0, 0, width, height);
-
-    const blob = await new Promise<Blob | null>((resolve) =>
-      canvas.toBlob(resolve, 'image/jpeg', 0.9),
-    );
-    if (!blob) throw new Error('JPEG encoding failed');
-    const jpeg = new Uint8Array(await blob.arrayBuffer());
-    pdfBlob = wrapJpegInPdf(jpeg, canvas.width, canvas.height);
-  } finally {
-    URL.revokeObjectURL(svgUrl);
-  }
-
+  const canvas = await renderOverview(exams, opts);
+  const blob = await new Promise<Blob | null>((resolve) =>
+    canvas.toBlob(resolve, 'image/jpeg', 0.9),
+  );
+  if (!blob) throw new Error('JPEG encoding failed');
+  const jpeg = new Uint8Array(await blob.arrayBuffer());
+  const pdfBlob = wrapJpegInPdf(jpeg, canvas.width, canvas.height);
   const url = URL.createObjectURL(pdfBlob);
   const a = document.createElement('a');
   const first = exams[0]?.start;
