@@ -9,6 +9,7 @@ interface Props {
   onReminder: (on: boolean) => void;
   onDownload: () => void;
   onSaveImage: () => void;
+  onExportPdf: () => void;
   onReset: () => void;
 }
 
@@ -20,6 +21,7 @@ export default function ActionBar({
   onReminder,
   onDownload,
   onSaveImage,
+  onExportPdf,
   onReset,
 }: Props) {
   const { t } = useI18n();
@@ -64,6 +66,14 @@ export default function ActionBar({
           >
             <IconDownload />
             {t('saveImage')}
+          </button>
+          <button
+            type="button"
+            className="btn-secondary"
+            disabled={selectedCount === 0}
+            onClick={onExportPdf}
+          >
+            {t('exportPdf')}
           </button>
           <button
             type="button"

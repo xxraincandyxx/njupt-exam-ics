@@ -3,6 +3,7 @@ import type { Dataset, Exam } from './types';
 import { mergeExams, parseWorkbookData } from './lib/parse';
 import { buildIcs, icsFileName } from './lib/ics';
 import { downloadOverviewPng } from './lib/overview-image';
+import { downloadOverviewPdf } from './lib/overview-pdf';
 import { findConflicts, groupByDay, dayKey } from './lib/format';
 import { I18nProvider, useI18n } from './lib/i18n';
 import { useTheme } from './lib/theme';
@@ -247,6 +248,19 @@ function AppBody() {
     }).catch((err) => console.error('overview export failed', err));
   }, [selected, lang, t, matchedDays]);
 
+  const handleExportPdf = useCallback(() => {
+    if (selected.length === 0) return;
+    downloadOverviewPdf(selected, {
+      lang,
+      title: t('overviewTitle'),
+      sub: t('overviewSub', {
+        n: selected.length,
+        d: matchedDays,
+        classes: [...new Set(selected.flatMap((e) => e.classes))].slice(0, 6).join(' · '),
+      }),
+    }).catch((err) => console.error('pdf export failed', err));
+  }, [selected, lang, t, matchedDays]);
+
   const hasChips = chips.length > 0;
   const noMatch = hasChips && matched.length === 0;
 
@@ -347,6 +361,7 @@ function AppBody() {
           onReminder={setReminder}
           onDownload={handleDownload}
           onSaveImage={handleSaveImage}
+          onExportPdf={handleExportPdf}
           onReset={() => setExcluded(new Set())}
         />
       )}
