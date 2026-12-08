@@ -92,7 +92,7 @@
   <!-- copy (left) -->
   <g transform="translate(140,440)">
     <rect width="660" height="92" rx="46" fill="#b23a25"/>
-    <text x="330" y="61" text-anchor="middle" font-size="34" font-weight="600" fill="#fffdf9" letter-spacing="0.5">100% 浏览器内完成 · 无后端</text>
+    <text x="330" y="61" text-anchor="middle" font-size="38" font-weight="600" fill="#fffdf9" letter-spacing="0.5">100% 浏览器内完成 · 无后端</text>
   </g>
 
   <text x="140" y="725" font-family="Georgia, 'Iowan Old Style', 'Times New Roman', 'Songti SC', serif" font-size="92" font-weight="700" fill="#211e18" letter-spacing="-1">NJUPT Exams</text>

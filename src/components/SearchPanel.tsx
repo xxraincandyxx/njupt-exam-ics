@@ -152,7 +152,14 @@ export default function SearchPanel({
             setOpen(true);
             setActive(-1);
           }}
-          onFocus={() => setOpen(true)}
+          onFocus={(e) => {
+            setOpen(true);
+            // on short/mobile screens, bring the search box to the top so the
+            // inline suggestion list stays fully visible
+            if (window.matchMedia('(max-width: 640px)').matches) {
+              e.currentTarget.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+          }}
           onBlur={onBlur}
           onKeyDown={onKeyDown}
           onPaste={onPaste}
