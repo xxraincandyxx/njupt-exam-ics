@@ -18,7 +18,7 @@ function apply(theme: Theme) {
 }
 
 /** Binary light/dark theme; first visit follows the system preference. */
-export function useTheme(): [Theme, () => void] {
+export function useTheme(): [Theme, (next: Theme) => void] {
   const [theme, setTheme] = useState<Theme>(detect);
   const overridden = useRef<boolean>(!!localStorage.getItem(KEY));
 
@@ -36,10 +36,10 @@ export function useTheme(): [Theme, () => void] {
     return () => mq.removeEventListener('change', onChange);
   }, []);
 
-  const toggle = () => {
+  const setThemePref = (next: Theme) => {
     overridden.current = true;
-    setTheme((t) => (t === 'dark' ? 'light' : 'dark'));
+    setTheme(next);
   };
 
-  return [theme, toggle];
+  return [theme, setThemePref] as const;
 }

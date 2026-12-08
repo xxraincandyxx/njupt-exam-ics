@@ -9,7 +9,7 @@ import { buildOverviewSvg } from './overview-svg';
  */
 export async function downloadOverviewPdf(
   exams: Exam[],
-  opts: { lang: 'en' | 'zh'; title: string; sub: string },
+  opts: { lang: 'en' | 'zh'; title: string; sub: string; theme?: 'light' | 'dark' },
 ): Promise<void> {
   const { svg, width, height } = buildOverviewSvg(exams, opts);
 

@@ -35,7 +35,7 @@ export default function App() {
 
 function AppBody() {
   const { t, lang } = useI18n();
-  const [theme, toggleTheme] = useTheme();
+  const [theme, setThemePref] = useTheme();
   const [datasets, setDatasets] = useState<Dataset[]>([]);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [reloadTick, setReloadTick] = useState(0);
@@ -239,6 +239,7 @@ function AppBody() {
     if (selected.length === 0) return;
     downloadOverviewPng(selected, {
       lang,
+      theme,
       title: t('overviewTitle'),
       sub: t('overviewSub', {
         n: selected.length,
@@ -252,6 +253,7 @@ function AppBody() {
     if (selected.length === 0) return;
     downloadOverviewPdf(selected, {
       lang,
+      theme,
       title: t('overviewTitle'),
       sub: t('overviewSub', {
         n: selected.length,
@@ -277,7 +279,7 @@ function AppBody() {
           </h1>
           <p className="tagline">{t('tagline')}</p>
         </div>
-        <TopControls theme={theme} onToggleTheme={toggleTheme} />
+        <TopControls theme={theme} onThemePref={setThemePref} />
       </header>
 
       <main className="stack">
@@ -356,6 +358,8 @@ function AppBody() {
           conflictCount={conflicts.size}
           reminder={reminder}
           onReminder={setReminder}
+          theme={theme}
+          onThemePref={setThemePref}
           onDownload={handleDownload}
           onSaveImage={handleSaveImage}
           onExportPdf={handleExportPdf}

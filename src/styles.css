@@ -561,7 +561,9 @@ body {
   outline: none;
   background: transparent;
   font: inherit;
-  font-size: var(--text-body);
+  /* iOS Safari auto-zooms the page on focus when an input's font-size is
+     under 16px — keep the class input at exactly 16px */
+  font-size: max(var(--text-body), 16px);
   color: var(--ink);
   padding: 4px 2px;
 }

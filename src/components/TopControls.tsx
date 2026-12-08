@@ -5,11 +5,11 @@ import { IconGitHub, IconMoon, IconSun } from './icons';
 
 interface Props {
   theme: Theme;
-  onToggleTheme: () => void;
+  onThemePref: (next: Theme) => void;
 }
 
 /** Language, theme and repository controls, grouped in the masthead. */
-export default function TopControls({ theme, onToggleTheme }: Props) {
+export default function TopControls({ theme, onThemePref }: Props) {
   const { t, setLang, lang } = useI18n();
 
   return (
@@ -42,7 +42,7 @@ export default function TopControls({ theme, onToggleTheme }: Props) {
         type="button"
         className="icon-btn"
         onClick={(e) => {
-          onToggleTheme();
+          onThemePref(theme === 'dark' ? 'light' : 'dark');
           noPointerFocus(e);
         }}
         title={theme === 'dark' ? t('themeToLight') : t('themeToDark')}

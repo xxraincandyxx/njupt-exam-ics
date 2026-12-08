@@ -2,11 +2,15 @@ import { useI18n } from '../lib/i18n';
 import { useEffect, useRef, useState } from 'react';
 import { IconAlert, IconCalendar, IconChevronUp, IconDownload, IconFileText, IconPhoto } from './icons';
 
+import type { Theme } from '../lib/theme';
+
 interface Props {
   selectedCount: number;
   matchedCount: number;
   conflictCount: number;
   reminder: boolean;
+  theme: Theme;
+  onThemePref: (next: Theme) => void;
   onReminder: (on: boolean) => void;
   onDownload: () => void;
   onSaveImage: () => void;

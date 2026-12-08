@@ -12,6 +12,9 @@ const en = {
   themeToLight: 'Switch to light theme',
   themeToDark: 'Switch to dark theme',
   buyMeACoffee: 'Buy me a coffee',
+  menuTheme: 'Theme',
+  menuLight: 'Light',
+  menuDark: 'Dark',
 
   // schedules card
   schedules: 'Schedules',
@@ -116,6 +119,9 @@ const zh: Record<keyof typeof en, string> = {
   themeToLight: '切换到浅色主题',
   themeToDark: '切换到深色主题',
   buyMeACoffee: '请作者喝杯咖啡',
+  menuTheme: '主题',
+  menuLight: '浅色',
+  menuDark: '深色',
 
   schedules: '考试表',
   loadedSummary: '已加载 {ready} 份',
