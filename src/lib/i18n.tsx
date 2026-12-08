@@ -15,7 +15,7 @@ const en = {
 
   // schedules card
   schedules: 'Schedules',
-  loadedSummary: '{ready} loaded · {total} sessions',
+  loadedSummary: '{ready} loaded',
   noneLoaded: 'No schedules loaded yet',
   chipSessions: '{n} exam sessions',
   removeDataset: 'Remove {label}',
@@ -43,7 +43,6 @@ const en = {
   stepFind: 'Find your class',
   stepChoose: 'Choose your exams',
   stepExport: 'Export',
-  sessionsAvailable: '{n} sessions available',
   chooseHint: 'Uncheck anything you don’t need — only checked exams are exported.',
 
   // search
@@ -119,7 +118,7 @@ const zh: Record<keyof typeof en, string> = {
   buyMeACoffee: '请作者喝杯咖啡',
 
   schedules: '考试表',
-  loadedSummary: '已加载 {ready} 份 · 共 {total} 场考试',
+  loadedSummary: '已加载 {ready} 份',
   noneLoaded: '尚未加载考试表',
   chipSessions: '{n} 场考试',
   removeDataset: '移除 {label}',
@@ -146,7 +145,6 @@ const zh: Record<keyof typeof en, string> = {
   stepFind: '查找班级',
   stepChoose: '选择考试',
   stepExport: '导出',
-  sessionsAvailable: '共 {n} 场考试',
   chooseHint: '取消勾选不需要的考试——只有勾选的场次才会导出。',
 
   searchLabel: '班级代码',

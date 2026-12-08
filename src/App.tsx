@@ -290,9 +290,6 @@ function AppBody() {
         <section className="card">
           <div className="card-head">
             <span className="step-label">{t('stepFind')}</span>
-            {ready.length > 0 && (
-              <span className="card-side">{t('sessionsAvailable', { n: allExams.length })}</span>
-            )}
           </div>
           <SearchPanel
             chips={chips}

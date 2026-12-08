@@ -16,7 +16,6 @@ export default function SourcesBar({ datasets, onRemove, onFiles }: Props) {
   const [dragging, setDragging] = useState(false);
 
   const ready = datasets.filter((d) => d.status === 'ready');
-  const total = ready.reduce((n, d) => n + d.exams.length, 0);
 
   return (
     <section className="card sources">
@@ -24,7 +23,7 @@ export default function SourcesBar({ datasets, onRemove, onFiles }: Props) {
         <span className="step-label">{t('schedules')}</span>
         <span className="card-side">
           {ready.length > 0
-            ? t('loadedSummary', { ready: ready.length, total })
+            ? t('loadedSummary', { ready: ready.length })
             : t('noneLoaded')}
         </span>
       </div>
