@@ -104,7 +104,7 @@ export function buildOverviewSvg(
       const time_str = `${time(e.start)}–${time(e.end)}`;
       parts.push(`
   <g>
-    <rect x="${pad}" y="${y}" width="${W - 2 * pad}" height="118" rx="14" fill="#fffefb" stroke="${C.line}"/>
+    <rect x="${pad}" y="${y}" width="${W - 2 * pad}" height="118" rx="14" fill="${C.card}" stroke="${C.line}"/>
     <rect x="${pad}" y="${y}" width="10" height="118" rx="5" fill="${C.seal}"/>
     <text x="${pad + 40}" y="${y + 46}" font-family="${SERIF}" font-size="30" font-weight="700" fill="${C.ink}">${escapeText(e.courseName || e.courseCode)}</text>
     <text x="${pad + 40}" y="${y + 88}" font-family="${MONO}" font-size="24" font-weight="600" fill="${C.seal}">${time_str}</text>
