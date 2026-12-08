@@ -9,19 +9,6 @@ interface Props {
   onFiles: (files: File[]) => void;
 }
 
-const FORMAT_ROWS: Array<{ header: string; meaningKey: 'meaningCourse' | 'meaningClasses' | 'meaningTime' | 'meaningRoom' | 'meaningContext'; required: 'reqOneOf' | 'yes' | '' ; example: string }> = [
-  { header: '课程名称 / 课程代码', meaningKey: 'meaningCourse', required: 'reqOneOf', example: '高等数学 / MA1001T0C' },
-  { header: '班级名称 / 行政班级', meaningKey: 'meaningClasses', required: 'yes', example: 'B230101,B230102' },
-  { header: '考试时间 / 时间', meaningKey: 'meaningTime', required: 'yes', example: '2026-11-03(13:30-15:20)' },
-  { header: '考试教室 / 教室名称 / 考场', meaningKey: 'meaningRoom', required: '', example: '教东-501' },
-  {
-    header: '校区 / 开课学院 / 任课教师 / 人数 / 学生所在学院',
-    meaningKey: 'meaningContext',
-    required: '',
-    example: '仙林 / 20130095/李欣',
-  },
-];
-
 export default function SourcesBar({ datasets, onRemove, onFiles }: Props) {
   const { t, tr } = useI18n();
   const inputRef = useRef<HTMLInputElement>(null);
@@ -147,21 +134,26 @@ export default function SourcesBar({ datasets, onRemove, onFiles }: Props) {
         <table>
           <thead>
             <tr>
-              <th>{t('thHeader')}</th>
-              <th>{t('thMeaning')}</th>
-              <th>{t('thRequired')}</th>
-              <th>{t('thExample')}</th>
+              <th>{t('thColumn')}</th>
+              <th>{t('thMeaningExample')}</th>
             </tr>
           </thead>
           <tbody>
-            {FORMAT_ROWS.map((row) => (
-              <tr key={row.header}>
-                <td>{row.header}</td>
-                <td>{t(row.meaningKey)}</td>
-                <td>{row.required === 'reqOneOf' ? t('reqOneOf') : row.required === 'yes' ? '✓' : ''}</td>
-                <td>{row.example}</td>
-              </tr>
-            ))}
+            {t('formatRows')
+              .split('\n')
+              .map((line) => {
+                const [col, rest] = line.split('::');
+                const [meaning, example] = rest.split('::');
+                return (
+                  <tr key={col}>
+                    <td>{col}</td>
+                    <td>
+                      {meaning}
+                      {example ? <> · <span className="format-example">{example}</span></> : null}
+                    </td>
+                  </tr>
+                );
+              })}
           </tbody>
         </table>
         <p className="format-note">

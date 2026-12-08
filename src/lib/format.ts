@@ -12,14 +12,30 @@ const fmtDayLong = new Intl.DateTimeFormat('en-US', {
   day: 'numeric',
   year: 'numeric',
 });
+const fmtDayLongZh = new Intl.DateTimeFormat('zh-CN', {
+  weekday: 'long',
+  month: 'long',
+  day: 'numeric',
+  year: 'numeric',
+});
+const fmtDayShortEn = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric' });
+const fmtDayShortZh = new Intl.DateTimeFormat('zh-CN', { month: 'long', day: 'numeric' });
+const fmtWeekdayShortZh = new Intl.DateTimeFormat('zh-CN', { weekday: 'short' });
 const fmtTimeFmt = new Intl.DateTimeFormat('en-US', {
   hour: '2-digit',
   minute: '2-digit',
   hourCycle: 'h23',
 });
 
-/** "Tuesday, Nov 3, 2026" */
-export const formatDay = (d: Date) => fmtDayLong.format(d);
+/** "Tuesday, Nov 3, 2026" / "2026年11月3日星期二" */
+export const formatDay = (d: Date, lang: 'en' | 'zh' = 'en') =>
+  lang === 'zh' ? fmtDayLongZh.format(d) : fmtDayLong.format(d);
+
+/** "11月5日 周三" (zh) / "Nov 5" (en) — inline next to the time. */
+export const formatDayShort = (d: Date, lang: 'en' | 'zh') =>
+  lang === 'zh'
+    ? `${fmtDayShortZh.format(d)} ${fmtWeekdayShortZh.format(d)}`
+    : fmtDayShortEn.format(d);
 
 const formatTime = (d: Date) => fmtTimeFmt.format(d);
 

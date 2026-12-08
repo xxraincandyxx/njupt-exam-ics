@@ -1,5 +1,5 @@
 import type { Exam } from '../types';
-import { formatDay, formatRange, type DayGroup } from '../lib/format';
+import { formatDay, formatDayShort, formatRange, type DayGroup } from '../lib/format';
 import { useI18n } from '../lib/i18n';
 import { IconAlert, IconClock, IconPin } from './icons';
 
@@ -26,7 +26,7 @@ export default function ExamList({
   onToggleExam,
   onToggleDay,
 }: Props) {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   return (
     <div className="exam-list">
       {groups.map((g) => {
@@ -45,9 +45,9 @@ export default function ExamList({
                     if (el) el.indeterminate = someSelected;
                   }}
                   onChange={() => onToggleDay(g.exams)}
-                  aria-label={t('dayToggleAria', { d: formatDay(g.date) })}
+                  aria-label={t('dayToggleAria', { d: formatDay(g.date, lang) })}
                 />
-                <span className="day-title">{formatDay(g.date)}</span>
+                <span className="day-title">{formatDay(g.date, lang)}</span>
               </label>
               <span className="day-count">
                 {t('daySelected', { sel: g.exams.length - excludedCount, total: g.exams.length })}
@@ -81,7 +81,7 @@ interface RowProps {
 }
 
 function ExamRow({ exam: e, selected, conflictWith, chipSet, showSource, onToggle }: RowProps) {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const shownClasses = e.classes.slice(0, MAX_CLASSES);
   const hidden = e.classes.length - shownClasses.length;
   const minutes = Math.max(1, Math.round((e.end.getTime() - e.start.getTime()) / 60000));
@@ -117,6 +117,8 @@ function ExamRow({ exam: e, selected, conflictWith, chipSet, showSource, onToggl
         <span className="exam-meta">
           <span className="exam-time">
             <IconClock />
+            <span className="exam-date">{formatDayShort(e.start, lang)}</span>
+            <span className="exam-sep">·</span>
             {formatRange(e.start, e.end)}
             <span className="exam-dur"> · {t('durationMin', { n: minutes })}</span>
           </span>
