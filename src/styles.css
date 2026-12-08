@@ -675,6 +675,74 @@ strong {
   color: var(--ink);
 }
 
+/* Exam distribution: Monday through Sunday, one column per week. */
+.exam-heatmap {
+  margin: 12px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: var(--text-caption);
+  color: var(--muted);
+}
+
+.exam-heatmap figcaption,
+.heat-key,
+.heat-key > span,
+.heat-months {
+  display: flex;
+  align-items: center;
+}
+
+.exam-heatmap figcaption {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+
+.exam-heatmap figcaption > span:first-child {
+  color: var(--ink);
+  font-size: var(--text-small);
+}
+
+.heat-key { gap: 7px; }
+.heat-key > span { gap: 3px; }
+.heat-key .heat-dot { width: 9px; height: 9px; }
+
+.heat-months {
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin-top: 8px;
+}
+
+.heat-month-label { margin-inline-start: 18px; }
+.heat-grid {
+  display: grid;
+  grid-auto-columns: minmax(16px, max-content);
+  grid-template-rows: repeat(7, 16px);
+  gap: 3px;
+  margin-top: 4px;
+  line-height: 1;
+  text-align: center;
+}
+
+.heat-weekday { align-self: center; }
+.heat-dot { border-radius: 3px; background: var(--line); }
+.heat-dot[data-level="1"] { background: color-mix(in srgb, var(--seal) 22%, var(--card)); }
+.heat-dot[data-level="2"] { background: color-mix(in srgb, var(--seal) 47%, var(--card)); }
+.heat-dot[data-level="3"] { background: var(--seal); color: var(--on-seal); }
+
+a.heat-day {
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+}
+
+a.heat-day:hover,
+a.heat-day:focus-visible { outline: 2px solid var(--ink); }
+.day-group:target { scroll-margin-top: 16px; }
+
 /* -------------------------------------------------------------- exam list */
 
 .day-group + .day-group {
