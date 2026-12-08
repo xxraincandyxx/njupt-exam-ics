@@ -3,7 +3,7 @@ import { KAO_PNG } from './brand';
 
 /**
  * Composes the portrait overview image (SVG, 900 × dynamic height) from the
- * selected exams. Pure string building — the caller rasterizes it.
+ * selected exams. The caller rasterizes it.
  */
 export type OverviewTheme = 'light' | 'dark';
 
@@ -20,6 +20,37 @@ const PALETTES = {
   },
 } as const;
 
+function escapeText(value: string): string {
+  return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function wrapClasses(classes: string[], font: string, available: number): string[] {
+  const ctx = document.createElement('canvas').getContext('2d');
+  if (!ctx) throw new Error('canvas unavailable');
+  ctx.font = font;
+  const lines: string[] = [];
+  let line = '';
+  for (const code of classes) {
+    const next = line ? line + ' · ' + code : code;
+    if (ctx.measureText(next).width <= available) {
+      line = next;
+      continue;
+    }
+
+    if (line) lines.push(line);
+    line = '';
+    for (const char of code) {
+      if (line && ctx.measureText(line + char).width > available) {
+        lines.push(line);
+        line = '';
+      }
+      line += char;
+    }
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+
 export function buildOverviewSvg(
   exams: Exam[],
   opts: { lang: 'en' | 'zh'; title: string; sub: string; theme?: OverviewTheme },
@@ -33,7 +64,12 @@ export function buildOverviewSvg(
   const MONO = `ui-monospace, 'SF Mono', Menlo, monospace`;
 
   const pad = 70;
-  const headY = 250;
+  const classFontSize = 23;
+  const classLineHeight = 32;
+  const classes = [...new Set(exams.flatMap((e) => e.classes))];
+  const classLines = wrapClasses(classes, classFontSize + 'px ' + SANS, W - 2 * pad);
+  const classHeight = classLines.length * classLineHeight;
+  const headY = 250 + classHeight;
 
   // group by day (input is already sorted)
   const groups: Array<{ key: string; label: string; exams: Exam[] }> = [];
@@ -70,9 +106,9 @@ export function buildOverviewSvg(
   <g>
     <rect x="${pad}" y="${y}" width="${W - 2 * pad}" height="118" rx="14" fill="#fffefb" stroke="${C.line}"/>
     <rect x="${pad}" y="${y}" width="10" height="118" rx="5" fill="${C.seal}"/>
-    <text x="${pad + 40}" y="${y + 46}" font-family="${SERIF}" font-size="30" font-weight="700" fill="${C.ink}">${e.courseName || e.courseCode}</text>
+    <text x="${pad + 40}" y="${y + 46}" font-family="${SERIF}" font-size="30" font-weight="700" fill="${C.ink}">${escapeText(e.courseName || e.courseCode)}</text>
     <text x="${pad + 40}" y="${y + 88}" font-family="${MONO}" font-size="24" font-weight="600" fill="${C.seal}">${time_str}</text>
-    <text x="${pad + 40 + time_str.length * 14.5 + 20}" y="${y + 88}" font-size="23" fill="${C.muted}">${e.room || ''}${e.campus ? ` · ${e.campus}` : ''}</text>
+    <text x="${pad + 40 + time_str.length * 14.5 + 20}" y="${y + 88}" font-size="23" fill="${C.muted}">${escapeText(e.room || '')}${e.campus ? ` · ${escapeText(e.campus)}` : ''}</text>
   </g>`);
       y += 140;
     }
@@ -82,15 +118,7 @@ export function buildOverviewSvg(
   const height = y + 170;
   const count = exams.length;
   const days = groups.length;
-  const allClasses = [...new Set(exams.flatMap((e) => e.classes))];
-  const shown = allClasses.slice(0, 3);
-  const extra = allClasses.length - shown.length;
-  const classes = shown.join(' · ') + (extra > 0 ? (zh ? ` 等 ${allClasses.length} 个班级` : ` +${extra} more`) : '');
-  const sub =
-    opts.sub
-      .replace('{n}', String(count))
-      .replace('{d}', String(days))
-      .replace('{classes}', classes);
+  const sub = opts.sub.replace('{n}', String(count)).replace('{d}', String(days));
 
   return {
     width: W,
@@ -111,9 +139,12 @@ export function buildOverviewSvg(
 
   <rect x="${pad}" y="96" width="64" height="64" rx="14" fill="${C.seal}"/>
   <image x="${pad + 13}" y="107" width="38" height="42" href="data:image/png;base64,${KAO_PNG}"/>
-  <text x="${pad + 86}" y="132" font-family="${SERIF}" font-size="50" font-weight="700" fill="${C.ink}" letter-spacing="-0.5">${opts.title}</text>
-  <text x="${pad + 88}" y="176" font-size="26" fill="${C.muted}">${sub}</text>
-  <line x1="${pad}" y1="212" x2="${W - pad}" y2="212" stroke="${C.line}"/>
+  <text x="${pad + 86}" y="132" font-family="${SERIF}" font-size="50" font-weight="700" fill="${C.ink}" letter-spacing="-0.5">${escapeText(opts.title)}</text>
+  <text x="${pad + 88}" y="176" font-size="26" fill="${C.muted}">${escapeText(sub)}</text>
+  ${classLines.map((line, i) =>
+    `<text x="${pad}" y="${212 + i * classLineHeight}" font-size="${classFontSize}" fill="${C.muted}">${escapeText(line)}</text>`
+  ).join('\n')}
+  <line x1="${pad}" y1="${212 + classHeight}" x2="${W - pad}" y2="${212 + classHeight}" stroke="${C.line}"/>
 
   ${parts.join('\n')}
 
