@@ -76,8 +76,7 @@ const en = {
   // empty / error states
   emptySessions: '{n} exam sessions',
   emptyLoaded: 'from {m} schedule{s} loaded. Type your administrative class above, e.g.',
-  emptySub:
-    'Multiple classes are allowed — separate them with commas. Everything runs in your browser; nothing is uploaded anywhere.',
+  emptySub: 'Multiple classes are allowed — separate them with commas.',
   errorLead: 'Couldn’t load the bundled schedules:',
   errorSub:
     'Check your connection and try again — or use the drop zone above to load a schedule file yourself.',
@@ -176,7 +175,7 @@ const zh: Record<keyof typeof en, string> = {
 
   emptySessions: '{n} 场考试',
   emptyLoaded: '来自 {m} 份考试表。在上方输入你的行政班级即可，例如',
-  emptySub: '支持多个班级，用逗号分隔。全部处理都在浏览器本地完成，不会上传任何数据。',
+  emptySub: '支持多个班级，用逗号分隔。',
   errorLead: '无法加载内置考试表：',
   errorSub: '请检查网络后重试——或者用上方拖放区自行加载考试表文件。',
   retry: '重试',
