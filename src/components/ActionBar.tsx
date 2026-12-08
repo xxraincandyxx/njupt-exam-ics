@@ -1,5 +1,6 @@
 import { useI18n } from '../lib/i18n';
-import { IconAlert, IconDownload } from './icons';
+import { useEffect, useRef, useState } from 'react';
+import { IconAlert, IconCalendar, IconChevronUp, IconDownload, IconFileText, IconPhoto } from './icons';
 
 interface Props {
   selectedCount: number;
@@ -25,6 +26,30 @@ export default function ActionBar({
   onReset,
 }: Props) {
   const { t } = useI18n();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onPointerDown = (e: PointerEvent) => {
+      if (menuRef.current && !menuRef.current.contains(e.target as Node)) setMenuOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    };
+    document.addEventListener('pointerdown', onPointerDown);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [menuOpen]);
+
+  const runExport = (fn: () => void) => {
+    setMenuOpen(false);
+    fn();
+  };
+
   return (
     <div className="action-bar">
       <div className="action-bar-inner">
@@ -58,32 +83,45 @@ export default function ActionBar({
             />
             {t('reminder')}
           </label>
-          <button
-            type="button"
-            className="btn-secondary"
-            disabled={selectedCount === 0}
-            onClick={onSaveImage}
-          >
-            <IconDownload />
-            {t('saveImage')}
-          </button>
-          <button
-            type="button"
-            className="btn-secondary"
-            disabled={selectedCount === 0}
-            onClick={onExportPdf}
-          >
-            {t('exportPdf')}
-          </button>
-          <button
-            type="button"
-            className="btn-primary"
-            disabled={selectedCount === 0}
-            onClick={onDownload}
-          >
-            <IconDownload />
-            {t('download', { n: selectedCount })}
-          </button>
+          <div className="export-wrap">
+            <button
+              type="button"
+              className="btn-primary"
+              disabled={selectedCount === 0}
+              aria-haspopup="menu"
+              aria-expanded={menuOpen}
+              onClick={() => setMenuOpen((v) => !v)}
+            >
+              <IconDownload />
+              {t('exportBtn')} · {selectedCount}
+              <IconChevronUp className="btn-caret" />
+            </button>
+            {menuOpen && (
+              <div className="export-menu" role="menu">
+                <button type="button" role="menuitem" data-export="ics" onClick={() => runExport(onDownload)}>
+                  <IconCalendar className="mi-icon" />
+                  <span className="mi-text">
+                    <span className="mi-title">{t('exportIcs')}</span>
+                    <span className="mi-desc">{t('exportIcsDesc')}</span>
+                  </span>
+                </button>
+                <button type="button" role="menuitem" data-export="png" onClick={() => runExport(onSaveImage)}>
+                  <IconPhoto className="mi-icon" />
+                  <span className="mi-text">
+                    <span className="mi-title">{t('saveImage')}</span>
+                    <span className="mi-desc">{t('saveImageDesc')}</span>
+                  </span>
+                </button>
+                <button type="button" role="menuitem" data-export="pdf" onClick={() => runExport(onExportPdf)}>
+                  <IconFileText className="mi-icon" />
+                  <span className="mi-text">
+                    <span className="mi-title">{t('exportPdf')}</span>
+                    <span className="mi-desc">{t('exportPdfDesc')}</span>
+                  </span>
+                </button>
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </div>
