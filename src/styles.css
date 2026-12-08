@@ -1,3 +1,5 @@
+@import '@fontsource-variable/source-code-pro';
+
 /* ---------------------------------------------------------------------------
    NJUPT Exams → Calendar
    Flat "paper & seal" system: warm paper, ink text, one vermilion accent.
@@ -6,9 +8,29 @@
    fixed size scale.
 --------------------------------------------------------------------------- */
 
-@import '@fontsource-variable/noto-serif-sc';
-@import '@fontsource-variable/noto-sans-sc';
-@import '@fontsource-variable/source-code-pro';
+/* CJK routing:
+   — running text: regular copy renders in PingFang SC Thin, bold copy in
+     PingFang SC Light (per-unicode-range faces keep Latin glyphs untouched)
+   — display serif: CJK glyphs are forced onto the Songti family so titles
+     are always serif, on every platform */
+@font-face {
+  font-family: 'BodyCJK-Thin';
+  font-weight: 100 500;
+  src: local('PingFang SC Thin'), local('PingFangSC-Thin'), local('PingFang SC');
+  unicode-range: U+3000-303F, U+4E00-9FFF, U+F900-FAFF, U+FF00-FFEF, U+2013-2014, U+2018-201D, U+2026;
+}
+@font-face {
+  font-family: 'BodyCJK-Light';
+  font-weight: 600 900;
+  src: local('PingFang SC Light'), local('PingFangSC-Light'), local('PingFang SC');
+  unicode-range: U+3000-303F, U+4E00-9FFF, U+F900-FAFF, U+FF00-FFEF, U+2013-2014, U+2018-201D, U+2026;
+}
+@font-face {
+  font-family: 'HeadCJK-Serif';
+  src: local('Songti SC Black'), local('Songti SC Bold'), local('Songti SC'),
+       local('STSong'), local('SimSun'), local('Noto Serif CJK SC'), local('Noto Serif SC');
+  unicode-range: U+3000-303F, U+4E00-9FFF, U+F900-FAFF, U+FF00-FFEF, U+2013-2014, U+2018-201D, U+2026;
+}
 
 :root {
   color-scheme: light;
@@ -30,10 +52,17 @@
   --ok: #3d7a5c;
   --radius: 12px;
 
-  /* The page and exported overviews share these self-hosted font families. */
-  --font-serif: 'Noto Serif SC Variable', serif;
-  --font-sans: 'Noto Sans SC Variable', sans-serif;
-  --font-mono: 'Source Code Pro Variable', 'Noto Sans SC Variable', monospace;
+  /* type families — serif for display, sans for everything running text,
+     mono strictly for class/course codes.
+     BodyCJK-* / HeadCJK-Serif are @font-face aliases (see top of file) that
+     route only CJK glyphs to the intended Chinese typeface and weight. */
+  --font-serif: 'Iowan Old Style', 'Palatino', Georgia, 'Times New Roman', 'HeadCJK-Serif', 'Songti SC', 'STSong', 'SimSun', serif;
+  --font-sans:
+    'BodyCJK-Thin', 'BodyCJK-Light', system-ui, -apple-system, 'Segoe UI', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+
+  --font-code: 'Source Code Pro Variable', var(--font-mono);
 
   /* Desktop type roles. Keep input text at least 1rem on both layouts. */
   --text-caption: 0.75rem;   /* labels and badges */
@@ -491,7 +520,7 @@ strong {
   border-radius: 999px;
   background: var(--seal);
   color: var(--on-seal);
-  font-family: var(--font-mono);
+  font-family: var(--font-code);
   font-size: var(--text-small);
   letter-spacing: var(--tracking-code);
   animation: chipIn 0.15s ease;
@@ -800,7 +829,7 @@ strong {
 }
 
 .exam-code {
-  font-family: var(--font-mono);
+  font-family: var(--font-code);
   font-size: var(--text-caption);
   letter-spacing: var(--tracking-code);
 }
@@ -816,7 +845,7 @@ strong {
 }
 
 .cls {
-  font-family: var(--font-mono);
+  font-family: var(--font-code);
   font-size: var(--text-caption);
   padding: 1px 7px;
   border-radius: 5px;
@@ -865,7 +894,7 @@ strong {
 }
 
 .empty-card code {
-  font-family: var(--font-mono);
+  font-family: var(--font-code);
   font-size: var(--text-small);
   background: var(--paper);
   border: 1px solid var(--line);

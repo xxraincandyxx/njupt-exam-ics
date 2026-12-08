@@ -17,8 +17,6 @@
     "smoke": "tsx scripts/smoke.ts"
   },
   "dependencies": {
-    "@fontsource-variable/noto-sans-sc": "^5.3.2",
-    "@fontsource-variable/noto-serif-sc": "^5.3.2",
     "@fontsource-variable/source-code-pro": "^5.3.2",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",

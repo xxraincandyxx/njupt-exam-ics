@@ -59,16 +59,17 @@ async function buildOverviewSvg(
   const lang = opts.lang;
   const zh = opts.lang === 'zh';
   const C = PALETTES[opts.theme ?? 'light'];
-  const styles = getComputedStyle(document.documentElement);
-  const SANS = styles.getPropertyValue('--font-sans').trim();
-  const SERIF = styles.getPropertyValue('--font-serif').trim();
-  const MONO = styles.getPropertyValue('--font-mono').trim();
+  const SANS = `-apple-system, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif`;
+  const SERIF = `Georgia, 'Iowan Old Style', 'Songti SC', serif`;
+  const MONO = `ui-monospace, 'SF Mono', Menlo, monospace`;
+
+  const codeFont = getComputedStyle(document.documentElement).getPropertyValue('--font-code').trim();
 
   const pad = 70;
   const classFontSize = 23;
   const classLineHeight = 32;
   const classes = [...new Set(exams.flatMap((e) => e.classes))];
-  const classFont = classFontSize + 'px ' + MONO;
+  const classFont = classFontSize + 'px ' + codeFont;
   await document.fonts.load(classFont, classes.join(' · '));
   const classLines = wrapClasses(classes, classFont, W - 2 * pad);
   const classHeight = classLines.length * classLineHeight;
@@ -109,7 +110,7 @@ async function buildOverviewSvg(
   <g>
     <rect x="${pad}" y="${y}" width="${W - 2 * pad}" height="118" rx="14" fill="${C.card}" stroke="${C.line}"/>
     <rect x="${pad}" y="${y}" width="10" height="118" rx="5" fill="${C.seal}"/>
-    <text x="${pad + 40}" y="${y + 46}" font-family="${escapeText(SERIF)}" font-size="30" font-weight="700" fill="${C.ink}">${escapeText(e.courseName || e.courseCode)}</text>
+    <text x="${pad + 40}" y="${y + 46}" font-family="${escapeText(e.courseName ? SERIF : codeFont)}" ${e.courseName ? '' : 'data-code=""'} font-size="30" font-weight="700" fill="${C.ink}">${escapeText(e.courseName || e.courseCode)}</text>
     <text x="${pad + 40}" y="${y + 88}" font-family="${escapeText(MONO)}" font-size="24" font-weight="600" fill="${C.seal}">${time_str}</text>
     <text x="${pad + 40 + time_str.length * 14.5 + 20}" y="${y + 88}" font-size="23" fill="${C.muted}">${escapeText(e.room || '')}${e.campus ? ` · ${escapeText(e.campus)}` : ''}</text>
   </g>`);
@@ -145,7 +146,7 @@ async function buildOverviewSvg(
   <text x="${pad + 86}" y="132" font-family="${escapeText(SERIF)}" font-size="50" font-weight="700" fill="${C.ink}" letter-spacing="-0.5">${escapeText(opts.title)}</text>
   <text x="${pad + 88}" y="176" font-size="26" fill="${C.muted}">${escapeText(sub)}</text>
   ${classLines.map((line, i) =>
-    `<text x="${pad}" y="${212 + i * classLineHeight}" font-family="${escapeText(MONO)}" font-size="${classFontSize}" fill="${C.muted}">${escapeText(line)}</text>`
+    `<text x="${pad}" y="${212 + i * classLineHeight}" data-code="" font-family="${escapeText(codeFont)}" font-size="${classFontSize}" fill="${C.muted}">${escapeText(line)}</text>`
   ).join('\n')}
   <line x1="${pad}" y1="${212 + classHeight}" x2="${W - pad}" y2="${212 + classHeight}" stroke="${C.line}"/>
 
@@ -161,8 +162,8 @@ async function buildOverviewSvg(
 }
 
 
-/** SVG images cannot access the page's web fonts. Draw their text on the
- * document canvas after the required font faces and glyph ranges load. */
+/** SVG images cannot access the page's web fonts. Draw code labels on the
+ * document canvas so they can use the loaded Source Code Pro face. */
 export async function renderOverview(
   ...args: Parameters<typeof buildOverviewSvg>
 ): Promise<HTMLCanvasElement> {
@@ -170,7 +171,7 @@ export async function renderOverview(
   const doc = new DOMParser().parseFromString(svg, 'image/svg+xml');
   if (doc.querySelector('parsererror')) throw new Error('Invalid overview SVG');
   const root = doc.documentElement;
-  const labels = Array.from(root.querySelectorAll('text'), el => {
+  const labels = Array.from(root.querySelectorAll('text[data-code]'), el => {
     const family = el.getAttribute('font-family') ?? root.getAttribute('font-family');
     const font = `${el.getAttribute('font-weight') ?? 400} ${el.getAttribute('font-size')}px ${family}`;
     el.remove();
