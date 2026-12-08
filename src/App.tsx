@@ -290,7 +290,7 @@ function AppBody() {
           onFiles={handleFiles}
         />
 
-        <section className="card">
+        <section className="card search-card">
           <div className="card-head">
             <span className="step-label">{t('stepFind')}</span>
           </div>

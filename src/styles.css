@@ -471,6 +471,16 @@ body {
 
 /* ----------------------------------------------------------------- search */
 
+.card.search-card {
+  padding-block: 12px;
+}
+
+.search-card .card-head {
+  margin-bottom: 6px;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
 .search {
   position: relative;
 }
@@ -479,9 +489,9 @@ body {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
-  min-height: 48px;
-  padding: 8px 12px;
+  gap: 4px 6px;
+  min-height: 36px;
+  padding: 3px 10px;
   border: 1px solid var(--line-strong);
   border-radius: 10px;
   background: var(--paper);
@@ -565,7 +575,7 @@ body {
      under 16px — keep the class input at exactly 16px */
   font-size: var(--text-body);
   color: var(--ink);
-  padding: 4px 2px;
+  padding: 0;
 }
 
 .chipbox-input::placeholder {
@@ -652,8 +662,8 @@ body {
 }
 
 .search-hint {
-  margin-top: 12px;
-  font-size: var(--text-ui);
+  margin-top: 6px;
+  font-size: var(--text-small);
   color: var(--muted);
 }
 
@@ -1493,6 +1503,10 @@ input.check:focus-visible {
 
   /* suggestion list becomes inline on mobile — an absolutely-positioned
      dropdown gets clipped by the viewport once the page scrolls */
+  .chipbox {
+    min-height: 44px;
+  }
+
   .search {
     scroll-margin-top: 12px;
   }
