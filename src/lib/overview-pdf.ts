@@ -15,7 +15,7 @@ export async function downloadOverviewPdf(
 
   const svgBlob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
   const svgUrl = URL.createObjectURL(svgBlob);
-  let jpeg: Uint8Array;
+  let pdfBlob: Blob;
   try {
     const img = new Image();
     await new Promise<void>((resolve, reject) => {
@@ -44,12 +44,12 @@ export async function downloadOverviewPdf(
       canvas.toBlob(resolve, 'image/jpeg', 0.9),
     );
     if (!blob) throw new Error('JPEG encoding failed');
-    jpeg = new Uint8Array(await blob.arrayBuffer());
+    const jpeg = new Uint8Array(await blob.arrayBuffer());
+    pdfBlob = wrapJpegInPdf(jpeg, canvas.width, canvas.height);
   } finally {
     URL.revokeObjectURL(svgUrl);
   }
 
-  const pdfBlob = wrapJpegInPdf(jpeg, width, height);
   const url = URL.createObjectURL(pdfBlob);
   const a = document.createElement('a');
   const first = exams[0]?.start;
