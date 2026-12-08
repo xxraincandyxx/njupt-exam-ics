@@ -828,8 +828,12 @@ strong {
   color: var(--line-strong);
 }
 
+.code-font,
 .exam-code {
   font-family: var(--font-code);
+}
+
+.exam-code {
   font-size: var(--text-caption);
   letter-spacing: var(--tracking-code);
 }

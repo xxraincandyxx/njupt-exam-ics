@@ -102,7 +102,7 @@ function ExamRow({ exam: e, selected, conflictWith, chipSet, showSource, onToggl
       <span className="exam-main">
         <span className="exam-top">
           <span className="exam-title">
-            {e.courseName || (e.courseCode && <span className="exam-code">{e.courseCode}</span>) || 'Untitled exam'}
+            {e.courseName || (e.courseCode && <span className="code-font">{e.courseCode}</span>) || 'Untitled exam'}
           </span>
           {conflictWith.length > 0 && (
             <span
