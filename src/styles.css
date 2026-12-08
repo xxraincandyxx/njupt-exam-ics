@@ -69,6 +69,7 @@
   --text-head: 15.5px;  /* day headings */
   --text-title: 16.5px; /* exam titles */
   --text-display: 28px; /* page title */
+  --text-display-sm: 22px; /* page title, small screens */
 
   --weight-medium: 500;
   --weight-semibold: 600;
@@ -233,6 +234,8 @@ body {
   display: grid;
   place-items: center;
   font-family: var(--font-serif);
+  /* glyph scales with the stamp box — component-scoped, not part of the
+     text scale */
   font-size: 26px;
   font-weight: var(--weight-semibold);
   user-select: none;
@@ -1472,11 +1475,11 @@ input.check:focus-visible {
   .seal {
     width: 44px;
     height: 44px;
-    font-size: 22px;
+    font-size: var(--text-display-sm);
   }
 
   .masthead h1 {
-    font-size: 22px;
+    font-size: var(--text-display-sm);
   }
 
   .card {

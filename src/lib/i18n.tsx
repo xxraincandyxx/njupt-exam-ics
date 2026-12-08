@@ -116,7 +116,7 @@ const en = {
 };
 
 const zh: Record<keyof typeof en, string> = {
-  kicker: '无后端 · 本地运行 · MIT',
+  kicker: '无后端 · 本地运行 · 代码开源',
   tagline: '按行政班级查找考试，勾选需要的场次，导出一份干净的 .ics 日历文件。',
 
   language: '语言',
