@@ -40,9 +40,9 @@ const en = {
 
   // steps
   stepSchedules: 'Schedules',
-  stepFind: '01 · Find your class',
-  stepChoose: '02 · Choose your exams',
-  stepExport: '03 · Export',
+  stepFind: 'Find your class',
+  stepChoose: 'Choose your exams',
+  stepExport: 'Export',
   sessionsAvailable: '{n} sessions available',
   chooseHint: 'Uncheck anything you don’t need — only checked exams are exported.',
 
@@ -143,9 +143,9 @@ const zh: Record<keyof typeof en, string> = {
     '支持的考试时间格式包括 {t1}、{t2}、{t3}、Excel 日期单元格、全角标点等。若只给出开始时间，按标准 110 分钟计算。无法解析的行会列在「导入记录」中，不会静默丢弃。CSV 支持 UTF-8、UTF-16 及老式 GBK 编码。',
 
   stepSchedules: '考试表',
-  stepFind: '01 · 查找班级',
-  stepChoose: '02 · 选择考试',
-  stepExport: '03 · 导出',
+  stepFind: '查找班级',
+  stepChoose: '选择考试',
+  stepExport: '导出',
   sessionsAvailable: '共 {n} 场考试',
   chooseHint: '取消勾选不需要的考试——只有勾选的场次才会导出。',
 
