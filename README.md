@@ -79,6 +79,14 @@ The included workflow builds and publishes on every push to `master`/`main` — 
   <a href="https://buymeacoffee.com/xxraincandyxx"><img src="docs/images/bmc-button.svg" alt="Buy me a coffee" width="220"></a>
 </p>
 
+## Support
+
+If this tool saved you some time, consider
+[buying me a coffee](https://buymeacoffee.com/xxraincandyxx) ☕
+
+Found a bug or have an idea? [Email me](mailto:xxraincandyxx@gmail.com?subject=NJUPT%20Exams%20%E2%86%92%20Calendar%20feedback)
+or [open an issue](https://github.com/xxraincandyxx/njupt-exam-ics/issues).
+
 ---
 
 *Unofficial student tool — always verify against official announcements.*

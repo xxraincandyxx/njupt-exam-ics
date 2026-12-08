@@ -7,13 +7,13 @@ import { downloadOverviewPdf } from './lib/overview-pdf';
 import { findConflicts, groupByDay, dayKey } from './lib/format';
 import { I18nProvider, useI18n } from './lib/i18n';
 import { useTheme } from './lib/theme';
-import { BUY_ME_A_COFFEE_URL, REPO_URL } from './lib/config';
+import { BUY_ME_A_COFFEE_URL, FEEDBACK_EMAIL, REPO_URL, WECHAT_QR_PATH } from './lib/config';
 import SearchPanel, { type ClassStat } from './components/SearchPanel';
 import SourcesBar from './components/SourcesBar';
 import ExamList from './components/ExamList';
 import ActionBar from './components/ActionBar';
 import TopControls from './components/TopControls';
-import { IconAlert, IconCalendar, IconCoffee } from './components/icons';
+import { IconAlert, IconCalendar, IconCoffee, IconMail } from './components/icons';
 
 function upsert(list: Dataset[], next: Dataset): Dataset[] {
   const i = list.findIndex((d) => d.id === next.id);
@@ -42,6 +42,7 @@ function AppBody() {
   const [chips, setChips] = useState<string[]>([]);
   const [excluded, setExcluded] = useState<Set<string>>(new Set());
   const [reminder, setReminder] = useState(false);
+  const [showQr, setShowQr] = useState(false);
   const inFlight = useRef(false);
 
   // Localize the document alongside the UI.
@@ -369,19 +370,49 @@ function AppBody() {
 
       <footer className="footer">
         {BUY_ME_A_COFFEE_URL && (
-          <a className="coffee-link" href={BUY_ME_A_COFFEE_URL} target="_blank" rel="noreferrer">
-            <IconCoffee className="coffee-icon" />
-            {t('buyMeACoffee')}
-          </a>
+          lang === 'zh' && WECHAT_QR_PATH ? (
+            <button type="button" className="coffee-link" onClick={() => setShowQr(true)}>
+              <IconCoffee className="coffee-icon" />
+              {t('buyMeACoffee')}
+            </button>
+          ) : (
+            <a className="coffee-link" href={BUY_ME_A_COFFEE_URL} target="_blank" rel="noreferrer">
+              <IconCoffee className="coffee-icon" />
+              {t('buyMeACoffee')}
+            </a>
+          )
         )}
         <p>{t('footerNote')}</p>
         <p className="footer-links">
+          <a className="footer-feedback" href={`mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent(t('feedbackSubject'))}`}>
+            <IconMail className="footer-feedback-icon" />
+            {t('feedback')}
+          </a>{' '}
+          ·{' '}
           <a href={REPO_URL} target="_blank" rel="noreferrer">
             GitHub
           </a>{' '}
           · MIT License
         </p>
       </footer>
+
+      {showQr && (
+        <div className="qr-overlay" onClick={() => setShowQr(false)}>
+          <div
+            className="qr-card"
+            role="dialog"
+            aria-modal="true"
+            aria-label={t('buyMeACoffee')}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <img src={`${import.meta.env.BASE_URL}${WECHAT_QR_PATH}`} alt="WeChat QR" />
+            <p className="qr-tip">{t('qrTip')}</p>
+            <button type="button" className="qr-close" onClick={() => setShowQr(false)}>
+              {t('close')}
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

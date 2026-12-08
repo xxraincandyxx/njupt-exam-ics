@@ -84,6 +84,24 @@ pnpm build      # 生产构建
   <a href="https://buymeacoffee.com/xxraincandyxx"><img src="docs/images/bmc-button.svg" alt="请作者喝杯咖啡" width="220"></a>
 </p>
 
+## 请作者喝杯咖啡
+
+如果这个工具帮到了你，欢迎请作者喝杯奶茶 🧋
+
+<p align="center">
+  <img src="docs/images/wechat-qr.png" width="260" alt="微信收款码">
+</p>
+<p align="center">
+  <a href="https://buymeacoffee.com/xxraincandyxx"><img src="docs/images/bmc-button.svg" width="200" alt="Buy me a coffee"></a>
+</p>
+
+## 反馈与建议
+
+发现 bug 或有新想法——
+[发邮件](mailto:xxraincandyxx@gmail.com?subject=NJUPT%20Exams%20%E2%86%92%20Calendar%20%E5%8F%8D%E9%A6%88)
+或
+[提 GitHub Issue](https://github.com/xxraincandyxx/njupt-exam-ics/issues)。
+
 ---
 
 *非官方学生工具——请务必以学校官方通知为准。*
