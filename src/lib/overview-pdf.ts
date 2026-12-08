@@ -1,15 +1,9 @@
 import type { Exam } from '../types';
-import { renderOverview } from './overview-svg';
+import { renderOverview, type OverviewOptions } from './overview-canvas';
 
-/**
- * Exports the selected exams as a single-page PDF: the overview is composed
- * as SVG, rasterized on a canvas at 2×, and the JPEG is wrapped in a
- * hand-rolled PDF (DCTDecode image XObject) — zero dependencies, and the
- * CJK text renders identically to the on-screen version.
- */
 export async function downloadOverviewPdf(
   exams: Exam[],
-  opts: { lang: 'en' | 'zh'; title: string; sub: string; theme?: 'light' | 'dark' },
+  opts: OverviewOptions,
 ): Promise<void> {
   const canvas = await renderOverview(exams, opts);
   const blob = await new Promise<Blob | null>((resolve) =>

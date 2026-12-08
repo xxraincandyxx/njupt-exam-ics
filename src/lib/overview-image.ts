@@ -1,13 +1,9 @@
 import type { Exam } from '../types';
-import { renderOverview } from './overview-svg';
+import { renderOverview, type OverviewOptions } from './overview-canvas';
 
-/**
- * Renders the selected exams into a shareable portrait overview image
- * (SVG composed in-browser, rasterized to PNG on a canvas, downloaded).
- */
 export async function downloadOverviewPng(
   exams: Exam[],
-  opts: { lang: 'en' | 'zh'; title: string; sub: string; theme?: 'light' | 'dark' },
+  opts: OverviewOptions,
 ): Promise<void> {
   const canvas = await renderOverview(exams, opts);
   const blob = await new Promise<Blob | null>((resolve) =>

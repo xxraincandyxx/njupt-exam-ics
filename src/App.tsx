@@ -240,21 +240,19 @@ function AppBody() {
     if (selected.length === 0) return;
     downloadOverviewPng(selected, {
       lang,
-      theme,
       title: t('overviewTitle'),
       sub: t('overviewSub'),
     }).catch((err) => console.error('overview export failed', err));
-  }, [selected, lang, theme, t]);
+  }, [selected, lang, t]);
 
   const handleExportPdf = useCallback(() => {
     if (selected.length === 0) return;
     downloadOverviewPdf(selected, {
       lang,
-      theme,
       title: t('overviewTitle'),
       sub: t('overviewSub'),
     }).catch((err) => console.error('pdf export failed', err));
-  }, [selected, lang, theme, t]);
+  }, [selected, lang, t]);
 
   const hasChips = chips.length > 0;
   const noMatch = hasChips && matched.length === 0;
