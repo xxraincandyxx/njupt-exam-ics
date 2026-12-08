@@ -242,13 +242,9 @@ function AppBody() {
       lang,
       theme,
       title: t('overviewTitle'),
-      sub: t('overviewSub', {
-        n: selected.length,
-        d: matchedDays,
-        classes: [...new Set(selected.flatMap((e) => e.classes))].slice(0, 6).join(' · '),
-      }),
+      sub: t('overviewSub'),
     }).catch((err) => console.error('overview export failed', err));
-  }, [selected, lang, t, matchedDays]);
+  }, [selected, lang, theme, t]);
 
   const handleExportPdf = useCallback(() => {
     if (selected.length === 0) return;
@@ -256,13 +252,9 @@ function AppBody() {
       lang,
       theme,
       title: t('overviewTitle'),
-      sub: t('overviewSub', {
-        n: selected.length,
-        d: matchedDays,
-        classes: [...new Set(selected.flatMap((e) => e.classes))].slice(0, 6).join(' · '),
-      }),
+      sub: t('overviewSub'),
     }).catch((err) => console.error('pdf export failed', err));
-  }, [selected, lang, t, matchedDays]);
+  }, [selected, lang, theme, t]);
 
   const hasChips = chips.length > 0;
   const noMatch = hasChips && matched.length === 0;
