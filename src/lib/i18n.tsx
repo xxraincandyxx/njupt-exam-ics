@@ -53,7 +53,7 @@ const en = {
   chooseHint: 'Uncheck anything you don’t need — only checked exams are exported.',
 
   // search
-  heatmapTitle: 'Exam distribution',
+  heatmapTitle: 'Selected exam distribution',
   heatmapUnit: 'Exams per day',
   searchLabel: 'Class code',
   placeholderNew: 'Type a class, e.g. B230101',
@@ -163,7 +163,7 @@ const zh: Record<keyof typeof en, string> = {
   stepExport: '导出',
   chooseHint: '取消勾选不需要的考试——只有勾选的场次才会导出。',
 
-  heatmapTitle: '考试分布',
+  heatmapTitle: '已选考试分布',
   heatmapUnit: '每日场次',
   searchLabel: '班级代码',
   placeholderNew: '输入班级，如 B230101',

@@ -159,7 +159,7 @@ function AppBody() {
 
   const conflicts = useMemo(() => findConflicts(selected), [selected]);
   // Render every matched exam — excluded ones stay visible (struck through)
-  // so they can be re-checked. Only the export uses the selected subset.
+  // so they can be re-checked. The heatmap and exports reflect the selected subset.
   const groups = useMemo(() => groupByDay(matched), [matched]);
 
   const chipSet = useMemo(() => new Set(chips.map((c) => c.toUpperCase())), [chips]);
@@ -294,7 +294,7 @@ function AppBody() {
             matchedCount={matched.length}
             matchedDays={groups.length}
           />
-          {groups.length > 0 && <ExamHeatmap groups={groups} />}
+          {groups.length > 0 && <ExamHeatmap groups={groups} excluded={excluded} />}
         </section>
 
         {hasChips && !noMatch && (

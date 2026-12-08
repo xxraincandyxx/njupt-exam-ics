@@ -1,9 +1,9 @@
 import { dayKey, formatDay, type DayGroup } from '../lib/format';
 import { useI18n } from '../lib/i18n';
 
-export default function ExamHeatmap({ groups }: { groups: DayGroup[] }) {
+export default function ExamHeatmap({ groups, excluded }: { groups: DayGroup[]; excluded: ReadonlySet<string> }) {
   const { lang, t } = useI18n();
-  const counts = new Map(groups.map(group => [group.key, group.exams.length]));
+  const counts = new Map(groups.map(group => [group.key, group.exams.filter(exam => !excluded.has(exam.id)).length]));
   const months = new Map(groups.map(({ key, date }) => [key.slice(0, 7), date]));
   const monthLabel = new Intl.DateTimeFormat(lang === 'zh' ? 'zh-CN' : 'en-US', {
     month: 'short', year: 'numeric',
