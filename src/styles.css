@@ -60,16 +60,15 @@
     'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
   --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
 
-  /* type scale — the only font sizes in this file (besides the responsive
-     masthead override at the bottom) */
-  --text-caption: 11px; /* uppercase labels, tiny badges */
-  --text-small: 12px;   /* metadata, counts, table body */
-  --text-ui: 13px;      /* buttons, hints, list items */
-  --text-body: 14.5px;  /* base running text, inputs */
-  --text-head: 15.5px;  /* day headings */
-  --text-title: 16.5px; /* exam titles */
-  --text-display: 28px; /* page title */
-  --text-display-sm: 22px; /* page title, small screens */
+  /* Desktop type roles. Keep input text at least 1rem on both layouts. */
+  --text-caption: 0.75rem;   /* labels and badges */
+  --text-small: 0.8125rem;   /* metadata and table cells */
+  --text-ui: 0.875rem;      /* controls and hints */
+  --text-body: 1rem;        /* running text and inputs */
+  --text-head: 1.0625rem;   /* day headings */
+  --text-title: 1.125rem;   /* exam titles */
+  --text-display: 1.875rem; /* page title */
+  --text-seal: 1.625rem;    /* masthead stamp */
 
   --weight-medium: 500;
   --weight-semibold: 600;
@@ -234,9 +233,7 @@ body {
   display: grid;
   place-items: center;
   font-family: var(--font-serif);
-  /* glyph scales with the stamp box — component-scoped, not part of the
-     text scale */
-  font-size: 26px;
+  font-size: var(--text-seal);
   font-weight: var(--weight-semibold);
   user-select: none;
 }
@@ -566,7 +563,7 @@ body {
   font: inherit;
   /* iOS Safari auto-zooms the page on focus when an input's font-size is
      under 16px — keep the class input at exactly 16px */
-  font-size: max(var(--text-body), 16px);
+  font-size: var(--text-body);
   color: var(--ink);
   padding: 4px 2px;
 }
@@ -1460,6 +1457,15 @@ input.check:focus-visible {
 /* ------------------------------------------------------------- responsive */
 
 @media (max-width: 640px) {
+  /* Compact headings on phones. Captions, controls and body retain their
+     desktop sizes for legibility. */
+  :root {
+    --text-head: 1rem;
+    --text-title: 1.0625rem;
+    --text-display: 1.5rem;
+    --text-seal: 1.375rem;
+  }
+
   .page {
     padding: 32px 16px calc(190px + env(safe-area-inset-bottom));
   }
@@ -1478,11 +1484,6 @@ input.check:focus-visible {
   .seal {
     width: 44px;
     height: 44px;
-    font-size: var(--text-display-sm);
-  }
-
-  .masthead h1 {
-    font-size: var(--text-display-sm);
   }
 
   .card {
