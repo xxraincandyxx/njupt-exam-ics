@@ -1322,17 +1322,20 @@ input.check:focus-visible {
   outline-offset: 2px;
 }
 
-.footer-feedback {
+.footer a.coffee-link,
+.footer button.coffee-link {
+  color: var(--amber-ink);
   text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
 }
 
-.footer-feedback-icon {
-  width: 13px;
-  height: 13px;
-  vertical-align: -2px;
+.footer a.coffee-link:hover {
+  color: var(--amber-ink);
+  border-color: var(--amber-ink);
+  background: var(--amber-bg);
+}
+
+.footer-feedback {
+  text-decoration: none;
 }
 
 .footer {

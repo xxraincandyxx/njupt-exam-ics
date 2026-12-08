@@ -13,7 +13,7 @@ import SourcesBar from './components/SourcesBar';
 import ExamList from './components/ExamList';
 import ActionBar from './components/ActionBar';
 import TopControls from './components/TopControls';
-import { IconAlert, IconCalendar, IconCoffee, IconMail } from './components/icons';
+import { IconAlert, IconCalendar, IconCoffee } from './components/icons';
 
 function upsert(list: Dataset[], next: Dataset): Dataset[] {
   const i = list.findIndex((d) => d.id === next.id);
@@ -385,7 +385,6 @@ function AppBody() {
         <p>{t('footerNote')}</p>
         <p className="footer-links">
           <a className="footer-feedback" href={`mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent(t('feedbackSubject'))}`}>
-            <IconMail className="footer-feedback-icon" />
             {t('feedback')}
           </a>{' '}
           ·{' '}
