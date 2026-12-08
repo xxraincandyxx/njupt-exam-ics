@@ -4,12 +4,13 @@ import { mergeExams, parseWorkbookData } from './lib/parse';
 import { buildIcs, icsFileName } from './lib/ics';
 import { downloadOverviewPng } from './lib/overview-image';
 import { downloadOverviewPdf } from './lib/overview-pdf';
-import { findConflicts, groupByDay, dayKey } from './lib/format';
+import { findConflicts, groupByDay } from './lib/format';
 import { I18nProvider, useI18n } from './lib/i18n';
 import { useTheme } from './lib/theme';
 import { BUY_ME_A_COFFEE_URL, FEEDBACK_EMAIL, REPO_URL, WECHAT_QR_PATH } from './lib/config';
 import SearchPanel, { type ClassStat } from './components/SearchPanel';
 import SourcesBar from './components/SourcesBar';
+import ExamHeatmap from './components/ExamHeatmap';
 import ExamList from './components/ExamList';
 import ActionBar from './components/ActionBar';
 import TopControls from './components/TopControls';
@@ -160,7 +161,6 @@ function AppBody() {
   // Render every matched exam — excluded ones stay visible (struck through)
   // so they can be re-checked. Only the export uses the selected subset.
   const groups = useMemo(() => groupByDay(matched), [matched]);
-  const matchedDays = useMemo(() => new Set(matched.map((e) => dayKey(e.start))).size, [matched]);
 
   const chipSet = useMemo(() => new Set(chips.map((c) => c.toUpperCase())), [chips]);
 
@@ -292,8 +292,9 @@ function AppBody() {
             classStats={classStats}
             chipSet={chipSet}
             matchedCount={matched.length}
-            matchedDays={matchedDays}
+            matchedDays={groups.length}
           />
+          {groups.length > 0 && <ExamHeatmap groups={groups} />}
         </section>
 
         {hasChips && !noMatch && (

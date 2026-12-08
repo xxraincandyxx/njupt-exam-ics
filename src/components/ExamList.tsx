@@ -34,7 +34,7 @@ export default function ExamList({
         const allSelected = excludedCount === 0;
         const someSelected = excludedCount > 0 && excludedCount < g.exams.length;
         return (
-          <div key={g.key} className="day-group">
+          <div key={g.key} id={'exams-' + g.key} className="day-group" tabIndex={-1}>
             <div className="day-head">
               <label className="day-head-label">
                 <input
