@@ -45,6 +45,8 @@
   --text-display: 1.875rem; /* page title */
   --text-seal: 1.625rem;    /* masthead stamp */
 
+  /* Body, metadata and labels inherit regular weight. Medium marks course
+     titles and primary actions; semibold is reserved for the page title. */
   --weight-medium: 500;
   --weight-semibold: 600;
   --leading-body: 1.6;
@@ -130,6 +132,10 @@ body {
   font-kerning: normal;
 }
 
+strong {
+  font-weight: var(--weight-medium);
+}
+
 .page {
   max-width: 780px;
   margin: 0 auto;
@@ -166,7 +172,6 @@ body {
   background: transparent;
   font: inherit;
   font-size: var(--text-small);
-  font-weight: var(--weight-medium);
   padding: 5px 12px;
   cursor: pointer;
   color: var(--muted);
@@ -209,14 +214,13 @@ body {
   place-items: center;
   font-family: var(--font-serif);
   font-size: var(--text-seal);
-  font-weight: var(--weight-semibold);
+  font-weight: var(--weight-medium);
   user-select: none;
 }
 
 .masthead-kicker {
   margin: 0 0 8px;
   font-size: var(--text-caption);
-  font-weight: var(--weight-semibold);
   letter-spacing: var(--tracking-caps);
   text-transform: uppercase;
   color: var(--seal);
@@ -269,7 +273,6 @@ body {
 
 .step-label {
   font-size: var(--text-caption);
-  font-weight: var(--weight-semibold);
   text-transform: uppercase;
   letter-spacing: var(--tracking-caps);
   color: var(--seal);
@@ -365,7 +368,6 @@ body {
 
 .dz-text strong {
   color: inherit;
-  font-weight: var(--weight-semibold);
 }
 
 .dz-text span {
@@ -382,7 +384,6 @@ body {
 .format-guide summary {
   cursor: pointer;
   font-size: var(--text-small);
-  font-weight: var(--weight-semibold);
   color: var(--muted);
   user-select: none;
   width: fit-content;
@@ -410,11 +411,11 @@ body {
 }
 
 .format-guide th {
+  font-weight: normal;
   font-size: var(--text-caption);
   text-transform: uppercase;
   letter-spacing: var(--tracking-caps);
   color: var(--faint);
-  font-weight: var(--weight-semibold);
   background: var(--paper);
 }
 
@@ -492,7 +493,6 @@ body {
   color: var(--on-seal);
   font-family: var(--font-mono);
   font-size: var(--text-small);
-  font-weight: var(--weight-medium);
   letter-spacing: var(--tracking-code);
   animation: chipIn 0.15s ease;
 }
@@ -644,7 +644,6 @@ body {
 
 .search-hint strong {
   color: var(--ink);
-  font-weight: var(--weight-semibold);
 }
 
 /* -------------------------------------------------------------- exam list */
@@ -672,7 +671,6 @@ body {
 .day-title {
   font-family: var(--font-serif);
   font-size: var(--text-head);
-  font-weight: var(--weight-semibold);
   letter-spacing: 0.01em;
 }
 
@@ -731,7 +729,7 @@ body {
 .exam-title {
   font-family: var(--font-serif);
   font-size: var(--text-title);
-  font-weight: var(--weight-semibold);
+  font-weight: var(--weight-medium);
   line-height: var(--leading-tight);
   overflow-wrap: anywhere;
 }
@@ -745,7 +743,6 @@ body {
   background: var(--amber-bg);
   color: var(--amber-ink);
   font-size: var(--text-caption);
-  font-weight: var(--weight-semibold);
   white-space: nowrap;
 }
 
@@ -771,7 +768,6 @@ body {
 
 .exam-date {
   color: var(--ink);
-  font-weight: var(--weight-semibold);
 }
 
 .exam-sep {
@@ -785,7 +781,6 @@ body {
 }
 
 .exam-room {
-  font-weight: var(--weight-medium);
   color: var(--seal);
 }
 
@@ -835,7 +830,6 @@ body {
   background: var(--seal-soft);
   border-color: color-mix(in srgb, var(--seal) 35%, transparent);
   color: var(--seal);
-  font-weight: var(--weight-semibold);
 }
 
 .cls-more {
@@ -918,7 +912,6 @@ body {
 .ab-count strong {
   color: var(--ink);
   font-size: var(--text-title);
-  font-weight: var(--weight-semibold);
   font-variant-numeric: tabular-nums;
 }
 
@@ -927,7 +920,6 @@ body {
   align-items: center;
   gap: 5px;
   font-size: var(--text-small);
-  font-weight: var(--weight-semibold);
   color: var(--amber-ink);
   background: var(--amber-bg);
   border-radius: 999px;
@@ -981,7 +973,7 @@ body {
   color: var(--on-seal);
   font: inherit;
   font-size: var(--text-ui);
-  font-weight: var(--weight-semibold);
+  font-weight: var(--weight-medium);
   padding: 10px 18px;
   cursor: pointer;
   transition: background 0.15s ease, transform 0.05s ease;
@@ -998,7 +990,6 @@ body {
   color: var(--ink);
   font: inherit;
   font-size: var(--text-ui);
-  font-weight: var(--weight-semibold);
   padding: 9px 16px;
   cursor: pointer;
   white-space: nowrap;
@@ -1096,7 +1087,6 @@ body {
 
 .mi-title {
   font-size: var(--text-ui);
-  font-weight: var(--weight-semibold);
 }
 
 .mi-desc {
@@ -1219,7 +1209,6 @@ input.check:focus-visible {
   background: var(--card);
   color: var(--amber-ink);
   font-size: var(--text-ui);
-  font-weight: var(--weight-medium);
   text-decoration: none;
   transition: border-color 0.12s ease, background 0.12s ease;
 }
@@ -1280,7 +1269,6 @@ input.check:focus-visible {
   margin: 14px 0 12px;
   font-size: var(--text-ui);
   color: var(--ink);
-  font-weight: var(--weight-semibold);
 }
 
 .qr-close {
@@ -1357,7 +1345,6 @@ input.check:focus-visible {
 
 .import-summary summary {
   cursor: pointer;
-  font-weight: var(--weight-semibold);
   color: var(--muted);
   width: fit-content;
 }
@@ -1394,7 +1381,6 @@ input.check:focus-visible {
   color: var(--seal);
   font: inherit;
   font-size: var(--text-ui);
-  font-weight: var(--weight-semibold);
   padding: 8px 20px;
   cursor: pointer;
 }
