@@ -1,5 +1,5 @@
 import { useI18n } from '../lib/i18n';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { IconAlert, IconCalendar, IconChevronUp, IconDownload, IconFileText, IconPhoto } from './icons';
 
 import type { Theme } from '../lib/theme';
@@ -33,6 +33,29 @@ export default function ActionBar({
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
+  const [keyboardOpen, setKeyboardOpen] = useState(false);
+
+  useLayoutEffect(() => {
+    const viewport = window.visualViewport;
+    if (!viewport || !navigator.maxTouchPoints) return;
+    const update = () => {
+      // Normalize pinch zoom. A docked keyboard shortens the visual viewport
+      // while the layout viewport keeps its full height.
+      const covered = document.documentElement.clientHeight - viewport.height * viewport.scale;
+      setKeyboardOpen(covered > 100 && document.activeElement?.matches('.chipbox-input') === true);
+    };
+    // Selecting the first class can mount this bar with the keyboard already up.
+    update();
+    viewport.addEventListener('resize', update);
+    document.addEventListener('focusin', update);
+    document.addEventListener('focusout', update);
+    return () => {
+      viewport.removeEventListener('resize', update);
+      document.removeEventListener('focusin', update);
+      document.removeEventListener('focusout', update);
+    };
+  }, []);
+
   useEffect(() => {
     if (!menuOpen) return;
     const onPointerDown = (e: PointerEvent) => {
@@ -55,7 +78,7 @@ export default function ActionBar({
   };
 
   return (
-    <div className="action-bar">
+    <div className="action-bar" hidden={keyboardOpen}>
       <div className="action-bar-inner">
         <div className="ab-info">
           <span className="step-label">{t('stepExport')}</span>
