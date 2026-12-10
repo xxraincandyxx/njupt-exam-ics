@@ -741,6 +741,36 @@ a.heat-day {
 
 a.heat-day:hover,
 a.heat-day:focus-visible { outline: 2px solid var(--ink); }
+.heat-detail {
+  position: fixed;
+  z-index: 65;
+  width: max-content;
+  max-width: min(22rem, calc(100vw - 16px));
+  overflow: auto;
+  overflow-wrap: anywhere;
+  padding: 10px 14px;
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+}
+
+.heat-detail-heading,
+.heat-detail-meta {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  font-size: var(--text-small);
+  color: var(--muted);
+}
+
+.heat-detail-heading { justify-content: space-between; }
+.heat-detail-heading > :last-child { color: var(--seal); }
+.heat-detail-exam { border-top: 1px solid var(--line); margin-top: 7px; padding-top: 7px; }
+.heat-detail-name { font-family: var(--font-serif); font-size: var(--text-body); }
+.heat-detail-meta { margin-top: 2px; }
+
 .day-group:target { scroll-margin-top: 16px; }
 
 /* -------------------------------------------------------------- exam list */
