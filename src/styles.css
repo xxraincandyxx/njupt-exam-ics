@@ -11,8 +11,7 @@
 /* CJK routing:
    — running text: regular copy renders in PingFang SC Thin, bold copy in
      PingFang SC Light (per-unicode-range faces keep Latin glyphs untouched)
-   — display serif: CJK glyphs are forced onto the Songti family so titles
-     are always serif, on every platform */
+   — display serif: prefer the local Songti face when the browser can access it */
 @font-face {
   font-family: 'BodyCJK-Thin';
   font-weight: 100 500;
@@ -27,7 +26,9 @@
 }
 @font-face {
   font-family: 'HeadCJK-Serif';
-  src: local('Songti SC Black'), local('Songti SC Bold'), local('Songti SC'),
+  src: local('Songti SC Black'), local('STSongti-SC-Black'),
+       local('Songti SC Bold'), local('STSongti-SC-Bold'),
+       local('Songti SC'), local('STSongti-SC-Regular'),
        local('STSong'), local('SimSun'), local('Noto Serif CJK SC'), local('Noto Serif SC');
   unicode-range: U+3000-303F, U+4E00-9FFF, U+F900-FAFF, U+FF00-FFEF, U+2013-2014, U+2018-201D, U+2026;
 }
