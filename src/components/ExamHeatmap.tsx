@@ -1,9 +1,11 @@
-import { dayKey, formatDay, type DayGroup } from '../lib/format';
+import { dayKey, formatDay, formatRange, type DayGroup } from '../lib/format';
 import { useI18n } from '../lib/i18n';
 
 export default function ExamHeatmap({ groups, excluded }: { groups: DayGroup[]; excluded: ReadonlySet<string> }) {
   const { lang, t } = useI18n();
-  const counts = new Map(groups.map(group => [group.key, group.exams.filter(exam => !excluded.has(exam.id)).length]));
+  const selectedByDay = new Map(groups.map(group => [
+    group.key, group.exams.filter(exam => !excluded.has(exam.id)),
+  ]));
   const months = new Map(groups.map(({ key, date }) => [key.slice(0, 7), date]));
   const monthLabel = new Intl.DateTimeFormat(lang === 'zh' ? 'zh-CN' : 'en-US', {
     month: 'short', year: 'numeric',
@@ -38,12 +40,19 @@ export default function ExamHeatmap({ groups, excluded }: { groups: DayGroup[]; 
                 {Array.from({ length: days }, (_, i) => {
                   const day = new Date(year, m, i + 1);
                   const key = dayKey(day);
-                  const count = counts.get(key) ?? 0;
+                  const exams = selectedByDay.get(key) ?? [];
+                  const count = exams.length;
                   const style = { gridColumn: 2 + Math.floor((offset + i) / 7), gridRow: 1 + (offset + i) % 7 };
                   const label = formatDay(day, lang) + ' · ' + t('chipSessions', { n: count });
+                  const details = exams.map(exam => [
+                    formatRange(exam.start, exam.end),
+                    exam.courseName || exam.courseCode,
+                    [exam.campus, exam.room].filter(Boolean).join(' · '),
+                  ].filter(Boolean).join('  ')).join('\n');
                   return count ? (
                     <a key={key} className="heat-day heat-dot" data-level={Math.min(3, count)}
-                      href={'#exams-' + key} style={style} aria-label={label} title={label}>{count}</a>
+                      href={'#exams-' + key} style={style} aria-label={label} aria-description={details}
+                      title={label + '\n' + details}>{count}</a>
                   ) : (
                     <span key={key} className="heat-day heat-dot" data-level="0" style={style} title={label} />
                   );
