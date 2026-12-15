@@ -8,7 +8,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseExamTime, parseWorkbookData, splitList, ParseError } from '../src/lib/parse';
 import { buildIcs } from '../src/lib/ics';
-import { findConflicts, groupByDay, dayKey } from '../src/lib/format';
+import { cohortOf, cohortOffers, findConflicts, groupByDay, dayKey } from '../src/lib/format';
 import type { Exam } from '../src/types';
 
 let failures = 0;
@@ -145,6 +145,48 @@ try {
   );
 }
 
+// ---------- official university-wide table (学校组织19-20周) ----------
+// Its class column is 教学班组成, lists mix “,” and “;”, rooms carry a
+// full-width dash, and whole-cohort teaching classes sit under the cohort
+// year alone — all of which must parse without dropping a row.
+const uni = [
+  ['校区', '开课学院', '课程代码', '课程名称', '教学班组成', '任课教师', '人数', '考试时间', '考试教室', '学生学院', '年级'],
+  ['仙林', '外国语学院', 'WY150700S', '综合英语I-B（托福上）', 'Q250101,Q250102;Q250103', '20130461/孙崀', '73', '2027-01-08(08:00-09:50)', '教2－512', '贝尔英才学院', '2025'],
+  ['仙林', '外国语学院', 'WY1012T0S', '大学英语II', '2026', '20130489/霍丹', '51', '2027-01-06(16:00-18:00)', '教2－303', '', '2026'],
+  ['三牌楼', '理学院', 'LX1042F4S', '大学物理（下）', 'B230103,B230116', '20050057/陈伟(理学院)', '15', '2027-01-06(18:30-20:20)', '无1', '通信与信息工程学院', '2023'],
+]
+  // Fields are quoted so the “,” inside a class list stays in one cell.
+  .map((r) => r.map((c) => `"${c}"`).join(','))
+  .join('\n');
+const uniRes = parseWorkbookData(bytesOf(uni), 'uni', 'uni.csv');
+check(
+  'uni: 教学班组成 / 学生学院 mapped, 年级 ignored',
+  uniRes.mapping.classes === '教学班组成' &&
+    uniRes.mapping.studentColleges === '学生学院' &&
+    Object.keys(uniRes.mapping).length === 10,
+  JSON.stringify(uniRes.mapping),
+);
+check('uni: 3 exams, none skipped', uniRes.exams.length === 3 && uniRes.skipped.length === 0, JSON.stringify(uniRes.skipped));
+check(
+  'uni: mixed , and ; class separators',
+  JSON.stringify(uniRes.exams[0].classes) === JSON.stringify(['Q250101', 'Q250102', 'Q250103']),
+  JSON.stringify(uniRes.exams[0].classes),
+);
+check(
+  'uni: cohort-year class kept as a searchable token',
+  JSON.stringify(uniRes.exams[1].classes) === JSON.stringify(['2026']) && uniRes.exams[1].studentColleges.length === 0,
+  JSON.stringify(uniRes.exams[1].classes),
+);
+check(
+  'uni: full-width room dash normalised, teacher note kept',
+  uniRes.exams[0].room === '教2-512' && uniRes.exams[2].room === '无1' && uniRes.exams[2].teachers[0] === '陈伟(理学院)',
+  `${uniRes.exams[0].room} / ${uniRes.exams[2].room} / ${uniRes.exams[2].teachers[0]}`,
+);
+check(
+  'uni: 2-hour slot kept as given',
+  uniRes.exams[1].end.getTime() - uniRes.exams[1].start.getTime() === 120 * 60_000,
+);
+
 // ---------- ICS generation ----------
 {
   const f = files[0];
@@ -190,6 +232,30 @@ const days = groupByDay([
 check(
   'groupByDay: splits days in order',
   days.length === 2 && dayKey(days[0].date) === '2026-01-05',
+);
+
+// The university-wide table keys some whole-cohort teaching classes by year alone.
+check(
+  'cohortOf: letter + yy + 4 digits → year, suffix tolerated',
+  cohortOf('B260401') === '2026' &&
+    cohortOf('Q240101(RZ)') === '2024' &&
+    cohortOf('2026') === undefined &&
+    cohortOf('CS2101') === undefined,
+);
+const yearExam: Exam = {
+  ...mkExam('y', new Date(2027, 0, 6, 16, 0), new Date(2027, 0, 6, 18, 0)),
+  courseName: '大学英语I',
+  classes: ['2026'],
+};
+check(
+  'cohortOffers: year-keyed sessions offered once per cohort',
+  JSON.stringify(cohortOffers([yearExam, f1], ['B260401', 'B260402'], new Set(['B260401', 'B260402']))) ===
+    JSON.stringify([{ year: '2026', count: 1, courses: '大学英语I' }]),
+);
+check(
+  'cohortOffers: silent when the year is already chosen or has no sessions',
+  cohortOffers([yearExam], ['B260401'], new Set(['B260401', '2026'])).length === 0 &&
+    cohortOffers([yearExam], ['B230101'], new Set(['B230101'])).length === 0,
 );
 
 console.log(`\n${failures === 0 ? 'ALL PASS' : `${failures} FAILURE(S)`} — ${totalExams} real exams parsed`);

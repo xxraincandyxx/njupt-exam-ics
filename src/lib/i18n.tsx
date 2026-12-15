@@ -38,10 +38,10 @@ const en = {
   thColumn: 'Column header',
   thMeaningExample: 'Meaning · Example',
   formatRows: `课程名称 / 课程代码::Course name or code — one of them::高等数学 / MA1001T0C
-班级名称 / 行政班级::Classes, list allowed — required::B230101,B230102
+班级名称 / 教学班组成 / 行政班级::Classes, list allowed — required::B230101,B230102
 考试时间 / 时间::Date + time range — required::2026-11-03(13:30-15:20)
 考试教室 / 教室名称 / 考场::Room::教东-501
-校区 / 开课学院 / 任课教师 / 人数 / 学生所在学院::Optional context columns::仙林 / 20130095/李欣`,
+校区 / 开课学院 / 任课教师 / 人数 / 学生所在学院 / 学生学院::Optional context columns::仙林 / 20130095/李欣`,
   formatNote:
     'Accepted time formats include {t1}, {t2}, {t3}, plain Excel date cells, full-width punctuation, and more. If only a start time is given, a standard 110-minute exam is assumed. Rows that cannot be parsed are listed under “Import notes” instead of failing silently. CSV files in UTF-8, UTF-16 or legacy GBK encodings are all supported.',
 
@@ -68,6 +68,9 @@ const en = {
   thisClass: 'this class',
   theseClasses: 'these classes',
   hintNone: 'No sessions found for the classes above — double-check the code, e.g. B230101.',
+  cohortHint:
+    '{n} more sessions are arranged for the whole {year} cohort rather than by class code ({courses}).',
+  cohortAdd: 'Add {year} · find your teacher',
 
   // exam list
   dayToggleAria: 'Toggle all exams on {d}',
@@ -150,10 +153,10 @@ const zh: Record<keyof typeof en, string> = {
   thColumn: '列名',
   thMeaningExample: '含义 · 示例',
   formatRows: `课程名称 / 课程代码::课程名称或代码 —— 二选一::高等数学 / MA1001T0C
-班级名称 / 行政班级::班级列表，可多个 —— 必需::B230101,B230102
+班级名称 / 教学班组成 / 行政班级::班级列表，可多个 —— 必需::B230101,B230102
 考试时间 / 时间::考试日期与时间 —— 必需::2026-11-03(13:30-15:20)
 考试教室 / 教室名称 / 考场::考场::教东-501
-校区 / 开课学院 / 任课教师 / 人数 / 学生所在学院::其他可选列::仙林 / 20130095/李欣`,
+校区 / 开课学院 / 任课教师 / 人数 / 学生所在学院 / 学生学院::其他可选列::仙林 / 20130095/李欣`,
   formatNote:
     '支持的考试时间格式包括 {t1}、{t2}、{t3}、Excel 日期单元格、全角标点等。若只给出开始时间，按标准 110 分钟计算。无法解析的行会列在「导入记录」中，不会静默丢弃。CSV 支持 UTF-8、UTF-16 及老式 GBK 编码。',
 
@@ -177,6 +180,8 @@ const zh: Record<keyof typeof en, string> = {
   thisClass: '该班级',
   theseClasses: '这些班级',
   hintNone: '上面的班级没有找到考试——请核对班级代码，如 B230101。',
+  cohortHint: '另有 {n} 场考试面向 {year} 级整体安排、未按行政班级列出（{courses}）。',
+  cohortAdd: '添加 {year} 级 · 按任课教师查找',
 
   dayToggleAria: '切换 {d} 当天全部考试',
   daySelected: '已选 {sel}/{total}',
@@ -244,7 +249,7 @@ export function translateReason(reason: string, lang: Lang): string {
   if (reason.startsWith('Unparseable exam time')) {
     return `无法解析的考试时间：${reason.slice('Unparseable exam time: '.length)}`;
   }
-  if (reason.startsWith('No class')) return '未填写班级（班级名称）';
+  if (reason.startsWith('No class')) return '未填写班级（班级名称 / 教学班组成）';
   if (reason.startsWith('No course name')) return '缺少课程名称或课程代码';
   if (reason.startsWith('Duplicate row')) return '重复行（已忽略）';
   return reason;

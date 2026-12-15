@@ -44,10 +44,14 @@
 | Column header | Meaning | Required | Example |
 |---|---|---|---|
 | 课程名称 / 课程代码 | Course name or code | one of them | 高等数学 |
-| 班级名称 / 行政班级 | Classes, list allowed | ✓ | `B230101,B230102` |
+| 班级名称 / 教学班组成 / 行政班级 | Classes, list allowed | ✓ | `B230101,B230102` |
 | 考试时间 / 时间 | Date + time range | ✓ | `2026-11-03(13:30-15:20)` |
 | 考试教室 / 教室名称 / 考场 | Room | | 教东-501 |
-| 校区 / 开课学院 / 任课教师 / 人数 / 学生所在学院 | Optional context | | 仙林 |
+| 校区 / 开课学院 / 任课教师 / 人数 / 学生所在学院 / 学生学院 | Optional context | | 仙林 |
+
+Class lists may mix `,` and `;`. Whole-cohort teaching classes (College English in the weeks 19–20 table)
+are listed under the cohort year alone — the search box points at them when your class belongs to such
+a cohort, or type the year (e.g. `2026`) and look for your teacher.
 
 ## Media assets
 

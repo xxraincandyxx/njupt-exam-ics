@@ -1,4 +1,5 @@
 import { useMemo, useRef, useState } from 'react';
+import type { CohortOffer } from '../types';
 import { useI18n } from '../lib/i18n';
 import { IconX } from './icons';
 
@@ -17,6 +18,8 @@ interface Props {
   chipSet: Set<string>;
   matchedCount: number;
   matchedDays: number;
+  /** Sessions the schedule lists under a bare cohort year that matches the chosen classes’ cohort. */
+  cohortOffers: CohortOffer[];
 }
 
 const MAX_SUGGESTIONS = 10;
@@ -28,6 +31,7 @@ export default function SearchPanel({
   chipSet,
   matchedCount,
   matchedDays,
+  cohortOffers,
 }: Props) {
   const { t } = useI18n();
   const [query, setQuery] = useState('');
@@ -68,6 +72,17 @@ export default function SearchPanel({
     onChipsChange(chips.filter((c) => c !== raw));
   };
 
+  // Used by the cohort offer: its link disappears along with the offer, so
+  // land focus on the chip it just added instead of the top of the document.
+  const addChipAndFocusIt = (raw: string) => {
+    addChip(raw);
+    requestAnimationFrame(() => {
+      containerRef.current
+        ?.querySelector<HTMLElement>('.chip:last-of-type .chip-x')
+        ?.focus();
+    });
+  };
+
   const onKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     // While an IME is composing, keys belong to the input method.
     if (e.nativeEvent.isComposing) return;
@@ -105,9 +120,10 @@ export default function SearchPanel({
   };
 
   const onBlur = (e: React.FocusEvent) => {
-    // Focus moving anywhere inside the search box (chip ✕, suggestions) is
-    // not a real blur; suggestions use mousedown+preventDefault so they are
-    // covered by relatedTarget already pointing back into the container.
+    // Focus moving anywhere inside the search box (chip ✕, cohort offer,
+    // suggestions) is not a real blur; suggestions use mousedown+preventDefault
+    // so they are covered by relatedTarget already pointing back into the
+    // container.
     if (e.relatedTarget && containerRef.current?.contains(e.relatedTarget)) return;
     setOpen(false);
     setActive(-1);
@@ -215,6 +231,24 @@ export default function SearchPanel({
           t('hintNone')
         )}
       </div>
+
+      {cohortOffers.map((o) => (
+        <p className="search-offer" key={o.year}>
+          <span>{t('cohortHint', { n: o.count, year: o.year, courses: o.courses })}</span>{' '}
+          <button
+            type="button"
+            className="offer-add"
+            onFocus={() => {
+              // Tabbing here passes through the input, which opens suggestions.
+              setOpen(false);
+              setActive(-1);
+            }}
+            onClick={() => addChipAndFocusIt(o.year)}
+          >
+            {t('cohortAdd', { year: o.year })}
+          </button>
+        </p>
+      ))}
     </div>
   );
 }

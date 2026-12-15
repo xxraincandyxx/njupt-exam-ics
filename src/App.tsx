@@ -4,7 +4,7 @@ import { mergeExams, parseWorkbookData } from './lib/parse';
 import { buildIcs, icsFileName } from './lib/ics';
 import { downloadOverviewPng } from './lib/overview-image';
 import { downloadOverviewPdf } from './lib/overview-pdf';
-import { findConflicts, groupByDay } from './lib/format';
+import { cohortOffers, findConflicts, groupByDay } from './lib/format';
 import { I18nProvider, useI18n } from './lib/i18n';
 import { useTheme } from './lib/theme';
 import { BUY_ME_A_COFFEE_URL, FEEDBACK_EMAIL, REPO_URL, WECHAT_QR_PATH } from './lib/config';
@@ -163,6 +163,8 @@ function AppBody() {
   const groups = useMemo(() => groupByDay(matched), [matched]);
 
   const chipSet = useMemo(() => new Set(chips.map((c) => c.toUpperCase())), [chips]);
+  // Whole-cohort sessions (“2026”) behind the chosen classes — see cohortOffers.
+  const offers = useMemo(() => cohortOffers(allExams, chips, chipSet), [allExams, chips, chipSet]);
 
   const handleFiles = useCallback(async (files: File[]) => {
     for (const file of files) {
@@ -291,6 +293,7 @@ function AppBody() {
             chipSet={chipSet}
             matchedCount={matched.length}
             matchedDays={groups.length}
+            cohortOffers={offers}
           />
           {groups.length > 0 && <ExamHeatmap groups={groups} excluded={excluded} />}
         </section>

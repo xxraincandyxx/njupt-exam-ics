@@ -676,6 +676,29 @@ strong {
   color: var(--ink);
 }
 
+/* Cohort-wide sessions offered next to the class hint. */
+.search-offer {
+  margin-top: 4px;
+  font-size: var(--text-small);
+  color: var(--ink);
+}
+
+.offer-add {
+  border: none;
+  background: none;
+  padding: 0;
+  font: inherit;
+  font-weight: var(--weight-medium);
+  color: var(--seal);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.offer-add:hover {
+  color: var(--seal-hover);
+}
+
 /* Exam distribution: Monday through Sunday, one column per week. */
 .exam-heatmap {
   margin: 12px 0 0;
@@ -1249,6 +1272,7 @@ a.heat-day:focus-visible { outline: 2px solid var(--ink); }
 .ab-reset:focus-visible,
 .chip-x:focus-visible,
 .dropzone:focus-visible,
+.offer-add:focus-visible,
 .suggest-item:focus-visible,
 .format-guide summary:focus-visible,
 .lang-toggle button:focus-visible,

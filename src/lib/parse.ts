@@ -44,7 +44,9 @@ const DEFAULT_DURATION_MIN = 110;
 const FIELD_SYNONYMS: Array<[ExamField, string[]]> = [
   ['time', ['考试时间', '时间', '考试日期时间', '日期时间', 'exam time', 'time']],
   ['room', ['考试教室', '教室名称', '考场名称', '考试地点', '考场', '教室', '地点', 'room', 'location']],
-  ['classes', ['班级名称', '行政班级', '考试班级', '上课班级', '班级列表', '班级', 'class', 'classes']],
+  // 教学班组成 is how the university-wide table (e.g. the “学校组织19-20周” /
+  // weeks 19–20 schedule) labels the administrative classes of a teaching class.
+  ['classes', ['班级名称', '教学班组成', '行政班级', '考试班级', '上课班级', '班级列表', '班级', 'class', 'classes']],
   ['courseCode', ['课程代码', '课程编号', '课程号', 'course code', 'code']],
   ['courseName', ['课程名称', '课程名', '课程', '科目', 'course name', 'course']],
   ['teachers', ['任课教师', '任课老师', '监考教师', '教师', '老师', '监考', 'teacher', 'teachers']],

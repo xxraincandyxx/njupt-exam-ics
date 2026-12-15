@@ -1,4 +1,4 @@
-import type { Exam } from '../types';
+import type { CohortOffer, Exam } from '../types';
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
@@ -86,4 +86,34 @@ export function groupByDay(exams: Exam[]): DayGroup[] {
     g.exams.push(e);
   }
   return [...groups.values()];
+}
+
+/** "B260401" / "Q240101(RZ)" → "2026" / "2024"; undefined for any other shape. */
+export function cohortOf(cls: string): string | undefined {
+  const m = /^[a-z](\d{2})\d{4}/i.exec(cls.trim());
+  return m ? `20${m[1]}` : undefined;
+}
+
+/**
+ * Some teaching classes span a whole cohort — College English in the
+ * university-wide table — and are listed under the cohort year alone, so “2026”
+ * stands for every B26…/Q26… class. Collect those sessions for the cohorts
+ * behind the chosen classes — otherwise they never show up for the students
+ * they apply to. Years already chosen as a chip are left out.
+ */
+export function cohortOffers(exams: Exam[], chips: string[], chipSet: Set<string>): CohortOffer[] {
+  const years = new Set(chips.map(cohortOf));
+  const offers: CohortOffer[] = [];
+  for (const year of years) {
+    if (!year || chipSet.has(year)) continue;
+    const sessions = exams.filter((e) => e.classes.includes(year));
+    if (sessions.length === 0) continue;
+    const names = [...new Set(sessions.map((e) => e.courseName || e.courseCode))];
+    offers.push({
+      year,
+      count: sessions.length,
+      courses: names.slice(0, 3).join(' / ') + (names.length > 3 ? ' …' : ''),
+    });
+  }
+  return offers;
 }

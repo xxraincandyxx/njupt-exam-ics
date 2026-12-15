@@ -21,6 +21,15 @@ export interface Exam {
   sources: string[];
 }
 
+/** Sessions a schedule lists under a bare cohort year (“2026”) instead of class codes. */
+export interface CohortOffer {
+  /** Cohort year as it appears in the class column. */
+  year: string;
+  count: number;
+  /** Distinct course names, already joined for display. */
+  courses: string;
+}
+
 export interface SkippedRow {
   /** 1-based row number in the sheet. */
   row: number;
