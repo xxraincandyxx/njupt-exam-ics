@@ -6,6 +6,8 @@ export interface OverviewOptions {
   lang: 'en' | 'zh';
   title: string;
   sub: string;
+  /** Include the “涉及班级 / Classes” block in the overview. Disabled by default. */
+  showClasses?: boolean;
 }
 
 // Keep words and class codes together; split an oversized token at glyph boundaries.
@@ -49,7 +51,7 @@ export async function renderOverview(exams: Exam[], opts: OverviewOptions): Prom
   const rowX = margin + inset;
   const courseX = rowX + 180;
   const courseWidth = width - rowX - courseX;
-  const classes = [...new Set(exams.flatMap(exam => exam.classes))];
+  const classes = opts.showClasses ? [...new Set(exams.flatMap(exam => exam.classes))] : [];
   const codeText = [...classes, ...exams.map(exam => exam.courseCode)].join(' ');
   await document.fonts.load('20px ' + code, codeText);
 
